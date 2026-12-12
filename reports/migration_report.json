@@ -1,0 +1,94 @@
+{
+  "schema_version": "0.2.0",
+  "canonical_file": "research_literature.json",
+  "canonical_paper_count": 145,
+  "source_context_count": 198,
+  "deduplication_note": "Exact identifier/title matches and safe title matching were merged. Sparse research-group paper links were retained as canonical records when no richer record existed.",
+  "pending_sources": [
+    {
+      "source_file": "nvidia_research_adjacent_papers.json",
+      "reason": "Not included in the current migration. Preserve for a later source pass."
+    },
+    {
+      "source_file": "workload_representation_landscape_v2.json",
+      "reason": "Not included in the current migration. Preserve for a later source pass."
+    }
+  ],
+  "excluded_nonpaper_or_superseded_sources": [
+    {
+      "source_file": "research_groups_collaboration_reference.json",
+      "reason": "Superseded by research_groups_collaboration_reference_with_links.json, which contains the same group structure plus paper links."
+    },
+    {
+      "source_file": "research_state.json",
+      "reason": "Research-state/context artifact, not a paper collection."
+    },
+    {
+      "source_file": "research_identity_questions_with_fit_context.json",
+      "reason": "Research identity/fit context, not a paper collection."
+    },
+    {
+      "source_file": "ml conferences.json",
+      "reason": "Conference/deadline reference, not a paper collection."
+    },
+    {
+      "source_file": "manifest.json",
+      "reason": "Project manifest, not a literature collection."
+    },
+    {
+      "source_file": "summary.json",
+      "reason": "Project summary metadata, not directly merged as paper records."
+    }
+  ],
+  "ancillary_resources_not_in_canonical_database": [
+    {
+      "source_file": "workshop_review_sources.json",
+      "id": "bea27",
+      "title": "BEA 2027 announcement",
+      "url": "https://sig-edu.org/bea/2027",
+      "review_note": "NAACL in San Francisco, June 1–5 window. Submission deadline and exact workshop date pending."
+    },
+    {
+      "source_file": "workshop_review_sources.json",
+      "id": "bea26",
+      "title": "BEA 2026 call",
+      "url": "https://sig-edu.org/bea/2026",
+      "review_note": "Prior edition’s scope and paper formats. Check the 2027 call for current rules."
+    },
+    {
+      "source_file": "workshop_review_sources.json",
+      "id": "proceedings",
+      "title": "BEA 2026 proceedings",
+      "url": "https://aclanthology.org/events/bea-2026/",
+      "review_note": "Archival venue precedent and related papers."
+    },
+    {
+      "source_file": "workshop_review_sources.json",
+      "id": "exasag",
+      "title": "ExASAG: Explainable Framework for Automatic Short Answer Grading",
+      "url": "https://aclanthology.org/2023.bea-1.29/",
+      "review_note": "Optional comparison between explaining a prediction and identifying evidence for a rubric criterion."
+    },
+    {
+      "source_file": "workshop_review_sources.json",
+      "id": "xaied",
+      "title": "XAI-Ed 2027 call and author guidelines link",
+      "url": "https://www.xai-ed.net/LAK27/cfp/",
+      "review_note": "December 11, 2026 submission deadline. Short papers 6–8 pages including references. The organizers plan to submit accepted papers to CEUR-WS."
+    },
+    {
+      "source_file": "workshop_review_sources.json",
+      "id": "baseline",
+      "title": "CSC 8999 research status draft",
+      "url": null,
+      "review_note": "Project context and baseline checks to complete before interpreting scores."
+    },
+    {
+      "source_file": "workshop_review_sources.json",
+      "id": "collection",
+      "title": "Short-answer research papers",
+      "url": null,
+      "review_note": "Existing collection covering rubric representations, alignment and related methods."
+    }
+  ]
+}

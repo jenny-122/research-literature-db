@@ -1,1 +1,57 @@
 # research-literature-db
+
+Canonical, deduplicated literature records for papers of interest across research projects.
+
+The repository keeps the paper database separate from the instructions and code used to maintain it. Each paper should appear once in the canonical JSON. Project relevance, collection membership, provenance, annotations, and detailed analyses are attached to that record instead of creating duplicate paper files.
+
+## repository layout
+
+```text
+research-literature-db/
+├── data/
+│   └── research_literature.json
+├── docs/
+│   └── literature_ingestion_guide.md
+├── scripts/
+│   ├── build_canonical_literature.py
+│   └── validate_literature.py
+├── reports/
+│   └── migration_report.json
+├── .gitignore
+└── README.md
+```
+
+## canonical data
+
+`data/research_literature.json` is the source of truth.
+
+The database stores each paper once and uses fields such as `tags`, `related_projects`, `collections`, `source_contexts`, `annotations`, and `analysis_records` to preserve the different reasons a paper matters.
+
+## adding papers
+
+Use `docs/literature_ingestion_guide.md` when adding or merging a paper manually or with an LLM. It defines the deduplication order, field meanings, URL rules, and paper-record template.
+
+After editing the database, validate it from the repository root:
+
+```bash
+python scripts/validate_literature.py
+```
+
+## rebuilding from legacy JSON
+
+`scripts/build_canonical_literature.py` is a migration/rebuild script for the older overlapping JSON collections. It is not required for normal paper additions.
+
+Legacy source files are intentionally not part of the canonical repository. If a rebuild is needed, place or materialize them in a local directory and run:
+
+```bash
+python scripts/build_canonical_literature.py \
+  --input-dir legacy \
+  --output data/research_literature.json \
+  --report reports/migration_report.json
+```
+
+The `legacy/` directory is ignored by Git so the old duplicate collections do not get committed accidentally.
+
+## site
+
+A GitHub Pages interface can be added later without changing the canonical data layout. The site should read from `data/research_literature.json` rather than maintain a separate copy of the literature records.
