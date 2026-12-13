@@ -5,11 +5,57 @@ import type {
 } from "./types.js";
 
 const dataUrl = new URL("../../data/research_literature.json", import.meta.url).href;
+const systemDarkMode = window.matchMedia("(prefers-color-scheme: dark)");
 
 type SearchResult = {
     paper: Paper;
     matches: SearchMatch[];
 };
+
+type ThemeName = "nord" | "catppuccin";
+type Appearance = "system" | "light" | "dark";
+type FontName = "arial" | "atkinson";
+
+type DisplaySettings = {
+    theme: ThemeName;
+    appearance: Appearance;
+    font: FontName;
+};
+
+function loadDisplaySettings(): DisplaySettings {
+    const storedTheme = localStorage.getItem("theme");
+    const storedAppearance = localStorage.getItem("appearance");
+    const storedFont = localStorage.getItem("font");
+
+    return {
+        theme: storedTheme === "catppuccin" ? "catppuccin" : "nord",
+        appearance:
+            storedAppearance === "light" || storedAppearance === "dark"
+                ? storedAppearance
+                : "system",
+        font: storedFont === "atkinson" ? "atkinson" : "arial",
+    };
+}
+
+function saveDisplaySettings(settings: DisplaySettings): void {
+    localStorage.setItem("theme", settings.theme);
+    localStorage.setItem("appearance", settings.appearance);
+    localStorage.setItem("font", settings.font);
+}
+
+function resolveAppearance(appearance: Appearance): "light" | "dark" {
+    if (appearance === "system") {
+        return systemDarkMode.matches ? "dark" : "light";
+    }
+
+    return appearance;
+}
+
+function applyDisplaySettings(settings: DisplaySettings): void {
+    document.documentElement.dataset.theme = settings.theme;
+    document.documentElement.dataset.mode = resolveAppearance(settings.appearance);
+    document.documentElement.dataset.font = settings.font;
+}
 
 async function loadPapers(): Promise<Paper[]> {
     const response = await fetch(dataUrl);
@@ -207,10 +253,92 @@ async function main(): Promise<void> {
     const searchInput = document.querySelector<HTMLInputElement>("#search");
     const results = document.querySelector<HTMLElement>("#results");
     const count = document.querySelector<HTMLElement>("#count");
+    const settingsButton =
+        document.querySelector<HTMLButtonElement>("#settings-button");
+    const settingsPanel =
+        document.querySelector<HTMLElement>("#settings-panel");
+    const themeSelect =
+        document.querySelector<HTMLSelectElement>("#theme-select");
+    const appearanceSelect =
+        document.querySelector<HTMLSelectElement>("#appearance-select");
+    const fontSelect =
+        document.querySelector<HTMLSelectElement>("#font-select");
+    const themeToggle =
+        document.querySelector<HTMLButtonElement>("#theme-toggle");
 
-    if (!searchInput || !results || !count) {
+    if (
+        !searchInput ||
+        !results ||
+        !count ||
+        !settingsButton ||
+        !settingsPanel ||
+        !themeSelect ||
+        !appearanceSelect ||
+        !fontSelect ||
+        !themeToggle
+    ) {
         throw new Error("missing required page elements");
     }
+
+    const settings = loadDisplaySettings();
+
+    const updateDisplaySettings = (): void => {
+        applyDisplaySettings(settings);
+
+        themeSelect.value = settings.theme;
+        appearanceSelect.value = settings.appearance;
+        fontSelect.value = settings.font;
+
+        const mode = resolveAppearance(settings.appearance);
+        themeToggle.setAttribute(
+            "aria-label",
+            mode === "dark"
+                ? "Switch to light mode"
+                : "Switch to dark mode",
+        );
+    };
+
+    updateDisplaySettings();
+
+    settingsButton.addEventListener("click", () => {
+        settingsPanel.hidden = !settingsPanel.hidden;
+        settingsButton.setAttribute(
+            "aria-expanded",
+            String(!settingsPanel.hidden),
+        );
+    });
+
+    themeSelect.addEventListener("change", () => {
+        settings.theme = themeSelect.value as ThemeName;
+        saveDisplaySettings(settings);
+        updateDisplaySettings();
+    });
+
+    appearanceSelect.addEventListener("change", () => {
+        settings.appearance = appearanceSelect.value as Appearance;
+        saveDisplaySettings(settings);
+        updateDisplaySettings();
+    });
+
+    fontSelect.addEventListener("change", () => {
+        settings.font = fontSelect.value as FontName;
+        saveDisplaySettings(settings);
+        updateDisplaySettings();
+    });
+
+    themeToggle.addEventListener("click", () => {
+        const mode = resolveAppearance(settings.appearance);
+        settings.appearance = mode === "dark" ? "light" : "dark";
+
+        saveDisplaySettings(settings);
+        updateDisplaySettings();
+    });
+
+    systemDarkMode.addEventListener("change", () => {
+        if (settings.appearance === "system") {
+            updateDisplaySettings();
+        }
+    });
 
     const papers = await loadPapers();
     renderPapers(getSearchResults(papers, ""), results, count, "");

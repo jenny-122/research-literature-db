@@ -4,21 +4,74 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Research Literature</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&display=swap"
+        rel="stylesheet"
+    >
+
     <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
     <main>
-        <header>
+        <header class="site-header">
+            <div class="settings">
+                <button
+                    id="settings-button"
+                    class="header-button"
+                    type="button"
+                    aria-expanded="false"
+                    aria-controls="settings-panel"
+                >
+                    ⚙ Settings
+                </button>
+
+                <div id="settings-panel" class="settings-panel" hidden>
+                    <label for="theme-select">Theme</label>
+                    <select id="theme-select">
+                        <option value="nord">Nord</option>
+                        <option value="catppuccin">Catppuccin</option>
+                    </select>
+
+                    <label for="appearance-select">Appearance</label>
+                    <select id="appearance-select">
+                        <option value="system">System</option>
+                        <option value="light">Light</option>
+                        <option value="dark">Dark</option>
+                    </select>
+
+                    <label for="font-select">Font</label>
+                    <select id="font-select">
+                        <option value="arial">Arial</option>
+                        <option value="atkinson">Atkinson Hyperlegible Next</option>
+                    </select>
+                </div>
+            </div>
+
             <h1>Research Literature</h1>
+
+            <button
+                id="theme-toggle"
+                class="header-button theme-toggle"
+                type="button"
+                aria-label="Switch to dark mode"
+            >
+                <span class="theme-icon sun" aria-hidden="true">☀</span>
+                <span class="theme-icon moon" aria-hidden="true">☾</span>
+            </button>
         </header>
 
-        <label for="search">Search</label>
-        <input
-            id="search"
-            type="search"
-            placeholder="title, author, venue, tag, or project"
-            autocomplete="off"
-        >
+        <div class="search-controls">
+            <label for="search">Search</label>
+            <input
+                id="search"
+                type="search"
+                placeholder="title, author, venue, tag, or project"
+                autocomplete="off"
+            >
+        </div>
 
         <p id="count" aria-live="polite"></p>
         <section id="results" aria-label="Literature results"></section>
