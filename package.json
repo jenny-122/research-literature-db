@@ -1,0 +1,12 @@
+{
+  "name": "research-literature-db",
+  "private": true,
+  "scripts": {
+    "check": "tsc --noEmit",
+    "build": "tsc",
+    "watch": "tsc --watch"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  }
+}
