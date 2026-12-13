@@ -52,13 +52,13 @@
 }
 
 :root[data-theme="periwinkle"][data-mode="light"] {
-    --background-color: #f7f8ff;
-    --surface-color: #eeeeff;
-    --text-color: #23273a;
-    --muted-color: #555c7a;
-    --border-color: #d9dbf0;
-    --link-color: #23273a;
-    --visited-link-color: #555c7a;
+    --background-color: #fbfcff;
+    --surface-color: #eef0fa;
+    --text-color: #1d2233;
+    --muted-color: #596179;
+    --border-color: #c7cbdd;
+    --link-color: #1d2233;
+    --visited-link-color: #596179;
 }
 
 :root[data-theme="periwinkle"][data-mode="dark"] {
