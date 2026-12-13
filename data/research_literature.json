@@ -113,7 +113,7 @@
       "abstract": null,
       "summary": null,
       "tags": [
-        "Rubric generation, refinement, and evidence alignment"
+        "rubric generation, refinement, and evidence alignment"
       ],
       "related_projects": [
         "short-answer-research"
@@ -194,7 +194,7 @@
       "abstract": "Rubrics define explicit criteria for evidence of learning. The paper studies guided rubric-answer alignment and reports that rubric-supplied models transfer better to unseen questions than an instance-based classifier.",
       "summary": null,
       "tags": [
-        "Rubric generation, refinement, and evidence alignment"
+        "rubric generation, refinement, and evidence alignment"
       ],
       "related_projects": [
         "short-answer-research"
@@ -314,7 +314,7 @@
         "learner graphs",
         "learner modeling",
         "question generation",
-        "very_close"
+        "very close"
       ],
       "related_projects": [
         "representation-research"
@@ -509,12 +509,12 @@
       "abstract": null,
       "summary": "Examines domain-adaptive grading of conceptual physics responses under limited labels, emphasizing reliability and differences between questions.",
       "tags": [
-        "domain_adaptation",
-        "grading_failure_analysis",
-        "grading_triage",
-        "question_level_analysis",
-        "Short-answer grading, structure, review routing, and evaluation",
-        "stem_assessment"
+        "domain adaptation",
+        "grading failure analysis",
+        "grading triage",
+        "question level analysis",
+        "short-answer grading, structure, review routing, and evaluation",
+        "stem assessment"
       ],
       "related_projects": [
         "short-answer-grading-triage"
@@ -1094,12 +1094,12 @@
       "abstract": null,
       "summary": "DyReMe creates consultation-style diagnostic evaluations with clinical confounders and assesses qualities beyond accuracy.",
       "tags": [
-        "Clinical evidence, datasets, missingness, and evaluation",
-        "clinical_decision_support",
-        "clinical_evaluation",
-        "diagnostic_robustness",
-        "dynamic_benchmarking",
-        "evidence_consistency"
+        "clinical decision support",
+        "clinical evaluation",
+        "clinical evidence, datasets, missingness, and evaluation",
+        "diagnostic robustness",
+        "dynamic benchmarking",
+        "evidence consistency"
       ],
       "related_projects": [],
       "collections": [
@@ -1250,7 +1250,7 @@
       "abstract": null,
       "summary": null,
       "tags": [
-        "Rubric generation, refinement, and evidence alignment"
+        "rubric generation, refinement, and evidence alignment"
       ],
       "related_projects": [
         "short-answer-research"
@@ -1624,12 +1624,12 @@
       "abstract": null,
       "summary": "Introduces a German STEM rubric-based benchmark and compares scoring approaches on seen and unseen questions.",
       "tags": [
-        "grading_benchmarks",
-        "grading_triage",
-        "rubric_alignment",
-        "Short-answer grading, structure, review routing, and evaluation",
-        "stem_assessment",
-        "unseen_questions"
+        "grading benchmarks",
+        "grading triage",
+        "rubric alignment",
+        "short-answer grading, structure, review routing, and evaluation",
+        "stem assessment",
+        "unseen questions"
       ],
       "related_projects": [
         "short-answer-grading-triage",
@@ -1744,7 +1744,7 @@
       "abstract": null,
       "summary": null,
       "tags": [
-        "Rubric generation, refinement, and evidence alignment"
+        "rubric generation, refinement, and evidence alignment"
       ],
       "related_projects": [
         "short-answer-research"
@@ -1820,7 +1820,7 @@
       "abstract": null,
       "summary": null,
       "tags": [
-        "Rubric generation, refinement, and evidence alignment"
+        "rubric generation, refinement, and evidence alignment"
       ],
       "related_projects": [
         "short-answer-research"
@@ -1898,7 +1898,7 @@
         "interpretability",
         "RAG",
         "rubric generation",
-        "rubric_side",
+        "rubric side",
         "rubrics"
       ],
       "related_projects": [
@@ -2019,14 +2019,14 @@
       "abstract": null,
       "summary": "AGRAA represents rubric aspects as low-dimensional embedding subspaces and scores answer alignment against them.",
       "tags": [
-        "aspect_level_scoring",
-        "grading_triage",
-        "Relational structure, geometry, and information preservation",
-        "representation_geometry",
+        "aspect level scoring",
+        "grading triage",
+        "relational structure, geometry, and information preservation",
+        "representation geometry",
         "representations",
-        "rubric_alignment",
-        "Short-answer grading, structure, review routing, and evaluation",
-        "structured_grading"
+        "rubric alignment",
+        "short-answer grading, structure, review routing, and evaluation",
+        "structured grading"
       ],
       "related_projects": [
         "short-answer-grading-triage",
@@ -2397,7 +2397,7 @@
       "abstract": "The authors create surrogate training datasets for context-dependent, rubric-based grading from a small confidential PISA reference dataset. Early experiments suggest one generation method may improve model training.",
       "summary": null,
       "tags": [
-        "Rubric generation, refinement, and evidence alignment"
+        "rubric generation, refinement, and evidence alignment"
       ],
       "related_projects": [
         "short-answer-research"
@@ -2792,7 +2792,7 @@
       "abstract": null,
       "summary": null,
       "tags": [
-        "Demonstrated understanding, knowledge profiles, and question taxonomies"
+        "demonstrated understanding, knowledge profiles, and question taxonomies"
       ],
       "related_projects": [
         "short-answer-research"
@@ -2976,7 +2976,7 @@
         "concept dependencies",
         "dynamic student profiles",
         "education",
-        "education_side",
+        "education side",
         "explainability",
         "knowledge tracing",
         "LLMs",
@@ -3081,7 +3081,7 @@
       "abstract": null,
       "summary": null,
       "tags": [
-        "Demonstrated understanding, knowledge profiles, and question taxonomies"
+        "demonstrated understanding, knowledge profiles, and question taxonomies"
       ],
       "related_projects": [
         "short-answer-research"
@@ -3179,12 +3179,12 @@
       "abstract": null,
       "summary": "Develops approximations for updating concept bottleneck models through concept-label, concept, and data removal.",
       "tags": [
-        "concept_bottlenecks",
-        "Concepts, prototypes, and mechanistic inspection",
-        "editable_concepts",
+        "concept bottlenecks",
+        "concepts, prototypes, and mechanistic inspection",
+        "editable concepts",
         "interpretability",
-        "interpretable_representations",
-        "model_update"
+        "interpretable representations",
+        "model update"
       ],
       "related_projects": [],
       "collections": [
@@ -3280,7 +3280,7 @@
       "abstract": null,
       "summary": null,
       "tags": [
-        "Demonstrated understanding, knowledge profiles, and question taxonomies"
+        "demonstrated understanding, knowledge profiles, and question taxonomies"
       ],
       "related_projects": [
         "short-answer-research"
@@ -3368,7 +3368,7 @@
       "abstract": null,
       "summary": null,
       "tags": [
-        "Demonstrated understanding, knowledge profiles, and question taxonomies"
+        "demonstrated understanding, knowledge profiles, and question taxonomies"
       ],
       "related_projects": [
         "short-answer-research"
@@ -3469,7 +3469,7 @@
         "memory",
         "multi-hop reasoning",
         "RAG",
-        "very_close"
+        "very close"
       ],
       "related_projects": [
         "representation-research"
@@ -3926,7 +3926,7 @@
       "tags": [
         "contextual embeddings",
         "counterevidence",
-        "direct_comparison_and_counterevidence",
+        "direct comparison and counterevidence",
         "PCA vs ICA",
         "semantic change",
         "temporal semantics"
@@ -4221,7 +4221,7 @@
       "abstract": null,
       "summary": null,
       "tags": [
-        "Demonstrated understanding, knowledge profiles, and question taxonomies"
+        "demonstrated understanding, knowledge profiles, and question taxonomies"
       ],
       "related_projects": [
         "short-answer-research"
@@ -4313,7 +4313,7 @@
       "summary": null,
       "tags": [
         "education",
-        "education_side",
+        "education side",
         "knowledge tracing",
         "programming education",
         "semantic learner representations",
@@ -4558,7 +4558,7 @@
       "abstract": null,
       "summary": null,
       "tags": [
-        "Paraphrase recognition, domain knowledge, and semantic structure"
+        "paraphrase recognition, domain knowledge, and semantic structure"
       ],
       "related_projects": [
         "short-answer-research"
@@ -4932,7 +4932,7 @@
       "abstract": null,
       "summary": null,
       "tags": [
-        "Rubric generation, refinement, and evidence alignment"
+        "rubric generation, refinement, and evidence alignment"
       ],
       "related_projects": [
         "short-answer-research"
@@ -5090,7 +5090,7 @@
       "abstract": null,
       "summary": null,
       "tags": [
-        "Student-answer scoring and ranking"
+        "student-answer scoring and ranking"
       ],
       "related_projects": [
         "short-answer-research"
@@ -5332,12 +5332,12 @@
       "abstract": "The paper studies automatic short-answer and essay scoring without annotated data, combining engineered and learned language features and validating against public datasets and language-model baselines.",
       "summary": "Uses weak labels to train an interpretable linear scoring model from a small set of expert and learned features.",
       "tags": [
-        "grading_methods",
-        "grading_triage",
-        "interpretable_features",
-        "low_resource",
-        "Short-answer grading, structure, review routing, and evaluation",
-        "weak_supervision"
+        "grading methods",
+        "grading triage",
+        "interpretable features",
+        "low resource",
+        "short-answer grading, structure, review routing, and evaluation",
+        "weak supervision"
       ],
       "related_projects": [
         "short-answer-grading-triage",
@@ -5468,7 +5468,7 @@
       "abstract": null,
       "summary": null,
       "tags": [
-        "Demonstrated understanding, knowledge profiles, and question taxonomies"
+        "demonstrated understanding, knowledge profiles, and question taxonomies"
       ],
       "related_projects": [
         "short-answer-research"
@@ -5562,7 +5562,7 @@
       "abstract": "The paper evaluates fine-tuned and few-shot language models for assessing undergraduate computer-science explanations. Fine-tuned FLAN-T5 leads on accuracy and weighted F1, while GPT-4 leads on macro F1.",
       "summary": null,
       "tags": [
-        "Demonstrated understanding, knowledge profiles, and question taxonomies"
+        "demonstrated understanding, knowledge profiles, and question taxonomies"
       ],
       "related_projects": [
         "short-answer-research"
@@ -5777,12 +5777,12 @@
       "abstract": null,
       "summary": "Extends conformal prediction to control the expected value of suitable monotone losses using calibration data.",
       "tags": [
-        "conformal_prediction",
-        "grading_triage",
-        "risk_control",
-        "Short-answer grading, structure, review routing, and evaluation",
-        "threshold_selection",
-        "triage_and_uncertainty"
+        "conformal prediction",
+        "grading triage",
+        "risk control",
+        "short-answer grading, structure, review routing, and evaluation",
+        "threshold selection",
+        "triage and uncertainty"
       ],
       "related_projects": [
         "short-answer-grading-triage"
@@ -5894,7 +5894,7 @@
         "persistent memory",
         "personalization",
         "RAG",
-        "very_close"
+        "very close"
       ],
       "related_projects": [
         "representation-research"
@@ -6008,7 +6008,7 @@
         "knowledge tracing",
         "learner modeling",
         "student modeling",
-        "very_close"
+        "very close"
       ],
       "related_projects": [
         "representation-research"
@@ -6717,7 +6717,7 @@
         "multi-hop retrieval",
         "PageRank",
         "RAG",
-        "very_close"
+        "very close"
       ],
       "related_projects": [
         "representation-research"
@@ -6901,7 +6901,7 @@
       "abstract": null,
       "summary": null,
       "tags": [
-        "Rubric generation, refinement, and evidence alignment"
+        "rubric generation, refinement, and evidence alignment"
       ],
       "related_projects": [
         "short-answer-research"
@@ -6985,7 +6985,7 @@
         "education",
         "LLMs",
         "question answering",
-        "very_close"
+        "very close"
       ],
       "related_projects": [
         "representation-research"
@@ -7102,7 +7102,7 @@
         "interpretability",
         "knowledge tracing",
         "student modeling",
-        "very_close"
+        "very close"
       ],
       "related_projects": [
         "representation-research"
@@ -7287,7 +7287,7 @@
       "abstract": null,
       "summary": null,
       "tags": [
-        "Demonstrated understanding, knowledge profiles, and question taxonomies"
+        "demonstrated understanding, knowledge profiles, and question taxonomies"
       ],
       "related_projects": [
         "short-answer-research"
@@ -7371,7 +7371,7 @@
       "abstract": null,
       "summary": null,
       "tags": [
-        "Student-answer scoring and ranking"
+        "student-answer scoring and ranking"
       ],
       "related_projects": [
         "short-answer-research"
@@ -8488,7 +8488,7 @@
       "abstract": null,
       "summary": null,
       "tags": [
-        "Source matching and AI-text detection"
+        "source matching and ai-text detection"
       ],
       "related_projects": [
         "short-answer-research"
@@ -9093,7 +9093,7 @@
       "abstract": null,
       "summary": null,
       "tags": [
-        "Demonstrated understanding, knowledge profiles, and question taxonomies"
+        "demonstrated understanding, knowledge profiles, and question taxonomies"
       ],
       "related_projects": [
         "short-answer-research"
@@ -9194,12 +9194,12 @@
       "abstract": null,
       "summary": "Describes a deidentified hospital electronic-health-record resource intended for research and education.",
       "tags": [
-        "Clinical evidence, datasets, missingness, and evaluation",
-        "clinical_benchmark",
-        "clinical_datasets",
-        "clinical_decision_support",
-        "data_provenance",
-        "electronic_health_records"
+        "clinical benchmark",
+        "clinical datasets",
+        "clinical decision support",
+        "clinical evidence, datasets, missingness, and evaluation",
+        "data provenance",
+        "electronic health records"
       ],
       "related_projects": [],
       "collections": [
@@ -9297,7 +9297,7 @@
       "abstract": null,
       "summary": null,
       "tags": [
-        "Paraphrase recognition, domain knowledge, and semantic structure"
+        "paraphrase recognition, domain knowledge, and semantic structure"
       ],
       "related_projects": [
         "short-answer-research"
@@ -9367,7 +9367,7 @@
       "abstract": null,
       "summary": null,
       "tags": [
-        "Source matching and AI-text detection"
+        "source matching and ai-text detection"
       ],
       "related_projects": [
         "short-answer-research"
@@ -9774,12 +9774,12 @@
       "abstract": null,
       "summary": "Compares model-attended words with human annotations and studies the effect of highlighting those words during grading.",
       "tags": [
-        "explanation_evaluation",
-        "grading_triage",
-        "human_ai_interaction",
-        "human_review_workflows",
-        "Short-answer grading, structure, review routing, and evaluation",
-        "short_answer_grading"
+        "explanation evaluation",
+        "grading triage",
+        "human ai interaction",
+        "human review workflows",
+        "short answer grading",
+        "short-answer grading, structure, review routing, and evaluation"
       ],
       "related_projects": [
         "short-answer-grading-triage"
@@ -9965,12 +9965,12 @@
       "abstract": null,
       "summary": "Uses causal interventions to locate factual computations and rank-one weight edits to change specific associations.",
       "tags": [
-        "causal_tracing",
-        "Concepts, prototypes, and mechanistic inspection",
+        "causal tracing",
+        "concepts, prototypes, and mechanistic inspection",
         "interpretability",
-        "knowledge_representation",
-        "mechanistic_interpretability",
-        "model_editing"
+        "knowledge representation",
+        "mechanistic interpretability",
+        "model editing"
       ],
       "related_projects": [],
       "collections": [
@@ -10069,11 +10069,11 @@
       "abstract": null,
       "summary": "Freezes pretrained weights and learns low-rank updates to reduce the number of trainable adaptation parameters.",
       "tags": [
-        "adaptation_and_retention",
-        "Continual learning and parameter-efficient adaptation",
-        "domain_adaptation",
-        "low_rank_structure",
-        "parameter_efficient_adaptation"
+        "adaptation and retention",
+        "continual learning and parameter-efficient adaptation",
+        "domain adaptation",
+        "low rank structure",
+        "parameter efficient adaptation"
       ],
       "related_projects": [],
       "collections": [
@@ -10246,7 +10246,7 @@
       "abstract": null,
       "summary": null,
       "tags": [
-        "Paraphrase recognition, domain knowledge, and semantic structure"
+        "paraphrase recognition, domain knowledge, and semantic structure"
       ],
       "related_projects": [
         "short-answer-research"
@@ -10316,7 +10316,7 @@
       "abstract": null,
       "summary": null,
       "tags": [
-        "Rubric criteria, labels, and feedback"
+        "rubric criteria, labels, and feedback"
       ],
       "related_projects": [
         "short-answer-research"
@@ -10472,12 +10472,12 @@
       "abstract": null,
       "summary": "Studies when triage helps and jointly improves models and routing under a chosen level of human involvement.",
       "tags": [
-        "algorithmic_triage",
-        "grading_triage",
-        "human_ai_complementarity",
-        "review_budget",
-        "Short-answer grading, structure, review routing, and evaluation",
-        "triage_and_uncertainty"
+        "algorithmic triage",
+        "grading triage",
+        "human ai complementarity",
+        "review budget",
+        "short-answer grading, structure, review routing, and evaluation",
+        "triage and uncertainty"
       ],
       "related_projects": [
         "short-answer-grading-triage"
@@ -10672,12 +10672,12 @@
       "abstract": null,
       "summary": "Studies implicit wording in short answers and its effects on scoring, including question-dependent differences.",
       "tags": [
-        "grading_failure_analysis",
-        "grading_triage",
-        "implicit_information",
-        "question_context",
-        "semantic_robustness",
-        "Short-answer grading, structure, review routing, and evaluation"
+        "grading failure analysis",
+        "grading triage",
+        "implicit information",
+        "question context",
+        "semantic robustness",
+        "short-answer grading, structure, review routing, and evaluation"
       ],
       "related_projects": [
         "short-answer-grading-triage"
@@ -10871,13 +10871,13 @@
       "abstract": null,
       "summary": "Evaluates generated text by matching contextual token embeddings between candidate and reference texts.",
       "tags": [
-        "contextual_embeddings",
-        "Foundational similarity methods",
-        "grading_triage",
-        "semantic_similarity",
-        "Short-answer grading, structure, review routing, and evaluation",
-        "similarity_baselines",
-        "token_alignment"
+        "contextual embeddings",
+        "foundational similarity methods",
+        "grading triage",
+        "semantic similarity",
+        "short-answer grading, structure, review routing, and evaluation",
+        "similarity baselines",
+        "token alignment"
       ],
       "related_projects": [
         "short-answer-grading-triage",
@@ -11016,12 +11016,12 @@
       "abstract": null,
       "summary": "Provides a capability-based framework for testing NLP behavior beyond aggregate held-out accuracy.",
       "tags": [
-        "behavioral_testing",
-        "controlled_perturbations",
-        "grading_failure_analysis",
-        "grading_triage",
-        "semantic_robustness",
-        "Short-answer grading, structure, review routing, and evaluation"
+        "behavioral testing",
+        "controlled perturbations",
+        "grading failure analysis",
+        "grading triage",
+        "semantic robustness",
+        "short-answer grading, structure, review routing, and evaluation"
       ],
       "related_projects": [
         "short-answer-grading-triage"
@@ -11128,12 +11128,12 @@
       "abstract": null,
       "summary": "Predicts human-understandable concepts before the final label, enabling people to edit concepts and observe downstream changes.",
       "tags": [
-        "clinical_interpretability",
-        "concept_bottlenecks",
-        "Concepts, prototypes, and mechanistic inspection",
-        "human_intervention",
+        "clinical interpretability",
+        "concept bottlenecks",
+        "concepts, prototypes, and mechanistic inspection",
+        "human intervention",
         "interpretability",
-        "interpretable_representations"
+        "interpretable representations"
       ],
       "related_projects": [],
       "collections": [
@@ -11230,12 +11230,12 @@
       "abstract": null,
       "summary": "Learns a predictor and rejector using expert decisions, with a consistent cost-sensitive surrogate.",
       "tags": [
-        "cost_sensitive_learning",
-        "grading_triage",
-        "human_ai_complementarity",
-        "learning_to_defer",
-        "Short-answer grading, structure, review routing, and evaluation",
-        "triage_and_uncertainty"
+        "cost sensitive learning",
+        "grading triage",
+        "human ai complementarity",
+        "learning to defer",
+        "short-answer grading, structure, review routing, and evaluation",
+        "triage and uncertainty"
       ],
       "related_projects": [
         "short-answer-grading-triage"
@@ -11335,7 +11335,7 @@
       "abstract": null,
       "summary": null,
       "tags": [
-        "Robustness of student-answer scoring"
+        "robustness of student-answer scoring"
       ],
       "related_projects": [
         "short-answer-research"
@@ -11466,7 +11466,7 @@
       "abstract": null,
       "summary": null,
       "tags": [
-        "Paraphrase recognition, domain knowledge, and semantic structure"
+        "paraphrase recognition, domain knowledge, and semantic structure"
       ],
       "related_projects": [
         "short-answer-research"
@@ -11537,7 +11537,7 @@
       "abstract": null,
       "summary": null,
       "tags": [
-        "Course software and grading workflows"
+        "course software and grading workflows"
       ],
       "related_projects": [
         "short-answer-research"
@@ -11615,10 +11615,10 @@
       "summary": "Shows why unsupervised disentanglement needs inductive biases and questions whether standard disentanglement metrics predict downstream benefits.",
       "tags": [
         "disentanglement",
-        "inductive_bias",
-        "meaning_preservation",
-        "Relational structure, geometry, and information preservation",
-        "representation_structure",
+        "inductive bias",
+        "meaning preservation",
+        "relational structure, geometry, and information preservation",
+        "representation structure",
         "representations"
       ],
       "related_projects": [],
@@ -11719,14 +11719,14 @@
       "abstract": null,
       "summary": "Adds rubric information through word-level attention to identify score-relevant answer content in low-resource scoring.",
       "tags": [
-        "grading_triage",
-        "low_resource",
-        "Relational structure, geometry, and information preservation",
+        "grading triage",
+        "low resource",
+        "relational structure, geometry, and information preservation",
         "representations",
-        "rubric_alignment",
-        "Short-answer grading, structure, review routing, and evaluation",
-        "short_answer_grading",
-        "structured_grading"
+        "rubric alignment",
+        "short answer grading",
+        "short-answer grading, structure, review routing, and evaluation",
+        "structured grading"
       ],
       "related_projects": [
         "short-answer-grading-triage"
@@ -11825,7 +11825,7 @@
       "abstract": null,
       "summary": null,
       "tags": [
-        "Paraphrase recognition, domain knowledge, and semantic structure"
+        "paraphrase recognition, domain knowledge, and semantic structure"
       ],
       "related_projects": [
         "short-answer-research"
@@ -11893,7 +11893,7 @@
       "abstract": null,
       "summary": null,
       "tags": [
-        "Paraphrase recognition, domain knowledge, and semantic structure"
+        "paraphrase recognition, domain knowledge, and semantic structure"
       ],
       "related_projects": [
         "short-answer-research"
@@ -11970,11 +11970,11 @@
       "summary": "Jointly learns prediction and rejection to improve the tradeoff between error and the proportion of covered inputs.",
       "tags": [
         "abstention",
-        "grading_triage",
-        "risk_coverage",
-        "selective_prediction",
-        "Short-answer grading, structure, review routing, and evaluation",
-        "triage_and_uncertainty"
+        "grading triage",
+        "risk coverage",
+        "selective prediction",
+        "short-answer grading, structure, review routing, and evaluation",
+        "triage and uncertainty"
       ],
       "related_projects": [
         "short-answer-grading-triage"
@@ -12080,13 +12080,13 @@
       "abstract": null,
       "summary": "Uses siamese and triplet architectures to produce sentence embeddings that support efficient cosine-similarity comparison.",
       "tags": [
-        "efficient_inference",
-        "Foundational similarity methods",
-        "grading_triage",
-        "semantic_similarity",
-        "sentence_embeddings",
-        "Short-answer grading, structure, review routing, and evaluation",
-        "similarity_baselines"
+        "efficient inference",
+        "foundational similarity methods",
+        "grading triage",
+        "semantic similarity",
+        "sentence embeddings",
+        "short-answer grading, structure, review routing, and evaluation",
+        "similarity baselines"
       ],
       "related_projects": [
         "short-answer-grading-triage",
@@ -12205,10 +12205,10 @@
       "summary": "Introduces centered kernel alignment as a way to compare neural representations and analyzes limitations of transformation-invariant similarity measures.",
       "tags": [
         "cka",
-        "Relational structure, geometry, and information preservation",
-        "representation_comparison",
-        "representation_geometry",
-        "representation_structure",
+        "relational structure, geometry, and information preservation",
+        "representation comparison",
+        "representation geometry",
+        "representation structure",
         "representations"
       ],
       "related_projects": [],
@@ -12306,11 +12306,11 @@
       "abstract": null,
       "summary": "ProtoPNet classifies images through learned prototypical parts that can be inspected as evidence.",
       "tags": [
-        "Concepts, prototypes, and mechanistic inspection",
-        "evidence_alignment",
+        "concepts, prototypes, and mechanistic inspection",
+        "evidence alignment",
         "interpretability",
-        "interpretable_representations",
-        "prototype_reasoning"
+        "interpretable representations",
+        "prototype reasoning"
       ],
       "related_projects": [],
       "collections": [
@@ -12408,11 +12408,11 @@
       "abstract": null,
       "summary": "Uses concept directions in activation space to quantify prediction sensitivity to human-defined concepts.",
       "tags": [
-        "concept_testing",
-        "Concepts, prototypes, and mechanistic inspection",
+        "concept testing",
+        "concepts, prototypes, and mechanistic inspection",
         "interpretability",
-        "interpretable_representations",
-        "representation_geometry"
+        "interpretable representations",
+        "representation geometry"
       ],
       "related_projects": [],
       "collections": [
@@ -12508,11 +12508,11 @@
       "abstract": null,
       "summary": "Models multivariate time series while using missing-value patterns as potentially informative signals.",
       "tags": [
-        "Clinical evidence, datasets, missingness, and evaluation",
-        "clinical_decision_support",
-        "clinical_evidence",
-        "informative_missingness",
-        "time_series"
+        "clinical decision support",
+        "clinical evidence",
+        "clinical evidence, datasets, missingness, and evaluation",
+        "informative missingness",
+        "time series"
       ],
       "related_projects": [],
       "collections": [
@@ -12631,11 +12631,11 @@
       "abstract": null,
       "summary": "Argues for relational inductive biases and presents graph networks for structured entities, relations, and compositional reasoning.",
       "tags": [
-        "compositional_generalization",
-        "graph_networks",
-        "Relational structure, geometry, and information preservation",
-        "relational_structure",
-        "representation_structure",
+        "compositional generalization",
+        "graph networks",
+        "relational structure",
+        "relational structure, geometry, and information preservation",
+        "representation structure",
         "representations"
       ],
       "related_projects": [],
@@ -12733,11 +12733,11 @@
       "abstract": null,
       "summary": "Analyzes automated graders and ensembles to guide manual grading effort and estimate remaining grading error.",
       "tags": [
-        "grader_ensembles",
-        "grading_triage",
-        "human_review_workflows",
-        "review_budget",
-        "Short-answer grading, structure, review routing, and evaluation"
+        "grader ensembles",
+        "grading triage",
+        "human review workflows",
+        "review budget",
+        "short-answer grading, structure, review routing, and evaluation"
       ],
       "related_projects": [
         "short-answer-grading-triage"
@@ -12836,7 +12836,7 @@
       "abstract": null,
       "summary": null,
       "tags": [
-        "Student-answer scoring and ranking"
+        "student-answer scoring and ranking"
       ],
       "related_projects": [
         "short-answer-research"
@@ -12916,7 +12916,7 @@
       "abstract": null,
       "summary": null,
       "tags": [
-        "Course software and grading workflows"
+        "course software and grading workflows"
       ],
       "related_projects": [
         "short-answer-research"
@@ -12996,10 +12996,10 @@
       "tags": [
         "calibration",
         "confidence",
-        "grading_triage",
-        "Short-answer grading, structure, review routing, and evaluation",
-        "temperature_scaling",
-        "triage_and_uncertainty"
+        "grading triage",
+        "short-answer grading, structure, review routing, and evaluation",
+        "temperature scaling",
+        "triage and uncertainty"
       ],
       "related_projects": [
         "short-answer-grading-triage"
@@ -13113,10 +13113,10 @@
       "abstract": null,
       "summary": "Introduces elastic weight consolidation to reduce forgetting while a network learns successive tasks.",
       "tags": [
-        "adaptation_and_retention",
-        "catastrophic_forgetting",
-        "Continual learning and parameter-efficient adaptation",
-        "continual_learning",
+        "adaptation and retention",
+        "catastrophic forgetting",
+        "continual learning",
+        "continual learning and parameter-efficient adaptation",
         "ewc"
       ],
       "related_projects": [],
@@ -13207,7 +13207,7 @@
       "abstract": null,
       "summary": null,
       "tags": [
-        "Student-answer scoring and ranking"
+        "student-answer scoring and ranking"
       ],
       "related_projects": [
         "short-answer-research"
@@ -13277,12 +13277,12 @@
       "abstract": null,
       "summary": "Studies active-learning choices on ASAP short answers, finding that uncertainty sampling can help but effectiveness differs across prompts.",
       "tags": [
-        "active_learning",
-        "grading_triage",
-        "human_review_workflows",
-        "label_efficiency",
-        "question_specificity",
-        "Short-answer grading, structure, review routing, and evaluation"
+        "active learning",
+        "grading triage",
+        "human review workflows",
+        "label efficiency",
+        "question specificity",
+        "short-answer grading, structure, review routing, and evaluation"
       ],
       "related_projects": [
         "short-answer-grading-triage"
@@ -13389,11 +13389,11 @@
       "abstract": null,
       "summary": "Uses visit-level and variable-level attention to produce inspectable predictions from longitudinal electronic health records.",
       "tags": [
-        "Clinical evidence, datasets, missingness, and evaluation",
-        "clinical_decision_support",
-        "clinical_evidence",
-        "interpretable_prediction",
-        "temporal_context"
+        "clinical decision support",
+        "clinical evidence",
+        "clinical evidence, datasets, missingness, and evaluation",
+        "interpretable prediction",
+        "temporal context"
       ],
       "related_projects": [],
       "collections": [
@@ -13488,7 +13488,7 @@
       "abstract": null,
       "summary": null,
       "tags": [
-        "Foundational similarity methods"
+        "foundational similarity methods"
       ],
       "related_projects": [
         "short-answer-research"
@@ -13565,7 +13565,7 @@
       "abstract": null,
       "summary": null,
       "tags": [
-        "Student-answer scoring and ranking"
+        "student-answer scoring and ranking"
       ],
       "related_projects": [
         "short-answer-research"
@@ -13651,13 +13651,13 @@
       "abstract": null,
       "summary": "Validates deep-learning representations for structural and functional brain imaging and examines transformations of high-dimensional data.",
       "tags": [
-        "Clinical evidence, datasets, missingness, and evaluation",
-        "clinical_decision_support",
-        "clinical_representations",
-        "latent_structure",
+        "clinical decision support",
+        "clinical evidence, datasets, missingness, and evaluation",
+        "clinical representations",
+        "latent structure",
         "neuroimaging",
-        "Relational structure, geometry, and information preservation",
-        "representation_validation",
+        "relational structure, geometry, and information preservation",
+        "representation validation",
         "representations"
       ],
       "related_projects": [],
@@ -13747,7 +13747,7 @@
       "abstract": null,
       "summary": null,
       "tags": [
-        "Course software and grading workflows"
+        "course software and grading workflows"
       ],
       "related_projects": [
         "short-answer-research"
@@ -13831,12 +13831,12 @@
       "summary": "Defines student-response assessment tasks using SciEntsBank and BEETLE, including fine-grained error labels and evaluation on unfamiliar answers, questions, and domains.",
       "tags": [
         "generalization",
-        "grading_benchmarks",
-        "grading_triage",
-        "Rubric criteria, labels, and feedback",
-        "Short-answer grading, structure, review routing, and evaluation",
-        "short_answer_grading",
-        "textual_entailment"
+        "grading benchmarks",
+        "grading triage",
+        "rubric criteria, labels, and feedback",
+        "short answer grading",
+        "short-answer grading, structure, review routing, and evaluation",
+        "textual entailment"
       ],
       "related_projects": [
         "short-answer-grading-triage",
@@ -13972,7 +13972,7 @@
       "abstract": null,
       "summary": null,
       "tags": [
-        "Demonstrated understanding, knowledge profiles, and question taxonomies"
+        "demonstrated understanding, knowledge profiles, and question taxonomies"
       ],
       "related_projects": [
         "short-answer-research"
@@ -14068,14 +14068,14 @@
       "abstract": null,
       "summary": "Combines similarity measures with textual entailment and examines feature transfer to unseen questions and domains.",
       "tags": [
-        "cross_question_transfer",
-        "grading_triage",
-        "Relational structure, geometry, and information preservation",
+        "cross question transfer",
+        "grading triage",
+        "relational structure, geometry, and information preservation",
         "representations",
-        "semantic_similarity",
-        "Short-answer grading, structure, review routing, and evaluation",
-        "structured_grading",
-        "textual_entailment"
+        "semantic similarity",
+        "short-answer grading, structure, review routing, and evaluation",
+        "structured grading",
+        "textual entailment"
       ],
       "related_projects": [
         "short-answer-grading-triage"
@@ -14173,7 +14173,7 @@
       "abstract": null,
       "summary": null,
       "tags": [
-        "Student-answer scoring and ranking"
+        "student-answer scoring and ranking"
       ],
       "related_projects": [
         "short-answer-research"
@@ -14262,15 +14262,15 @@
       "abstract": null,
       "summary": "Combines lexical semantic similarity with dependency-graph alignment features for short-answer assessment.",
       "tags": [
-        "dependency_graphs",
-        "grading_triage",
-        "Relational structure, geometry, and information preservation",
+        "dependency graphs",
+        "grading triage",
+        "relational structure, geometry, and information preservation",
         "representations",
-        "semantic_similarity",
-        "Short-answer grading, structure, review routing, and evaluation",
-        "short_answer_grading",
-        "structured_grading",
-        "Student-answer scoring and ranking"
+        "semantic similarity",
+        "short answer grading",
+        "short-answer grading, structure, review routing, and evaluation",
+        "structured grading",
+        "student-answer scoring and ranking"
       ],
       "related_projects": [
         "short-answer-grading-triage",
@@ -14545,7 +14545,7 @@
       "abstract": null,
       "summary": null,
       "tags": [
-        "Demonstrated understanding, knowledge profiles, and question taxonomies"
+        "demonstrated understanding, knowledge profiles, and question taxonomies"
       ],
       "related_projects": [
         "short-answer-research"
@@ -14641,15 +14641,15 @@
       "abstract": null,
       "summary": "Annotates fine-grained entailment relations between reference-answer facets and student responses.",
       "tags": [
-        "Demonstrated understanding, knowledge profiles, and question taxonomies",
+        "demonstrated understanding, knowledge profiles, and question taxonomies",
         "facets",
-        "grading_triage",
-        "meaning_preservation",
-        "Relational structure, geometry, and information preservation",
+        "grading triage",
+        "meaning preservation",
+        "relational structure, geometry, and information preservation",
         "representations",
-        "Short-answer grading, structure, review routing, and evaluation",
-        "short_answer_grading",
-        "structured_grading"
+        "short answer grading",
+        "short-answer grading, structure, review routing, and evaluation",
+        "structured grading"
       ],
       "related_projects": [
         "short-answer-grading-triage",
@@ -14784,7 +14784,7 @@
       "abstract": null,
       "summary": null,
       "tags": [
-        "Demonstrated understanding, knowledge profiles, and question taxonomies"
+        "demonstrated understanding, knowledge profiles, and question taxonomies"
       ],
       "related_projects": [
         "short-answer-research"
@@ -14869,7 +14869,7 @@
       "abstract": null,
       "summary": null,
       "tags": [
-        "Course software and grading workflows"
+        "course software and grading workflows"
       ],
       "related_projects": [
         "short-answer-research"
@@ -14937,7 +14937,7 @@
       "abstract": null,
       "summary": null,
       "tags": [
-        "Source matching and AI-text detection"
+        "source matching and ai-text detection"
       ],
       "related_projects": [
         "short-answer-research"
@@ -15064,7 +15064,7 @@
       "abstract": null,
       "summary": null,
       "tags": [
-        "Demonstrated understanding, knowledge profiles, and question taxonomies"
+        "demonstrated understanding, knowledge profiles, and question taxonomies"
       ],
       "related_projects": [
         "short-answer-research"
