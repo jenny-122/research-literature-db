@@ -4,10 +4,10 @@
     "module": "ES2022",
     "moduleResolution": "bundler",
     "strict": true,
-    "rootDir": "site/src",
-    "outDir": "site/dist"
+    "rootDir": "src",
+    "outDir": "dist"
   },
   "include": [
-    "site/src/**/*.ts"
+    "src/**/*.ts"
   ]
 }

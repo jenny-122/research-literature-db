@@ -1,19 +1,13 @@
-import type { LiteratureDatabase, Paper } from "./types.js";
-
-const dataUrl = "../data/research_literature.json";
-
-async function loadPapers(): Promise<Paper[]> {
+const dataUrl = "./data/research_literature.json";
+async function loadPapers() {
     const response = await fetch(dataUrl);
-
     if (!response.ok) {
         throw new Error(`could not load literature database: ${response.status}`);
     }
-
-    const database: LiteratureDatabase = await response.json();
+    const database = await response.json();
     return database.papers;
 }
-
-function matchesSearch(paper: Paper, query: string): boolean {
+function matchesSearch(paper, query) {
     const text = [
         paper.title,
         ...paper.authors,
@@ -23,17 +17,13 @@ function matchesSearch(paper: Paper, query: string): boolean {
     ]
         .join(" ")
         .toLowerCase();
-
     return text.includes(query.toLowerCase());
 }
-
-function renderPaper(paper: Paper): HTMLElement {
+function renderPaper(paper) {
     const article = document.createElement("article");
     article.className = "paper";
-
     const title = document.createElement("h2");
     title.textContent = paper.title;
-
     const metadata = document.createElement("p");
     metadata.className = "paper-metadata";
     metadata.textContent = [
@@ -43,42 +33,31 @@ function renderPaper(paper: Paper): HTMLElement {
     ]
         .filter(Boolean)
         .join(" · ");
-
     article.append(title, metadata);
     return article;
 }
-
-function renderPapers(
-    papers: Paper[],
-    results: HTMLElement,
-    count: HTMLElement,
-): void {
+function renderPapers(papers, results, count) {
     results.replaceChildren(...papers.map(renderPaper));
     count.textContent = `${papers.length} paper${papers.length === 1 ? "" : "s"}`;
 }
-
-async function main(): Promise<void> {
-    const searchInput = document.querySelector<HTMLInputElement>("#search");
-    const results = document.querySelector<HTMLElement>("#results");
-    const count = document.querySelector<HTMLElement>("#count");
-
+async function main() {
+    const searchInput = document.querySelector("#search");
+    const results = document.querySelector("#results");
+    const count = document.querySelector("#count");
     if (!searchInput || !results || !count) {
         throw new Error("missing required page elements");
     }
-
     const papers = await loadPapers();
     renderPapers(papers, results, count);
-
     searchInput.addEventListener("input", () => {
         const query = searchInput.value.trim();
         const filtered = query
             ? papers.filter((paper) => matchesSearch(paper, query))
             : papers;
-
         renderPapers(filtered, results, count);
     });
 }
-
-main().catch((error: unknown) => {
+main().catch((error) => {
     console.error(error);
 });
+export {};
