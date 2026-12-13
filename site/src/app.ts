@@ -4,7 +4,7 @@ import type {
     SearchMatch,
 } from "./types.js";
 
-const dataUrl = "./data/research_literature.json";
+const dataUrl = new URL("../../data/research_literature.json", import.meta.url).href;
 
 type SearchResult = {
     paper: Paper;

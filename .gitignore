@@ -5,5 +5,5 @@ __pycache__/
 venv/
 legacy/
 node_modules/
-site/dist/
+dist/
 _site/
