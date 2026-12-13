@@ -1,0 +1,62 @@
+name: deploy pages
+
+on:
+  push:
+    branches:
+      - V2
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: checkout
+        uses: actions/checkout@v6
+
+      - name: set up node
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+
+      - name: install dependencies
+        run: npm install
+
+      - name: check typescript
+        run: npm run check
+
+      - name: build typescript
+        run: npm run build
+
+      - name: assemble site
+        run: |
+          mkdir -p _site
+          cp site/index.html _site/index.html
+          cp site/styles.css _site/styles.css
+          cp -R site/dist _site/dist
+          cp -R data _site/data
+
+      - name: configure pages
+        uses: actions/configure-pages@v5
+
+      - name: upload pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: ./_site
+
+      - name: deploy pages
+        id: deployment
+        uses: actions/deploy-pages@v4
