@@ -325,12 +325,46 @@ async function main(): Promise<void> {
 
     updateDisplaySettings();
 
+    const closeSettingsPanel = (): void => {
+        settingsPanel.hidden = true;
+        settingsButton.setAttribute("aria-expanded", "false");
+    };
+
     settingsButton.addEventListener("click", () => {
         settingsPanel.hidden = !settingsPanel.hidden;
         settingsButton.setAttribute(
             "aria-expanded",
             String(!settingsPanel.hidden),
         );
+    });
+
+    document.addEventListener("click", (event) => {
+        if (settingsPanel.hidden) {
+            return;
+        }
+
+        const target = event.target;
+
+        if (!(target instanceof Node)) {
+            return;
+        }
+
+        const clickedSettings =
+            settingsPanel.contains(target) ||
+            settingsButton.contains(target);
+
+        if (!clickedSettings) {
+            closeSettingsPanel();
+        }
+    });
+
+    document.addEventListener("keydown", (event) => {
+        if (event.key !== "Escape" || settingsPanel.hidden) {
+            return;
+        }
+
+        closeSettingsPanel();
+        settingsButton.focus();
     });
 
     themeSelect.addEventListener("change", () => {

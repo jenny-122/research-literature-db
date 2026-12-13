@@ -117,8 +117,11 @@ body {
 }
 
 main {
-    width: min(900px, calc(100% - 2rem));
-    margin: 0 auto;
+    width: min(
+        76rem,
+        calc(100% - clamp(2rem, 8vw, 8rem))
+    );
+    margin-inline: auto;
     padding: 0 0 2rem;
 }
 
@@ -164,11 +167,20 @@ main {
     top: calc(100% + 0.5rem);
     left: 0;
     z-index: 20;
-    width: 240px;
+    box-sizing: border-box;
+    width: min(17rem, calc(100vw - 2rem));
     padding: 1rem;
     border: 1px solid var(--border-color);
     border-radius: 0.5rem;
     background: var(--surface-color);
+    background:
+        color-mix(
+            in srgb,
+            var(--surface-color) 78%,
+            transparent
+        );
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
 }
 
 .settings-panel label {
