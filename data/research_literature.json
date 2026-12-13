@@ -4573,7 +4573,9 @@
       "abstract": null,
       "summary": null,
       "tags": [
-        "paraphrase recognition, domain knowledge, and semantic structure"
+        "paraphrase",
+        "semantic representations",
+        "semantic similarity"
       ],
       "related_projects": [
         "short-answer-research"
@@ -8510,7 +8512,7 @@
       "abstract": null,
       "summary": null,
       "tags": [
-        "source matching and ai-text detection"
+        "ai text detection"
       ],
       "related_projects": [
         "short-answer-research"
@@ -9320,7 +9322,10 @@
       "abstract": null,
       "summary": null,
       "tags": [
-        "paraphrase recognition, domain knowledge, and semantic structure"
+        "meaning preservation",
+        "paraphrase",
+        "representation structure",
+        "semantic representations"
       ],
       "related_projects": [
         "short-answer-research"
@@ -9390,7 +9395,11 @@
       "abstract": null,
       "summary": null,
       "tags": [
-        "source matching and ai-text detection"
+        "ai text detection",
+        "paraphrase",
+        "retrieval",
+        "semantic robustness",
+        "source matching"
       ],
       "related_projects": [
         "short-answer-research"
@@ -10266,7 +10275,10 @@
       "abstract": null,
       "summary": null,
       "tags": [
-        "paraphrase recognition, domain knowledge, and semantic structure"
+        "paraphrase",
+        "retrieval",
+        "semantic similarity",
+        "short answer grading"
       ],
       "related_projects": [
         "short-answer-research"
@@ -11483,7 +11495,9 @@
       "abstract": null,
       "summary": null,
       "tags": [
-        "paraphrase recognition, domain knowledge, and semantic structure"
+        "domain knowledge",
+        "paraphrase",
+        "semantic similarity"
       ],
       "related_projects": [
         "short-answer-research"
@@ -11841,7 +11855,9 @@
       "abstract": null,
       "summary": null,
       "tags": [
-        "paraphrase recognition, domain knowledge, and semantic structure"
+        "cross-lingual",
+        "paraphrase",
+        "semantic robustness"
       ],
       "related_projects": [
         "short-answer-research"
@@ -11909,7 +11925,9 @@
       "abstract": null,
       "summary": null,
       "tags": [
-        "paraphrase recognition, domain knowledge, and semantic structure"
+        "controlled perturbations",
+        "paraphrase",
+        "semantic robustness"
       ],
       "related_projects": [
         "short-answer-research"
@@ -14942,7 +14960,7 @@
       "abstract": null,
       "summary": null,
       "tags": [
-        "source matching and ai-text detection"
+        "source matching"
       ],
       "related_projects": [
         "short-answer-research"
