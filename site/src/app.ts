@@ -116,16 +116,16 @@ function renderMetadata(paper: Paper, query: string): HTMLElement {
         hasContent = true;
     };
 
-    if (paper.authors.length > 0) {
-        appendPart(highlightText(paper.authors.join(", "), query));
-    }
-
     if (paper.year !== null) {
         appendPart(paper.year.toString());
     }
 
     if (paper.venue) {
         appendPart(highlightText(paper.venue, query));
+    }
+
+    if (paper.authors.length > 0) {
+        appendPart(highlightText(paper.authors.join(", "), query));
     }
 
     return metadata;
