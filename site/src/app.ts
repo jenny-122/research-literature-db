@@ -12,28 +12,44 @@ type SearchResult = {
     matches: SearchMatch[];
 };
 
-type ThemeName = "nord" | "catppuccin";
+type ThemeName = "nord" | "catppuccin" | "periwinkle";
 type Appearance = "system" | "light" | "dark";
 type FontName = "arial" | "atkinson";
+type HighlightName = "periwinkle" | "blue-gray" | "pink" | "matcha";
 
 type DisplaySettings = {
     theme: ThemeName;
     appearance: Appearance;
     font: FontName;
+    highlight: HighlightName;
 };
 
 function loadDisplaySettings(): DisplaySettings {
     const storedTheme = localStorage.getItem("theme");
     const storedAppearance = localStorage.getItem("appearance");
     const storedFont = localStorage.getItem("font");
+    const storedHighlight = localStorage.getItem("highlight");
+
+    const theme: ThemeName =
+        storedTheme === "catppuccin" || storedTheme === "periwinkle"
+            ? storedTheme
+            : "nord";
+
+    const highlight: HighlightName =
+        storedHighlight === "blue-gray" ||
+        storedHighlight === "pink" ||
+        storedHighlight === "matcha"
+            ? storedHighlight
+            : "periwinkle";
 
     return {
-        theme: storedTheme === "catppuccin" ? "catppuccin" : "nord",
+        theme,
         appearance:
             storedAppearance === "light" || storedAppearance === "dark"
                 ? storedAppearance
                 : "system",
         font: storedFont === "atkinson" ? "atkinson" : "arial",
+        highlight,
     };
 }
 
@@ -41,6 +57,7 @@ function saveDisplaySettings(settings: DisplaySettings): void {
     localStorage.setItem("theme", settings.theme);
     localStorage.setItem("appearance", settings.appearance);
     localStorage.setItem("font", settings.font);
+    localStorage.setItem("highlight", settings.highlight);
 }
 
 function resolveAppearance(appearance: Appearance): "light" | "dark" {
@@ -55,6 +72,7 @@ function applyDisplaySettings(settings: DisplaySettings): void {
     document.documentElement.dataset.theme = settings.theme;
     document.documentElement.dataset.mode = resolveAppearance(settings.appearance);
     document.documentElement.dataset.font = settings.font;
+    document.documentElement.dataset.highlight = settings.highlight;
 }
 
 async function loadPapers(): Promise<Paper[]> {
@@ -263,6 +281,8 @@ async function main(): Promise<void> {
         document.querySelector<HTMLSelectElement>("#appearance-select");
     const fontSelect =
         document.querySelector<HTMLSelectElement>("#font-select");
+    const highlightSelect =
+        document.querySelector<HTMLSelectElement>("#highlight-select");
     const themeToggle =
         document.querySelector<HTMLButtonElement>("#theme-toggle");
 
@@ -275,6 +295,7 @@ async function main(): Promise<void> {
         !themeSelect ||
         !appearanceSelect ||
         !fontSelect ||
+        !highlightSelect ||
         !themeToggle
     ) {
         throw new Error("missing required page elements");
@@ -288,6 +309,7 @@ async function main(): Promise<void> {
         themeSelect.value = settings.theme;
         appearanceSelect.value = settings.appearance;
         fontSelect.value = settings.font;
+        highlightSelect.value = settings.highlight;
 
         const mode = resolveAppearance(settings.appearance);
         themeToggle.setAttribute(
@@ -322,6 +344,12 @@ async function main(): Promise<void> {
 
     fontSelect.addEventListener("change", () => {
         settings.font = fontSelect.value as FontName;
+        saveDisplaySettings(settings);
+        updateDisplaySettings();
+    });
+
+    highlightSelect.addEventListener("change", () => {
+        settings.highlight = highlightSelect.value as HighlightName;
         saveDisplaySettings(settings);
         updateDisplaySettings();
     });
