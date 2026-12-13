@@ -113,7 +113,8 @@
       "abstract": null,
       "summary": null,
       "tags": [
-        "rubric generation, refinement, and evidence alignment"
+        "rubrics",
+        "short answer grading"
       ],
       "related_projects": [
         "short-answer-research"
@@ -194,7 +195,10 @@
       "abstract": "Rubrics define explicit criteria for evidence of learning. The paper studies guided rubric-answer alignment and reports that rubric-supplied models transfer better to unseen questions than an instance-based classifier.",
       "summary": null,
       "tags": [
-        "rubric generation, refinement, and evidence alignment"
+        "generalization",
+        "rubric alignment",
+        "rubrics",
+        "short answer grading"
       ],
       "related_projects": [
         "short-answer-research"
@@ -1250,7 +1254,9 @@
       "abstract": null,
       "summary": null,
       "tags": [
-        "rubric generation, refinement, and evidence alignment"
+        "evaluation",
+        "rubric generation",
+        "rubrics"
       ],
       "related_projects": [
         "short-answer-research"
@@ -1625,9 +1631,9 @@
       "summary": "Introduces a German STEM rubric-based benchmark and compares scoring approaches on seen and unseen questions.",
       "tags": [
         "grading benchmarks",
-        "grading triage",
         "rubric alignment",
-        "short-answer grading, structure, review routing, and evaluation",
+        "rubrics",
+        "short answer grading",
         "stem assessment",
         "unseen questions"
       ],
@@ -1744,7 +1750,10 @@
       "abstract": null,
       "summary": null,
       "tags": [
-        "rubric generation, refinement, and evidence alignment"
+        "evaluation",
+        "rubric alignment",
+        "rubrics",
+        "short answer grading"
       ],
       "related_projects": [
         "short-answer-research"
@@ -1820,7 +1829,10 @@
       "abstract": null,
       "summary": null,
       "tags": [
-        "rubric generation, refinement, and evidence alignment"
+        "evaluation",
+        "rubric alignment",
+        "rubric generation",
+        "rubrics"
       ],
       "related_projects": [
         "short-answer-research"
@@ -1898,7 +1910,6 @@
         "interpretability",
         "RAG",
         "rubric generation",
-        "rubric side",
         "rubrics"
       ],
       "related_projects": [
@@ -2020,12 +2031,11 @@
       "summary": "AGRAA represents rubric aspects as low-dimensional embedding subspaces and scores answer alignment against them.",
       "tags": [
         "aspect level scoring",
-        "grading triage",
-        "relational structure, geometry, and information preservation",
         "representation geometry",
         "representations",
         "rubric alignment",
-        "short-answer grading, structure, review routing, and evaluation",
+        "rubrics",
+        "short answer grading",
         "structured grading"
       ],
       "related_projects": [
@@ -2397,7 +2407,9 @@
       "abstract": "The authors create surrogate training datasets for context-dependent, rubric-based grading from a small confidential PISA reference dataset. Early experiments suggest one generation method may improve model training.",
       "summary": null,
       "tags": [
-        "rubric generation, refinement, and evidence alignment"
+        "low resource",
+        "rubrics",
+        "short answer grading"
       ],
       "related_projects": [
         "short-answer-research"
@@ -4932,7 +4944,11 @@
       "abstract": null,
       "summary": null,
       "tags": [
-        "rubric generation, refinement, and evidence alignment"
+        "RAG",
+        "rubric alignment",
+        "rubric generation",
+        "rubrics",
+        "short answer grading"
       ],
       "related_projects": [
         "short-answer-research"
@@ -6901,7 +6917,8 @@
       "abstract": null,
       "summary": null,
       "tags": [
-        "rubric generation, refinement, and evidence alignment"
+        "rubric generation",
+        "rubrics"
       ],
       "related_projects": [
         "short-answer-research"
@@ -10316,7 +10333,7 @@
       "abstract": null,
       "summary": null,
       "tags": [
-        "rubric criteria, labels, and feedback"
+        "short answer grading"
       ],
       "related_projects": [
         "short-answer-research"
@@ -11719,13 +11736,11 @@
       "abstract": null,
       "summary": "Adds rubric information through word-level attention to identify score-relevant answer content in low-resource scoring.",
       "tags": [
-        "grading triage",
         "low resource",
-        "relational structure, geometry, and information preservation",
         "representations",
         "rubric alignment",
+        "rubrics",
         "short answer grading",
-        "short-answer grading, structure, review routing, and evaluation",
         "structured grading"
       ],
       "related_projects": [
@@ -13833,9 +13848,7 @@
         "generalization",
         "grading benchmarks",
         "grading triage",
-        "rubric criteria, labels, and feedback",
         "short answer grading",
-        "short-answer grading, structure, review routing, and evaluation",
         "textual entailment"
       ],
       "related_projects": [
