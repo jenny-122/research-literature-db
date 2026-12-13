@@ -15,7 +15,7 @@ type SearchResult = {
 type ThemeName = "nord" | "catppuccin" | "periwinkle";
 type Appearance = "system" | "light" | "dark";
 type FontName = "arial" | "atkinson";
-type HighlightName = "periwinkle" | "blue-gray" | "pink" | "matcha";
+type HighlightName = "periwinkle" | "blue" | "pink" | "matcha" | "aqua";
 
 type DisplaySettings = {
     theme: ThemeName;
@@ -36,11 +36,14 @@ function loadDisplaySettings(): DisplaySettings {
             : "nord";
 
     const highlight: HighlightName =
-        storedHighlight === "blue-gray" ||
-        storedHighlight === "pink" ||
-        storedHighlight === "matcha"
-            ? storedHighlight
-            : "periwinkle";
+        storedHighlight === "blue-gray"
+            ? "blue"
+            : storedHighlight === "blue" ||
+                storedHighlight === "pink" ||
+                storedHighlight === "matcha" ||
+                storedHighlight === "aqua"
+              ? storedHighlight
+              : "periwinkle";
 
     return {
         theme,

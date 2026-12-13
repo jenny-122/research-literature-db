@@ -16,71 +16,74 @@
 </head>
 <body>
     <main>
-        <header class="site-header">
-            <div class="settings">
-                <button
-                    id="settings-button"
-                    class="header-button"
-                    type="button"
-                    aria-expanded="false"
-                    aria-controls="settings-panel"
-                >
-                    ⚙ Settings
-                </button>
+        <header class="sticky-header">
+            <div class="site-header">
+                <div class="settings">
+                    <button
+                        id="settings-button"
+                        class="header-button"
+                        type="button"
+                        aria-expanded="false"
+                        aria-controls="settings-panel"
+                    >
+                        ⚙ Settings
+                    </button>
 
-                <div id="settings-panel" class="settings-panel" hidden>
-                    <label for="theme-select">Theme</label>
-                    <select id="theme-select">
-                        <option value="nord">Nord</option>
-                        <option value="catppuccin">Catppuccin</option>
-                        <option value="periwinkle">Periwinkle</option>
-                    </select>
+                    <div id="settings-panel" class="settings-panel" hidden>
+                        <label for="theme-select">Theme</label>
+                        <select id="theme-select">
+                            <option value="nord">Nord</option>
+                            <option value="catppuccin">Catppuccin</option>
+                            <option value="periwinkle">Periwinkle</option>
+                        </select>
 
-                    <label for="appearance-select">Appearance</label>
-                    <select id="appearance-select">
-                        <option value="system">System</option>
-                        <option value="light">Light</option>
-                        <option value="dark">Dark</option>
-                    </select>
+                        <label for="appearance-select">Appearance</label>
+                        <select id="appearance-select">
+                            <option value="system">System</option>
+                            <option value="light">Light</option>
+                            <option value="dark">Dark</option>
+                        </select>
 
-                    <label for="font-select">Font</label>
-                    <select id="font-select">
-                        <option value="arial">Arial</option>
-                        <option value="atkinson">Atkinson Hyperlegible Next</option>
-                    </select>
+                        <label for="font-select">Font</label>
+                        <select id="font-select">
+                            <option value="arial">Arial</option>
+                            <option value="atkinson">Atkinson Hyperlegible Next</option>
+                        </select>
 
-                    <label for="highlight-select">Highlight</label>
-                    <select id="highlight-select">
-                        <option value="periwinkle">Pastel periwinkle</option>
-                        <option value="blue-gray">Pastel blue-gray</option>
-                        <option value="pink">Cool pastel pink</option>
-                        <option value="matcha">Pastel matcha green</option>
-                    </select>
+                        <label for="highlight-select">Highlight</label>
+                        <select id="highlight-select">
+                            <option value="periwinkle">Pastel periwinkle</option>
+                            <option value="blue">Pastel blue</option>
+                            <option value="pink">Cool pastel pink</option>
+                            <option value="matcha">Pastel matcha green</option>
+                            <option value="aqua">Pastel aqua</option>
+                        </select>
+                    </div>
                 </div>
+
+                <h1>Research Literature</h1>
+
+                <button
+                    id="theme-toggle"
+                    class="header-button theme-toggle"
+                    type="button"
+                    aria-label="Switch to dark mode"
+                >
+                    <span class="theme-icon sun" aria-hidden="true">☀</span>
+                    <span class="theme-icon moon" aria-hidden="true">☾</span>
+                </button>
             </div>
 
-            <h1>Research Literature</h1>
-
-            <button
-                id="theme-toggle"
-                class="header-button theme-toggle"
-                type="button"
-                aria-label="Switch to dark mode"
-            >
-                <span class="theme-icon sun" aria-hidden="true">☀</span>
-                <span class="theme-icon moon" aria-hidden="true">☾</span>
-            </button>
+            <div class="search-controls">
+                <label for="search">Search</label>
+                <input
+                    id="search"
+                    type="search"
+                    placeholder="title, author, venue, tag, or project"
+                    autocomplete="off"
+                >
+            </div>
         </header>
-
-        <div class="search-controls">
-            <label for="search">Search</label>
-            <input
-                id="search"
-                type="search"
-                placeholder="title, author, venue, tag, or project"
-                autocomplete="off"
-            >
-        </div>
 
         <p id="count" aria-live="polite"></p>
         <section id="results" aria-label="Literature results"></section>
