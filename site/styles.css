@@ -19,12 +19,14 @@ main {
 
 header {
     margin-bottom: 2rem;
+    text-align: center;
 }
 
 label {
     display: block;
     margin-bottom: 0.5rem;
     font-weight: 600;
+    text-align: center;
 }
 
 input[type="search"] {
