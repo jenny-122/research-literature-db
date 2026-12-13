@@ -605,11 +605,11 @@
       "identifiers": {
         "doi": null,
         "anthology_id": null,
-        "arxiv_id": null,
+        "arxiv_id": "2604.13327",
         "source_ids": []
       },
       "urls": {
-        "primary": null,
+        "primary": "https://proceedings.mlsys.org/paper_files/paper/2026/hash/53d3f45797970d323bd8a0d379c525aa-Abstract-Conference.html",
         "pdf": null,
         "code": null,
         "data": null,
@@ -886,7 +886,13 @@
     {
       "id": "2026-explainable-disentangled-representation-learning-for-ge",
       "title": "Explainable Disentangled Representation Learning for Generalizable Authorship Attribution in the Era of Generative AI",
-      "authors": [],
+      "authors": [
+        "Hieu Man",
+        "Van-Cuong Pham",
+        "Nghia Trung Ngo",
+        "Franck Dernoncourt",
+        "Thien Huu Nguyen"
+      ],
       "year": 2026,
       "venue": "ACL 2026",
       "publication_status": null,
@@ -897,7 +903,7 @@
         "source_ids": []
       },
       "urls": {
-        "primary": null,
+        "primary": "https://aclanthology.org/2026.acl-long.2018/",
         "pdf": null,
         "code": null,
         "data": null,
@@ -1146,7 +1152,11 @@
     {
       "id": "2026-learned-sparse-lexical-representations-for-large-scale",
       "title": "Learned Sparse Lexical Representations for Large-scale Authorship Attribution",
-      "authors": [],
+      "authors": [
+        "Jian Zhu",
+        "Su Yuan",
+        "Changbing Yang"
+      ],
       "year": 2026,
       "venue": "Findings of EMNLP 2026",
       "publication_status": null,
@@ -1157,7 +1167,7 @@
         "source_ids": []
       },
       "urls": {
-        "primary": null,
+        "primary": "https://aclanthology.org/2026.findings-emnlp.400/",
         "pdf": null,
         "code": null,
         "data": null,
@@ -1285,7 +1295,7 @@
         "source_ids": []
       },
       "urls": {
-        "primary": null,
+        "primary": "https://proceedings.mlr.press/v306/jiang26k.html",
         "pdf": null,
         "code": null,
         "data": null,
@@ -2072,7 +2082,11 @@
     {
       "id": "2026-score-based-likelihood-ratios-for-authorship-verificati",
       "title": "Score-based likelihood ratios for authorship verification with authorship embeddings",
-      "authors": [],
+      "authors": [
+        "Rachel Longjohn",
+        "Kai Nelson",
+        "Padhraic Smyth"
+      ],
       "year": 2026,
       "venue": "Journal of the Royal Statistical Society Series A",
       "publication_status": null,
@@ -2083,7 +2097,7 @@
         "source_ids": []
       },
       "urls": {
-        "primary": null,
+        "primary": "https://doi.org/10.1093/jrsssa/qnag115",
         "pdf": null,
         "code": null,
         "data": null,
@@ -2130,7 +2144,11 @@
     {
       "id": "2026-steb-style-text-embedding-benchmark",
       "title": "STEB: Style Text Embedding Benchmark",
-      "authors": [],
+      "authors": [
+        "Rafael Alberto Rivera Soto",
+        "Anna Wegmann",
+        "Cristina Aggazzotti"
+      ],
       "year": 2026,
       "venue": "EMNLP 2026",
       "publication_status": null,
@@ -2141,7 +2159,7 @@
         "source_ids": []
       },
       "urls": {
-        "primary": null,
+        "primary": "https://aclanthology.org/2026.emnlp-main.572/",
         "pdf": null,
         "code": null,
         "data": null,
@@ -2188,7 +2206,12 @@
     {
       "id": "2026-stylometric-detection-of-ai-generated-texts-evidence-fr",
       "title": "Stylometric detection of AI-generated texts: evidence from human and machine-written essays",
-      "authors": [],
+      "authors": [
+        "Rongzhi Chen",
+        "Shizhao Xiong",
+        "Jingqi He",
+        "Gordon J Ross"
+      ],
       "year": 2026,
       "venue": "Digital Scholarship in the Humanities",
       "publication_status": null,
@@ -2199,7 +2222,7 @@
         "source_ids": []
       },
       "urls": {
-        "primary": null,
+        "primary": "https://doi.org/10.1093/llc/fqag064",
         "pdf": null,
         "code": null,
         "data": null,
@@ -2246,7 +2269,11 @@
     {
       "id": "2026-the-impostors-method-as-a-statistical-test-for-authorsh",
       "title": "The Impostors Method as a Statistical Test for Authorship Verification With Large Language Models as Sampling Source for Hard Negatives",
-      "authors": [],
+      "authors": [
+        "Klara M. Gutekunst",
+        "Yaron Winter",
+        "Martin Potthast"
+      ],
       "year": 2026,
       "venue": "Findings of EMNLP 2026",
       "publication_status": null,
@@ -2257,7 +2284,7 @@
         "source_ids": []
       },
       "urls": {
-        "primary": null,
+        "primary": "https://aclanthology.org/2026.findings-emnlp.164/",
         "pdf": null,
         "code": null,
         "data": null,
@@ -2409,7 +2436,12 @@
     {
       "id": "2026-trends-and-challenges-in-authorship-analysis-a-review-o",
       "title": "Trends and challenges in authorship analysis: a review of ML, DL, and LLM approaches",
-      "authors": [],
+      "authors": [
+        "Nudrat Habib",
+        "Tosin Adewumi",
+        "Marcus Liwicki",
+        "Elisa Barney"
+      ],
       "year": 2026,
       "venue": "Language Resources and Evaluation",
       "publication_status": null,
@@ -2420,7 +2452,7 @@
         "source_ids": []
       },
       "urls": {
-        "primary": null,
+        "primary": "https://doi.org/10.1007/s10579-026-09951-7",
         "pdf": null,
         "code": null,
         "data": null,
@@ -2554,7 +2586,12 @@
     {
       "id": "2026-where-does-authorship-signal-emerge-in-encoder-based-la",
       "title": "Where Does Authorship Signal Emerge in Encoder-Based Language Models?",
-      "authors": [],
+      "authors": [
+        "Francis Kulumba",
+        "Guillaume Vimont",
+        "Laurent Romary",
+        "Florian Cafiero"
+      ],
       "year": 2026,
       "venue": "BlackboxNLP 2026",
       "publication_status": null,
@@ -2565,7 +2602,7 @@
         "source_ids": []
       },
       "urls": {
-        "primary": null,
+        "primary": "https://aclanthology.org/2026.blackboxnlp-1.47/",
         "pdf": null,
         "code": null,
         "data": null,
@@ -4250,7 +4287,14 @@
     {
       "id": "2025-latent-space-interpretation-for-stylistic-analysis-and",
       "title": "Latent Space Interpretation for Stylistic Analysis and Explainable Authorship Attribution",
-      "authors": [],
+      "authors": [
+        "Milad Alshomary",
+        "Narutatsu Ri",
+        "Marianna Apidianaki",
+        "Ajay Patel",
+        "Smaranda Muresan",
+        "Kathleen McKeown"
+      ],
       "year": 2025,
       "venue": "COLING 2025",
       "publication_status": null,
@@ -4261,7 +4305,7 @@
         "source_ids": []
       },
       "urls": {
-        "primary": null,
+        "primary": "https://aclanthology.org/2025.coling-main.75/",
         "pdf": null,
         "code": null,
         "data": null,
@@ -4307,19 +4351,36 @@
     },
     {
       "id": "2025-overview-of-pan-2025",
-      "title": "Overview of PAN 2025",
-      "authors": [],
+      "title": "Overview of PAN 2025: Voight-Kampff Generative AI Detection, Multilingual Text Detoxification, Multi-Author Writing Style Analysis, and Generative Plagiarism Detection",
+      "authors": [
+        "Janek Bevendorff",
+        "Daryna Dementieva",
+        "Maik Fröbe",
+        "Bela Gipp",
+        "André Greiner-Petter",
+        "Jussi Karlgren",
+        "Maximilian Mayerl",
+        "Preslav Nakov",
+        "Alexander Panchenko",
+        "Martin Potthast",
+        "Artem Shelmanov",
+        "Efstathios Stamatatos",
+        "Benno Stein",
+        "Yuxia Wang",
+        "Matti Wiegmann",
+        "Eva Zangerle"
+      ],
       "year": 2025,
       "venue": "PAN at CLEF",
       "publication_status": null,
       "identifiers": {
-        "doi": null,
+        "doi": "10.1007/978-3-032-04354-2_21",
         "anthology_id": null,
         "arxiv_id": null,
         "source_ids": []
       },
       "urls": {
-        "primary": null,
+        "primary": "https://doi.org/10.1007/978-3-032-04354-2_21",
         "pdf": null,
         "code": null,
         "data": null,
@@ -5043,7 +5104,12 @@
     {
       "id": "2025-the-million-authors-corpus-a-cross-lingual-and-cross-do",
       "title": "The Million Authors Corpus: A Cross-Lingual and Cross-Domain Wikipedia Dataset for Authorship Verification",
-      "authors": [],
+      "authors": [
+        "Abraham Israeli",
+        "Shuai Liu",
+        "Jonathan May",
+        "David Jurgens"
+      ],
       "year": 2025,
       "venue": "Findings of ACL 2025",
       "publication_status": null,
@@ -5054,7 +5120,7 @@
         "source_ids": []
       },
       "urls": {
-        "primary": null,
+        "primary": "https://aclanthology.org/2025.findings-acl.1335/",
         "pdf": null,
         "code": null,
         "data": null,
@@ -11084,7 +11150,16 @@
     {
       "id": "2020-overview-of-the-cross-domain-authorship-verification-ta",
       "title": "Overview of the Cross-Domain Authorship Verification Task at PAN 2020",
-      "authors": [],
+      "authors": [
+        "Mike Kestemont",
+        "Enrique Manjavacas",
+        "Ilia Markov",
+        "Janek Bevendorff",
+        "Matti Wiegmann",
+        "Efstathios Stamatatos",
+        "Martin Potthast",
+        "Benno Stein"
+      ],
       "year": 2020,
       "venue": "PAN at CLEF",
       "publication_status": null,
@@ -11095,7 +11170,7 @@
         "source_ids": []
       },
       "urls": {
-        "primary": null,
+        "primary": "https://ceur-ws.org/Vol-2696/paper_264.pdf",
         "pdf": null,
         "code": null,
         "data": null,
@@ -14116,7 +14191,7 @@
         "source_ids": []
       },
       "urls": {
-        "primary": null,
+        "primary": "https://doi.org/10.1002/asi.21001",
         "pdf": null,
         "code": null,
         "data": null,
@@ -14620,7 +14695,7 @@
         "source_ids": []
       },
       "urls": {
-        "primary": null,
+        "primary": "https://doi.org/10.1093/llc/17.3.267",
         "pdf": null,
         "code": null,
         "data": null,
