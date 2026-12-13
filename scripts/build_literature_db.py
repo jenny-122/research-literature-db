@@ -8,7 +8,7 @@ from urllib.parse import urlparse
 
 def parse_args():
     parser = argparse.ArgumentParser(
-        description='Rebuild the canonical literature database from legacy JSON sources.'
+        description='Build the literature database from JSON sources.'
     )
     parser.add_argument(
         '--input-dir',

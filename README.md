@@ -13,7 +13,7 @@ research-literature-db/
 ├── docs/
 │   └── literature_ingestion_guide.md
 ├── scripts/
-│   ├── build_canonical_literature.py
+│   ├── build_literature_db.py
 │   └── validate_literature.py
 ├── reports/
 │   └── migration_report.json
@@ -39,12 +39,12 @@ python scripts/validate_literature.py
 
 ## rebuilding from legacy JSON
 
-`scripts/build_canonical_literature.py` is a migration/rebuild script for the older overlapping JSON collections. It is not required for normal paper additions.
+`scripts/build_literature_db.py` is a migration/rebuild script for the older overlapping JSON collections. It is not required for normal paper additions.
 
 Legacy source files are intentionally not part of the canonical repository. If a rebuild is needed, place or materialize them in a local directory and run:
 
 ```bash
-python scripts/build_canonical_literature.py \
+python scripts/build_literature_db.py \
   --input-dir legacy \
   --output data/research_literature.json \
   --report reports/migration_report.json
