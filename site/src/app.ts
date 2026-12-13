@@ -1,6 +1,15 @@
-import type { LiteratureDatabase, Paper } from "./types.js";
+import type {
+    LiteratureDatabase,
+    Paper,
+    SearchMatch,
+} from "./types.js";
 
 const dataUrl = "./data/research_literature.json";
+
+type SearchResult = {
+    paper: Paper;
+    matches: SearchMatch[];
+};
 
 async function loadPapers(): Promise<Paper[]> {
     const response = await fetch(dataUrl);
@@ -13,48 +22,185 @@ async function loadPapers(): Promise<Paper[]> {
     return database.papers;
 }
 
-function matchesSearch(paper: Paper, query: string): boolean {
-    const text = [
-        paper.title,
-        ...paper.authors,
-        paper.venue ?? "",
-        ...paper.tags,
-        ...paper.related_projects,
-    ]
-        .join(" ")
-        .toLowerCase();
+function searchPaper(paper: Paper, query: string): SearchMatch[] {
+    const normalizedQuery = query.toLowerCase();
 
-    return text.includes(query.toLowerCase());
+    const fields: Array<{
+        field: SearchMatch["field"];
+        values: string[];
+    }> = [
+        { field: "title", values: [paper.title] },
+        { field: "author", values: paper.authors },
+        { field: "venue", values: paper.venue ? [paper.venue] : [] },
+        { field: "tag", values: paper.tags },
+    ];
+
+    return fields.flatMap(({ field, values }) =>
+        values
+            .filter((value) => value.toLowerCase().includes(normalizedQuery))
+            .map((value) => ({ field, value })),
+    );
 }
 
-function renderPaper(paper: Paper): HTMLElement {
+function getSearchResults(papers: Paper[], query: string): SearchResult[] {
+    if (!query) {
+        return papers.map((paper) => ({ paper, matches: [] }));
+    }
+
+    return papers
+        .map((paper) => ({
+            paper,
+            matches: searchPaper(paper, query),
+        }))
+        .filter(({ matches }) => matches.length > 0);
+}
+
+function highlightText(text: string, query: string): DocumentFragment {
+    const fragment = document.createDocumentFragment();
+
+    if (!query) {
+        fragment.append(text);
+        return fragment;
+    }
+
+    const lowerText = text.toLowerCase();
+    const lowerQuery = query.toLowerCase();
+
+    let start = 0;
+    let matchIndex = lowerText.indexOf(lowerQuery);
+
+    while (matchIndex !== -1) {
+        fragment.append(text.slice(start, matchIndex));
+
+        const mark = document.createElement("mark");
+        mark.textContent = text.slice(matchIndex, matchIndex + query.length);
+        fragment.append(mark);
+
+        start = matchIndex + query.length;
+        matchIndex = lowerText.indexOf(lowerQuery, start);
+    }
+
+    fragment.append(text.slice(start));
+    return fragment;
+}
+
+function renderTitle(paper: Paper, query: string): HTMLHeadingElement {
+    const title = document.createElement("h2");
+
+    if (paper.urls.primary) {
+        const link = document.createElement("a");
+        link.href = paper.urls.primary;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.append(highlightText(paper.title, query));
+        title.append(link);
+    } else {
+        title.append(highlightText(paper.title, query));
+    }
+
+    return title;
+}
+
+function renderMetadata(paper: Paper, query: string): HTMLElement {
+    const metadata = document.createElement("p");
+    metadata.className = "paper-metadata";
+
+    let hasContent = false;
+
+    const appendPart = (content: string | DocumentFragment): void => {
+        if (hasContent) {
+            metadata.append(" · ");
+        }
+
+        metadata.append(content);
+        hasContent = true;
+    };
+
+    if (paper.authors.length > 0) {
+        appendPart(highlightText(paper.authors.join(", "), query));
+    }
+
+    if (paper.year !== null) {
+        appendPart(paper.year.toString());
+    }
+
+    if (paper.venue) {
+        appendPart(highlightText(paper.venue, query));
+    }
+
+    return metadata;
+}
+
+function renderTags(paper: Paper, query: string): HTMLElement | null {
+    if (paper.tags.length === 0) {
+        return null;
+    }
+
+    const tags = document.createElement("p");
+    tags.className = "paper-tags";
+    tags.append("tags: ");
+
+    paper.tags.forEach((tag, index) => {
+        if (index > 0) {
+            tags.append(" · ");
+        }
+
+        tags.append(highlightText(tag, query));
+    });
+
+    return tags;
+}
+
+function renderMatchReason(matches: SearchMatch[]): HTMLElement {
+    const reason = document.createElement("p");
+    reason.className = "search-reason";
+
+    const fields = [...new Set(matches.map((match) => match.field))];
+    const label = fields.length === 1 ? "match" : "matches";
+
+    reason.textContent = `${label}: ${fields.join(", ")}`;
+    return reason;
+}
+
+function renderPaper(
+    paper: Paper,
+    query: string,
+    matches: SearchMatch[],
+): HTMLElement {
     const article = document.createElement("article");
     article.className = "paper";
 
-    const title = document.createElement("h2");
-    title.textContent = paper.title;
+    article.append(
+        renderTitle(paper, query),
+        renderMetadata(paper, query),
+    );
 
-    const metadata = document.createElement("p");
-    metadata.className = "paper-metadata";
-    metadata.textContent = [
-        paper.authors.join(", "),
-        paper.year,
-        paper.venue,
-    ]
-        .filter(Boolean)
-        .join(" · ");
+    const tags = renderTags(paper, query);
+    if (tags) {
+        article.append(tags);
+    }
 
-    article.append(title, metadata);
+    if (query && matches.length > 0) {
+        article.append(renderMatchReason(matches));
+    }
+
     return article;
 }
 
 function renderPapers(
-    papers: Paper[],
+    searchResults: SearchResult[],
     results: HTMLElement,
     count: HTMLElement,
+    query: string,
 ): void {
-    results.replaceChildren(...papers.map(renderPaper));
-    count.textContent = `${papers.length} paper${papers.length === 1 ? "" : "s"}`;
+    results.replaceChildren(
+        ...searchResults.map(({ paper, matches }) =>
+            renderPaper(paper, query, matches),
+        ),
+    );
+
+    const paperCount = searchResults.length;
+    count.textContent = `${paperCount} paper${paperCount === 1 ? "" : "s"}`;
 }
 
 async function main(): Promise<void> {
@@ -67,15 +213,13 @@ async function main(): Promise<void> {
     }
 
     const papers = await loadPapers();
-    renderPapers(papers, results, count);
+    renderPapers(getSearchResults(papers, ""), results, count, "");
 
     searchInput.addEventListener("input", () => {
         const query = searchInput.value.trim();
-        const filtered = query
-            ? papers.filter((paper) => matchesSearch(paper, query))
-            : papers;
+        const searchResults = getSearchResults(papers, query);
 
-        renderPapers(filtered, results, count);
+        renderPapers(searchResults, results, count, query);
     });
 }
 

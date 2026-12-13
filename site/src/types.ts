@@ -25,6 +25,19 @@ export type SourceContext = {
     context?: unknown;
 };
 
+export type PaperUrls = {
+    primary: string | null;
+    pdf: string | null;
+    code: string | null;
+    data: string | null;
+    other: string[];
+};
+
+export type SearchMatch = {
+    field: "title" | "author" | "venue" | "tag";
+    value: string;
+};
+
 export type Paper = {
     id: string;
     title: string;
@@ -32,6 +45,7 @@ export type Paper = {
     year: number | null;
     venue: string | null;
     publication_status: string | null;
+    urls: PaperUrls;
     tags: string[];
     related_projects: string[];
     collections: string[];

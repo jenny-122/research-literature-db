@@ -1,4 +1,6 @@
 :root {
+    --highlight-color: #c7c9ff;
+
     font-family: Arial, Helvetica, sans-serif;
     line-height: 1.5;
 }
@@ -44,6 +46,22 @@ input[type="search"] {
     font-size: 1.1rem;
 }
 
+.paper-metadata,
+.paper-tags,
+.search-reason {
+    margin: 0.5rem 0 0;
+}
+
 .paper-metadata {
-    margin: 0;
+    margin-top: 0;
+}
+
+.search-reason {
+    font-size: 0.9rem;
+}
+
+mark {
+    background: var(--highlight-color);
+    color: inherit;
+    padding: 0;
 }
