@@ -86,7 +86,14 @@
     {
       "id": "2026-ai-supported-grading-and-rubric-refinement-for-free-res",
       "title": "AI-Supported Grading and Rubric Refinement for Free Response Questions",
-      "authors": [],
+      "authors": [
+        "Victor Zhao",
+        "Max Fowler",
+        "Yael Gertner",
+        "Seth Poulsen",
+        "Matthew West",
+        "Mariana Silva"
+      ],
       "year": 2026,
       "venue": "ACM SIGCSE Technical Symposium",
       "publication_status": null,
@@ -269,7 +276,12 @@
     {
       "id": "2026-beyond-static-question-banks-dynamic-knowledge-expansio",
       "title": "Beyond Static Question Banks: Dynamic Knowledge Expansion via LLM-Automated Graph Construction and Adaptive Generation",
-      "authors": [],
+      "authors": [
+        "Yingquan Wang",
+        "Tianyu Wei",
+        "Qinsi Li",
+        "Li Zeng"
+      ],
       "year": 2026,
       "venue": "arXiv",
       "publication_status": "preprint",
@@ -1214,7 +1226,11 @@
     {
       "id": "2026-learning-to-judge-llms-designing-and-applying-evaluatio",
       "title": "Learning to Judge: LLMs Designing and Applying Evaluation Rubrics",
-      "authors": [],
+      "authors": [
+        "Clemencia Siro",
+        "Pourya Aliannejadi",
+        "Mohammad Aliannejadi"
+      ],
       "year": 2026,
       "venue": "Findings of EACL",
       "publication_status": null,
@@ -1704,7 +1720,11 @@
     {
       "id": "2026-rubric-guided-prompting-for-automatic-assessment-scorin",
       "title": "Rubric-guided Prompting for Automatic Assessment Scoring",
-      "authors": [],
+      "authors": [
+        "Samiha Haque",
+        "Danula Hettiachchi",
+        "Daniel Beck"
+      ],
       "year": 2026,
       "venue": "ACM Learning @ Scale",
       "publication_status": null,
@@ -1768,7 +1788,19 @@
     {
       "id": "2026-rubricbench-aligning-model-generated-rubrics-with-human",
       "title": "RubricBench: Aligning Model-Generated Rubrics with Human Standards",
-      "authors": [],
+      "authors": [
+        "Junyi Zhou",
+        "Qiyuan Zhang",
+        "Yufei Wang",
+        "Fuyuan Lyu",
+        "Yidong Ming",
+        "Can Xu",
+        "Qingfeng Sun",
+        "Kai Zheng",
+        "Peng Kang",
+        "Xue Liu",
+        "Chen Ma"
+      ],
       "year": 2026,
       "venue": "ACL",
       "publication_status": null,
@@ -1832,7 +1864,10 @@
     {
       "id": "2026-rubricrag-towards-interpretable-and-reliable-llm-evalua",
       "title": "RubricRAG: Towards Interpretable and Reliable LLM Evaluation via Domain Knowledge Retrieval for Rubric Generation",
-      "authors": [],
+      "authors": [
+        "Kaustubh D. Dhole",
+        "Eugene Agichtein"
+      ],
       "year": 2026,
       "venue": "arXiv",
       "publication_status": "preprint",
@@ -2726,7 +2761,18 @@
     {
       "id": "2025-automated-identification-of-logical-errors-in-programs",
       "title": "Automated Identification of Logical Errors in Programs: Advancing Scalable Analysis of Student Misconceptions",
-      "authors": [],
+      "authors": [
+        "Muntasir Hoq",
+        "Ananya Rao",
+        "Reisha Jaishankar",
+        "Krish Piryani",
+        "Nithya Janapati",
+        "Jessica Vandenberg",
+        "Bradford Mott",
+        "Narges Norouzi",
+        "James Lester",
+        "Bita Akram"
+      ],
       "year": 2025,
       "venue": "EDM",
       "publication_status": null,
@@ -2897,7 +2943,12 @@
     {
       "id": "2025-cikt-a-collaborative-and-iterative-knowledge-tracing-fr",
       "title": "CIKT: A Collaborative and Iterative Knowledge Tracing Framework with Large Language Models",
-      "authors": [],
+      "authors": [
+        "Runze Li",
+        "Siyu Wu",
+        "Jun Wang",
+        "Wei Zhang"
+      ],
       "year": 2025,
       "venue": "EMNLP 2025",
       "publication_status": "peer-reviewed conference",
@@ -3006,7 +3057,11 @@
     {
       "id": "2025-do-llms-make-mistakes-like-students-exploring-natural-a",
       "title": "Do LLMs Make Mistakes Like Students? Exploring Natural Alignments Between Language Models and Human Error Patterns",
-      "authors": [],
+      "authors": [
+        "Naiming Liu",
+        "Shashank Sonkar",
+        "Richard G. Baraniuk"
+      ],
       "year": 2025,
       "venue": "AIED",
       "publication_status": null,
@@ -3194,7 +3249,18 @@
     {
       "id": "2025-enhancing-llm-based-short-answer-grading-with-retrieval",
       "title": "Enhancing LLM-Based Short Answer Grading with Retrieval-Augmented Generation",
-      "authors": [],
+      "authors": [
+        "Yucheng Chu",
+        "Peng He",
+        "Hang Li",
+        "Haoyu Han",
+        "Kaiqi Yang",
+        "Yu Xue",
+        "Tingting Li",
+        "Yasemin Copur-Gencturk",
+        "Joseph Krajcik",
+        "Jiliang Tang"
+      ],
       "year": 2025,
       "venue": "EDM short papers",
       "publication_status": null,
@@ -3276,7 +3342,13 @@
     {
       "id": "2025-exploring-students-epistemic-orientation-learning-traje",
       "title": "Exploring students’ epistemic orientation, learning trajectories, and outcomes",
-      "authors": [],
+      "authors": [
+        "Pakon Ko",
+        "Cong Liu",
+        "Nancy Law",
+        "Yuanru Tan",
+        "David Williamson Shaffer"
+      ],
       "year": 2025,
       "venue": "LAK",
       "publication_status": null,
@@ -3358,7 +3430,13 @@
     {
       "id": "2025-from-rag-to-memory-non-parametric-continual-learning-fo",
       "title": "From RAG to Memory: Non-Parametric Continual Learning for Large Language Models",
-      "authors": [],
+      "authors": [
+        "Bernal Jiménez Gutiérrez",
+        "Yiheng Shu",
+        "Weijian Qi",
+        "Sizhe Zhou",
+        "Yu Su"
+      ],
       "year": 2025,
       "venue": "ICML 2025",
       "publication_status": "peer-reviewed conference",
@@ -3469,7 +3547,14 @@
     {
       "id": "2025-gfm-rag-graph-foundation-model-for-retrieval-augmented",
       "title": "GFM-RAG: Graph Foundation Model for Retrieval Augmented Generation",
-      "authors": [],
+      "authors": [
+        "Linhao Luo",
+        "Zicheng Zhao",
+        "Reza Haffari",
+        "Dinh Phung",
+        "Chen Gong",
+        "Shirui Pan"
+      ],
       "year": 2025,
       "venue": "NeurIPS 2025",
       "publication_status": "peer-reviewed conference",
@@ -3579,7 +3664,14 @@
     {
       "id": "2025-graph-constrained-reasoning-faithful-reasoning-on-knowl",
       "title": "Graph-constrained Reasoning: Faithful Reasoning on Knowledge Graphs with Large Language Models",
-      "authors": [],
+      "authors": [
+        "Linhao Luo",
+        "Zicheng Zhao",
+        "Gholamreza Haffari",
+        "Yuan-Fang Li",
+        "Chen Gong",
+        "Shirui Pan"
+      ],
       "year": 2025,
       "venue": "ICML 2025",
       "publication_status": "peer-reviewed conference",
@@ -3690,7 +3782,15 @@
     {
       "id": "2025-interpersonal-memory-matters-a-new-task-for-proactive-d",
       "title": "Interpersonal Memory Matters: A New Task for Proactive Dialogue Utilizing Conversational History",
-      "authors": [],
+      "authors": [
+        "Bowen Wu",
+        "Wenqing Wang",
+        "Haoran Li",
+        "Yunhan Deng",
+        "Ying Li",
+        "Jingsong Yu",
+        "Baoxun Wang"
+      ],
       "year": 2025,
       "venue": "CoNLL 2025",
       "publication_status": "peer-reviewed conference",
@@ -4097,7 +4197,11 @@
     {
       "id": "2025-kcluster-an-llm-based-clustering-approach-to-knowledge",
       "title": "KCluster: An LLM-based Clustering Approach to Knowledge Component Discovery",
-      "authors": [],
+      "authors": [
+        "Yumou Wei",
+        "Paulo Carvalho",
+        "John Stamper"
+      ],
       "year": 2025,
       "venue": "EDM",
       "publication_status": null,
@@ -4179,7 +4283,11 @@
     {
       "id": "2025-knowledge-tracing-in-programming-education-integrating",
       "title": "Knowledge Tracing in Programming Education Integrating Students' Questions",
-      "authors": [],
+      "authors": [
+        "Doyoun Kim",
+        "Suin Kim",
+        "Yohan Jo"
+      ],
       "year": 2025,
       "venue": "ACL 2025",
       "publication_status": "peer-reviewed conference",
@@ -4427,7 +4535,10 @@
     {
       "id": "2025-pam-paraphrase-amr-centric-evaluation-metric",
       "title": "PAM: Paraphrase AMR-Centric Evaluation Metric",
-      "authors": [],
+      "authors": [
+        "Afonso Sousa",
+        "Henrique Lopes Cardoso"
+      ],
       "year": 2025,
       "venue": "Findings of ACL",
       "publication_status": null,
@@ -4578,7 +4689,13 @@
     {
       "id": "2025-retrieving-relevant-knowledge-subgraphs-for-task-orient",
       "title": "Retrieving Relevant Knowledge Subgraphs for Task-Oriented Dialogue",
-      "authors": [],
+      "authors": [
+        "Nicholas Thomas Walker",
+        "Pierre Lison",
+        "Laetitia Hilgendorf",
+        "Nicolas Wagner",
+        "Stefan Ultes"
+      ],
       "year": 2025,
       "venue": "SIGDIAL 2025",
       "publication_status": "peer-reviewed conference",
@@ -4791,7 +4908,11 @@
     {
       "id": "2025-rubra-an-agentic-ai-system-for-automatic-short-answer-g",
       "title": "RUBRA: An Agentic AI System for Automatic Short Answer Grading Using LLMs and RAG",
-      "authors": [],
+      "authors": [
+        "Subhajit Haldar",
+        "Souvik Sengupta",
+        "Asit Kumar Das"
+      ],
       "year": 2025,
       "venue": "International Conference on Computing, Intelligence, and Application (CIACON)",
       "publication_status": null,
@@ -4943,7 +5064,13 @@
     {
       "id": "2025-short-answer-grading-with-sentence-similarity-and-a-few",
       "title": "Short answer grading with sentence similarity and a few given grades",
-      "authors": [],
+      "authors": [
+        "Michel C. Desmarais",
+        "Arman Bakhtiari",
+        "Ovide Bertrand Kuichua Kandem",
+        "Samira Chiny Folefack Temfack",
+        "Chahé Nerguizian"
+      ],
       "year": 2025,
       "venue": "International Conference on Educational Data Mining (EDM)",
       "publication_status": null,
@@ -5316,7 +5443,12 @@
     {
       "id": "2024-anna-karenina-strikes-again-pre-trained-llm-embeddings",
       "title": "Anna Karenina Strikes Again: Pre-Trained LLM Embeddings May Favor High-Performing Learners",
-      "authors": [],
+      "authors": [
+        "Abigail Gurin Schleifer",
+        "Beata Beigman Klebanov",
+        "Moriah Ariely",
+        "Giora Alexandron"
+      ],
       "year": 2024,
       "venue": "BEA at NAACL",
       "publication_status": null,
@@ -5725,7 +5857,13 @@
     {
       "id": "2024-crafting-personalized-agents-through-retrieval-augmente",
       "title": "Crafting Personalized Agents through Retrieval-Augmented Generation on Editable Memory Graphs",
-      "authors": [],
+      "authors": [
+        "Zheng Wang",
+        "Zhongyang Li",
+        "Zeren Jiang",
+        "Dandan Tu",
+        "Wei Shi"
+      ],
       "year": 2024,
       "venue": "EMNLP 2024",
       "publication_status": "peer-reviewed conference",
@@ -6312,7 +6450,16 @@
     {
       "id": "2024-g-retriever-retrieval-augmented-generation-for-textual",
       "title": "G-Retriever: Retrieval-Augmented Generation for Textual Graph Understanding and Question Answering",
-      "authors": [],
+      "authors": [
+        "Xiaoxin He",
+        "Yijun Tian",
+        "Yifei Sun",
+        "Nitesh V. Chawla",
+        "Thomas Laurent",
+        "Yann LeCun",
+        "Xavier Bresson",
+        "Bryan Hooi"
+      ],
       "year": 2024,
       "venue": "NeurIPS 2024",
       "publication_status": "peer-reviewed conference",
@@ -6420,7 +6567,12 @@
     {
       "id": "2024-generative-subgraph-retrieval-for-knowledge-graph-groun",
       "title": "Generative Subgraph Retrieval for Knowledge Graph–Grounded Dialog Generation",
-      "authors": [],
+      "authors": [
+        "Jinyoung Park",
+        "Minseok Joo",
+        "Joo-Kyung Kim",
+        "Hyunwoo J. Kim"
+      ],
       "year": 2024,
       "venue": "EMNLP 2024",
       "publication_status": "peer-reviewed conference",
@@ -6526,7 +6678,13 @@
     {
       "id": "2024-hipporag-neurobiologically-inspired-long-term-memory-fo",
       "title": "HippoRAG: Neurobiologically Inspired Long-Term Memory for Large Language Models",
-      "authors": [],
+      "authors": [
+        "Bernal Jiménez Gutiérrez",
+        "Yiheng Shu",
+        "Yu Gu",
+        "Michihiro Yasunaga",
+        "Yu Su"
+      ],
       "year": 2024,
       "venue": "NeurIPS 2024",
       "publication_status": "peer-reviewed conference",
@@ -6718,7 +6876,12 @@
     {
       "id": "2024-interactive-rubric-generator-for-instructor-s-assessmen",
       "title": "Interactive Rubric Generator for Instructor's Assessment Using Prompt Engineering and Large Language Models",
-      "authors": [],
+      "authors": [
+        "Haoze Du",
+        "M. Parvez Rashid",
+        "Qinjin Jia",
+        "Edward F. Gehringer"
+      ],
       "year": 2024,
       "venue": "IEEE Frontiers in Education (FIE)",
       "publication_status": null,
@@ -6782,7 +6945,17 @@
     {
       "id": "2024-leveraging-large-language-models-for-concept-graph-reco",
       "title": "Leveraging Large Language Models for Concept Graph Recovery and Question Answering in NLP Education",
-      "authors": [],
+      "authors": [
+        "Rui Yang",
+        "Boming Yang",
+        "Sixun Ouyang",
+        "Tianwei She",
+        "Aosong Feng",
+        "Yuang Jiang",
+        "Freddy Lecue",
+        "Jinghui Lu",
+        "Irene Li"
+      ],
       "year": 2024,
       "venue": "arXiv",
       "publication_status": "preprint",
@@ -6892,7 +7065,12 @@
     {
       "id": "2024-leveraging-pedagogical-theories-to-understand-student-l",
       "title": "Leveraging Pedagogical Theories to Understand Student Learning Process with Graph-based Reasonable Knowledge Tracing",
-      "authors": [],
+      "authors": [
+        "Jiajun Cui",
+        "Hong Qian",
+        "Bo Jiang",
+        "Wei Zhang"
+      ],
       "year": 2024,
       "venue": "KDD 2024",
       "publication_status": "peer-reviewed conference",
@@ -7084,7 +7262,12 @@
     {
       "id": "2024-neural-epistemic-network-analysis-combining-graph-neura",
       "title": "Neural Epistemic Network Analysis: Combining Graph Neural Networks and Epistemic Network Analysis to Model Collaborative Processes",
-      "authors": [],
+      "authors": [
+        "Zheng Fang",
+        "Weiqing Wang",
+        "Guanliang Chen",
+        "Zachari Swiecki"
+      ],
       "year": 2024,
       "venue": "LAK",
       "publication_status": null,
@@ -7166,7 +7349,9 @@
     {
       "id": "2024-performance-of-the-pre-trained-large-language-model-gpt",
       "title": "Performance of the pre-trained large language model GPT-4 on automated short answer grading",
-      "authors": [],
+      "authors": [
+        "Gerd Kortemeyer"
+      ],
       "year": 2024,
       "venue": null,
       "publication_status": null,
@@ -8277,7 +8462,13 @@
     {
       "id": "2023-detectgpt-zero-shot-machine-generated-text-detection-us",
       "title": "DetectGPT: Zero-Shot Machine-Generated Text Detection using Probability Curvature",
-      "authors": [],
+      "authors": [
+        "Eric Mitchell",
+        "Yoonho Lee",
+        "Alexander Khazatsky",
+        "Christopher D. Manning",
+        "Chelsea Finn"
+      ],
       "year": 2023,
       "venue": "ICML",
       "publication_status": null,
@@ -8879,7 +9070,10 @@
     {
       "id": "2023-leveraging-semantic-facets-for-automatic-assessment-of",
       "title": "Leveraging Semantic Facets for Automatic Assessment of Short Free Text Answers",
-      "authors": [],
+      "authors": [
+        "Chen Qiao",
+        "Xiao Hu"
+      ],
       "year": 2023,
       "venue": null,
       "publication_status": null,
@@ -9076,7 +9270,14 @@
     {
       "id": "2023-paraamr-a-large-scale-syntactically-diverse-paraphrase",
       "title": "ParaAMR: A Large-Scale Syntactically Diverse Paraphrase Dataset by AMR Back-Translation",
-      "authors": [],
+      "authors": [
+        "Kuan-Hao Huang",
+        "Varun Iyer",
+        "I-Hung Hsu",
+        "Anoop Kumar",
+        "Kai-Wei Chang",
+        "Aram Galstyan"
+      ],
       "year": 2023,
       "venue": "ACL",
       "publication_status": null,
@@ -9140,7 +9341,13 @@
     {
       "id": "2023-paraphrasing-evades-detectors-of-ai-generated-text-but",
       "title": "Paraphrasing evades detectors of AI-generated text, but retrieval is an effective defense",
-      "authors": [],
+      "authors": [
+        "Kalpesh Krishna",
+        "Yixiao Song",
+        "Marzena Karpinska",
+        "John Wieting",
+        "Mohit Iyyer"
+      ],
       "year": 2023,
       "venue": "NeurIPS",
       "publication_status": null,
@@ -10015,7 +10222,11 @@
     {
       "id": "2022-towards-automatic-short-answer-assessment-for-finnish-a",
       "title": "Towards Automatic Short Answer Assessment for Finnish as a Paraphrase Retrieval Task",
-      "authors": [],
+      "authors": [
+        "Li-Hsin Chang",
+        "Jenna Kanerva",
+        "Filip Ginter"
+      ],
       "year": 2022,
       "venue": "Workshop on Innovative Use of NLP for Building Educational Applications (BEA)",
       "publication_status": null,
@@ -10079,7 +10290,13 @@
     {
       "id": "2022-your-answer-is-incorrect-would-you-like-to-know-why-int",
       "title": "Your Answer is Incorrect... Would you like to know why? Introducing a Bilingual Short Answer Feedback Dataset",
-      "authors": [],
+      "authors": [
+        "Anna Filighera",
+        "Siddharth Parihar",
+        "Tim Steuer",
+        "Tobias Meuser",
+        "Sebastian Ochs"
+      ],
       "year": 2022,
       "venue": "ACL",
       "publication_status": null,
@@ -11092,7 +11309,13 @@
     {
       "id": "2020-don-t-take-nswvtnvakgxpm-for-an-answer-the-surprising-v",
       "title": "Don’t take “nswvtnvakgxpm” for an answer –The surprising vulnerability of automatic content scoring systems to adversarial input",
-      "authors": [],
+      "authors": [
+        "Yuning Ding",
+        "Brian Riordan",
+        "Andrea Horbach",
+        "Aoife Cahill",
+        "Torsten Zesch"
+      ],
       "year": 2020,
       "venue": "COLING",
       "publication_status": null,
@@ -11217,7 +11440,13 @@
     {
       "id": "2020-parade-a-new-dataset-for-paraphrase-identification-requ",
       "title": "PARADE: A New Dataset for Paraphrase Identification Requiring Computer Science Domain Knowledge",
-      "authors": [],
+      "authors": [
+        "Yun He",
+        "Zhuoer Wang",
+        "Yin Zhang",
+        "Ruihong Huang",
+        "James Caverlee"
+      ],
       "year": 2020,
       "venue": "EMNLP",
       "publication_status": null,
@@ -11281,7 +11510,14 @@
     {
       "id": "2020-simultaneous-translation-and-paraphrase-for-language-ed",
       "title": "Simultaneous Translation and Paraphrase for Language Education",
-      "authors": [],
+      "authors": [
+        "Stephen Mayhew",
+        "Klinton Bicknell",
+        "Chris Brust",
+        "Bill McDowell",
+        "Will Monroe",
+        "Burr Settles"
+      ],
       "year": 2020,
       "venue": "Workshop on Neural Generation and Translation (WNGT)",
       "publication_status": null,
@@ -11564,7 +11800,12 @@
     {
       "id": "2019-paws-x-a-cross-lingual-adversarial-dataset-for-paraphra",
       "title": "PAWS-X: A Cross-lingual Adversarial Dataset for Paraphrase Identification",
-      "authors": [],
+      "authors": [
+        "Yinfei Yang",
+        "Yuan Zhang",
+        "Chris Tar",
+        "Jason Baldridge"
+      ],
       "year": 2019,
       "venue": "EMNLP-IJCNLP",
       "publication_status": null,
@@ -11628,7 +11869,11 @@
     {
       "id": "2019-paws-paraphrase-adversaries-from-word-scrambling",
       "title": "PAWS: Paraphrase Adversaries from Word Scrambling",
-      "authors": [],
+      "authors": [
+        "Yuan Zhang",
+        "Jason Baldridge",
+        "Luheng He"
+      ],
       "year": 2019,
       "venue": "NAACL-HLT",
       "publication_status": null,
@@ -12567,7 +12812,11 @@
     {
       "id": "2017-earth-mover-s-distance-pooling-over-siamese-lstms-for-a",
       "title": "Earth Mover’s Distance Pooling over Siamese LSTMs for Automatic Short Answer Grading",
-      "authors": [],
+      "authors": [
+        "Sachin Kumar",
+        "Soumen Chakrabarti",
+        "Shourya Roy"
+      ],
       "year": 2017,
       "venue": "IJCAI",
       "publication_status": null,
@@ -12642,7 +12891,12 @@
     {
       "id": "2017-gradescope-a-fast-flexible-and-fair-system-for-scalable",
       "title": "Gradescope: A Fast, Flexible, and Fair System for Scalable Assessment of Handwritten Work",
-      "authors": [],
+      "authors": [
+        "Arjun Singh",
+        "Sergey Karayev",
+        "Kevin Gutowski",
+        "Pieter Abbeel"
+      ],
       "year": 2017,
       "venue": "ACM Learning @ Scale",
       "publication_status": null,
@@ -12929,7 +13183,11 @@
     {
       "id": "2016-distributed-vector-representations-for-unsupervised-aut",
       "title": "Distributed Vector Representations for Unsupervised Automatic Short Answer Grading",
-      "authors": [],
+      "authors": [
+        "Oliver Adams",
+        "Shourya Roy",
+        "Raghuram Krishnapuram"
+      ],
       "year": 2016,
       "venue": "3rd Workshop on Natural Language Processing Techniques for Educational Applications (NLPTEA)",
       "publication_status": null,
@@ -13205,7 +13463,12 @@
     {
       "id": "2015-from-word-embeddings-to-document-distances",
       "title": "From Word Embeddings To Document Distances",
-      "authors": [],
+      "authors": [
+        "Matt Kusner",
+        "Yu Sun",
+        "Nicholas Kolkin",
+        "Kilian Weinberger"
+      ],
       "year": 2015,
       "venue": "ICML",
       "publication_status": null,
@@ -13279,7 +13542,10 @@
     {
       "id": "2015-short-answer-grading-when-sorting-helps-and-when-it-doe",
       "title": "Short Answer Grading: When Sorting Helps and When it Doesn’t",
-      "authors": [],
+      "authors": [
+        "Ulrike Pado",
+        "Cornelia Kiefer"
+      ],
       "year": 2015,
       "venue": "4th Workshop on NLP for Computer-Assisted Language Learning (NLP4CALL)",
       "publication_status": null,
@@ -13457,7 +13723,11 @@
     {
       "id": "2013-powergrading-a-clustering-approach-to-amplify-human-eff",
       "title": "Powergrading: a Clustering Approach to Amplify Human Effort for Short Answer Grading",
-      "authors": [],
+      "authors": [
+        "Sumit Basu",
+        "Chuck Jacobs",
+        "Lucy Vanderwende"
+      ],
       "year": 2013,
       "venue": null,
       "publication_status": null,
@@ -13671,7 +13941,18 @@
     {
       "id": "2013-the-development-and-analysis-of-tutorial-dialogues-in-a",
       "title": "The development and analysis of tutorial dialogues in AutoTutor Lite",
-      "authors": [],
+      "authors": [
+        "Christopher R. Wolfe",
+        "Colin L. Widmer",
+        "Valerie F. Reyna",
+        "Xiangen Hu",
+        "Elizabeth M. Cedillos",
+        "Christopher R. Fisher",
+        "Priscilla G. Brust-Renck",
+        "Triana C. Williams",
+        "Isabella Damas Vannucchi",
+        "Audrey M. Weil"
+      ],
       "year": 2013,
       "venue": null,
       "publication_status": null,
@@ -14238,7 +14519,13 @@
     {
       "id": "2008-a-taxonomy-of-questions-for-question-generation",
       "title": "A Taxonomy of Questions for Question Generation",
-      "authors": [],
+      "authors": [
+        "Rodney D. Nielsen",
+        "Jason Buckingham",
+        "Gary Knoll",
+        "Ben Marsh",
+        "Leysia Palen"
+      ],
       "year": 2008,
       "venue": "Workshop on the Question Generation Shared Task and Evaluation Challenge",
       "publication_status": null,
@@ -14472,7 +14759,12 @@
     {
       "id": "2008-extracting-a-representation-from-text-for-semantic-anal",
       "title": "Extracting a Representation from Text for Semantic Analysis",
-      "authors": [],
+      "authors": [
+        "Rodney D. Nielsen",
+        "Wayne Ward",
+        "James H. Martin",
+        "Martha Palmer"
+      ],
       "year": 2008,
       "venue": "ACL-HLT short papers",
       "publication_status": null,
@@ -14554,7 +14846,10 @@
     {
       "id": "2003-c-rater-automated-scoring-of-short-answer-questions",
       "title": "c-rater: Automated Scoring of Short-Answer Questions",
-      "authors": [],
+      "authors": [
+        "Claudia Leacock",
+        "Martin Chodorow"
+      ],
       "year": 2003,
       "venue": null,
       "publication_status": null,
@@ -14618,7 +14913,11 @@
     {
       "id": "2003-winnowing-local-algorithms-for-document-fingerprinting",
       "title": "Winnowing: Local Algorithms for Document Fingerprinting",
-      "authors": [],
+      "authors": [
+        "Saul Schleimer",
+        "Daniel S. Wilkerson",
+        "Alex Aiken"
+      ],
       "year": 2003,
       "venue": "ACM SIGMOD",
       "publication_status": null,
@@ -14742,7 +15041,10 @@
     {
       "id": "1994-question-asking-during-tutoring",
       "title": "Question Asking During Tutoring",
-      "authors": [],
+      "authors": [
+        "Arthur C. Graesser",
+        "Natalie K. Person"
+      ],
       "year": 1994,
       "venue": null,
       "publication_status": null,
