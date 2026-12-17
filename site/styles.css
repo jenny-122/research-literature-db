@@ -1,143 +1,6 @@
-:root {
-    --highlight-color: #c7c9ff;
-    --background-color: #eceff4;
-    --surface-color: #e5e9f0;
-    --text-color: #2e3440;
-    --muted-color: #4c566a;
-    --border-color: #d8dee9;
-    --link-color: #2e3440;
-    --visited-link-color: #4c566a;
-
-    line-height: 1.5;
-}
-
-:root[data-theme="nord"][data-mode="light"] {
-    --background-color: #eceff4;
-    --surface-color: #e5e9f0;
-    --text-color: #2e3440;
-    --muted-color: #4c566a;
-    --border-color: #d8dee9;
-    --link-color: #2e3440;
-    --visited-link-color: #4c566a;
-}
-
-:root[data-theme="nord"][data-mode="dark"] {
-    --background-color: #2e3440;
-    --surface-color: #3b4252;
-    --text-color: #eceff4;
-    --muted-color: #d8dee9;
-    --border-color: #4c566a;
-    --link-color: #eceff4;
-    --visited-link-color: #d8dee9;
-}
-
-:root[data-theme="catppuccin"][data-mode="light"] {
-    --background-color: #eff1f5;
-    --surface-color: #e6e9ef;
-    --text-color: #4c4f69;
-    --muted-color: #6c6f85;
-    --border-color: #ccd0da;
-    --link-color: #4c4f69;
-    --visited-link-color: #6c6f85;
-}
-
-:root[data-theme="catppuccin"][data-mode="dark"] {
-    --background-color: #1e1e2e;
-    --surface-color: #313244;
-    --text-color: #cdd6f4;
-    --muted-color: #a6adc8;
-    --border-color: #45475a;
-    --link-color: #cdd6f4;
-    --visited-link-color: #9399b2;
-}
-
-:root[data-theme="periwinkle"][data-mode="light"] {
-    --background-color: #fbfcff;
-    --surface-color: #eef0fa;
-    --text-color: #1d2233;
-    --muted-color: #596179;
-    --border-color: #c7cbdd;
-    --link-color: #1d2233;
-    --visited-link-color: #596179;
-}
-
-:root[data-theme="periwinkle"][data-mode="dark"] {
-    --background-color: #11131c;
-    --surface-color: #1a1d2b;
-    --text-color: #f2f3ff;
-    --muted-color: #b9bed6;
-    --border-color: #34384d;
-    --link-color: #ccccff;
-    --visited-link-color: #aeb2ff;
-}
-
-:root[data-highlight="periwinkle"] {
-    --highlight-color: #c7c9ff;
-}
-
-:root[data-highlight="blue"] {
-    --highlight-color: #bfd7ff;
-}
-
-:root[data-highlight="pink"] {
-    --highlight-color: #f3c7da;
-}
-
-:root[data-highlight="matcha"] {
-    --highlight-color: #d3e5b8;
-}
-
-:root[data-highlight="aqua"] {
-    --highlight-color: #bfefea;
-}
-
-:root[data-font="arial"] {
-    font-family: Arial, Helvetica, sans-serif;
-}
-
-:root[data-font="atkinson"] {
-    font-family: "Atkinson Hyperlegible Next", Arial, sans-serif;
-}
-
-@font-face {
-    font-family: "JetBrainsMono Nerd Font Web";
-    src:
-        local("JetBrainsMono Nerd Font"),
-        url("https://cdn.jsdelivr.net/gh/ryanoasis/nerd-fonts@v3.5.1/patched-fonts/JetBrainsMono/Ligatures/JetBrainsMonoNerdFont-Regular.ttf") format("truetype");
-    font-weight: 400;
-    font-style: normal;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: "JetBrainsMono Nerd Font Web";
-    src:
-        local("JetBrainsMono Nerd Font Bold"),
-        url("https://cdn.jsdelivr.net/gh/ryanoasis/nerd-fonts@v3.5.1/patched-fonts/JetBrainsMono/Ligatures/JetBrainsMonoNerdFont-Bold.ttf") format("truetype");
-    font-weight: 700;
-    font-style: normal;
-    font-display: swap;
-}
-
-:root[data-font="jetbrains-nerd"] {
-    font-family: "JetBrainsMono Nerd Font Web", "JetBrains Mono", monospace;
-}
-
-body,
-.header-button,
-.settings-panel,
-input,
-select {
-    transition:
-        background-color 200ms ease,
-        color 200ms ease,
-        border-color 200ms ease;
-}
-
 body {
     margin: 0;
-    background: var(--background-color);
-    color: var(--text-color);
+    line-height: 1.5;
 }
 
 main {
@@ -165,107 +28,18 @@ main {
     margin-bottom: 1rem;
 }
 
+#appearance-settings {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    width: 100%;
+}
+
 .site-header h1 {
+    grid-column: 2;
+    grid-row: 1;
     margin: 0;
     font-size: 1.6rem;
     text-align: center;
-}
-
-.settings {
-    position: relative;
-    justify-self: start;
-}
-
-.header-button {
-    display: grid;
-    place-items: center;
-    width: 2.75rem;
-    height: 2.5rem;
-    padding: 0;
-    border: 1px solid var(--border-color);
-    border-radius: 0.4rem;
-    background: var(--surface-color);
-    color: var(--text-color);
-    font: inherit;
-    cursor: pointer;
-}
-
-.header-icon,
-.theme-icon {
-    width: 1.15rem;
-    height: 1.15rem;
-}
-
-.settings-panel {
-    position: absolute;
-    top: calc(100% + 0.5rem);
-    left: 0;
-    z-index: 20;
-    box-sizing: border-box;
-    width: min(17rem, calc(100vw - 2rem));
-    padding: 1rem;
-    border: 1px solid var(--border-color);
-    border-radius: 0.5rem;
-    background: var(--surface-color);
-    background:
-        color-mix(
-            in srgb,
-            var(--surface-color) 78%,
-            transparent
-        );
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-}
-
-.settings-panel label {
-    display: block;
-    margin: 0.75rem 0 0.25rem;
-    font-weight: 600;
-}
-
-.settings-panel label:first-child {
-    margin-top: 0;
-}
-
-.settings-panel select {
-    box-sizing: border-box;
-    width: 100%;
-    padding: 0.4rem;
-    border: 1px solid var(--border-color);
-    background: var(--background-color);
-    color: var(--text-color);
-    font: inherit;
-}
-
-.theme-toggle {
-    justify-self: end;
-}
-
-.theme-icon {
-    grid-area: 1 / 1;
-    transition:
-        opacity 200ms ease,
-        transform 200ms ease;
-}
-
-:root[data-mode="light"] .sun {
-    opacity: 1;
-    transform: rotate(0deg) scale(1);
-}
-
-:root[data-mode="light"] .moon {
-    opacity: 0;
-    transform: rotate(-90deg) scale(0.6);
-}
-
-:root[data-mode="dark"] .sun {
-    opacity: 0;
-    transform: rotate(90deg) scale(0.6);
-}
-
-:root[data-mode="dark"] .moon {
-    opacity: 1;
-    transform: rotate(0deg) scale(1);
 }
 
 .search-controls {
@@ -286,6 +60,10 @@ input[type="search"] {
     background: var(--surface-color);
     color: var(--text-color);
     font: inherit;
+    transition:
+        background-color 200ms ease,
+        color 200ms ease,
+        border-color 200ms ease;
 }
 
 input[type="search"]::placeholder {
@@ -306,14 +84,6 @@ input[type="search"]::placeholder {
     font-size: 1.1rem;
 }
 
-.paper a {
-    color: var(--link-color);
-}
-
-.paper a:visited {
-    color: var(--visited-link-color);
-}
-
 .paper-metadata,
 .paper-tags,
 .search-reason {
@@ -329,12 +99,6 @@ input[type="search"]::placeholder {
     font-size: 0.9rem;
 }
 
-mark {
-    background: var(--highlight-color);
-    color: #11131c;
-    padding: 0;
-}
-
 @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
@@ -344,8 +108,7 @@ mark {
 }
 
 @media (max-width: 640px) {
-    .site-header {
-        grid-template-columns: auto 1fr auto;
-        gap: 0.75rem;
+    .site-header h1 {
+        font-size: 1.4rem;
     }
 }

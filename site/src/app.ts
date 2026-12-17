@@ -1,3 +1,7 @@
+import "web-project-toolkit/appearance.css";
+import { mountAppearanceSettings } from "web-project-toolkit/settings";
+import "../styles.css";
+
 import type {
     LiteratureDatabase,
     Paper,
@@ -5,80 +9,63 @@ import type {
 } from "./types.js";
 
 const dataUrl = new URL("../../data/research_literature.json", import.meta.url).href;
-const systemDarkMode = window.matchMedia("(prefers-color-scheme: dark)");
+const appearanceStorageKey = "research-literature-db:appearance";
 
 type SearchResult = {
     paper: Paper;
     matches: SearchMatch[];
 };
 
-type ThemeName = "nord" | "catppuccin" | "periwinkle";
-type Appearance = "system" | "light" | "dark";
-type FontName = "arial" | "atkinson" | "jetbrains-nerd";
-type HighlightName = "periwinkle" | "blue" | "pink" | "matcha" | "aqua";
+function migrateAppearanceSettings(): void {
+    try {
+        if (localStorage.getItem(appearanceStorageKey) !== null) {
+            return;
+        }
 
-type DisplaySettings = {
-    theme: ThemeName;
-    appearance: Appearance;
-    font: FontName;
-    highlight: HighlightName;
-};
+        const theme = localStorage.getItem("theme");
+        const appearance = localStorage.getItem("appearance");
+        const font = localStorage.getItem("font");
+        const highlight = localStorage.getItem("highlight");
 
-function loadDisplaySettings(): DisplaySettings {
-    const storedTheme = localStorage.getItem("theme");
-    const storedAppearance = localStorage.getItem("appearance");
-    const storedFont = localStorage.getItem("font");
-    const storedHighlight = localStorage.getItem("highlight");
+        if (
+            theme === null &&
+            appearance === null &&
+            font === null &&
+            highlight === null
+        ) {
+            return;
+        }
 
-    const theme: ThemeName =
-        storedTheme === "catppuccin" || storedTheme === "periwinkle"
-            ? storedTheme
-            : "nord";
-
-    const highlight: HighlightName =
-        storedHighlight === "blue-gray"
-            ? "blue"
-            : storedHighlight === "blue" ||
-                storedHighlight === "pink" ||
-                storedHighlight === "matcha" ||
-                storedHighlight === "aqua"
-              ? storedHighlight
-              : "periwinkle";
-
-    return {
-        theme,
-        appearance:
-            storedAppearance === "light" || storedAppearance === "dark"
-                ? storedAppearance
-                : "system",
-        font:
-            storedFont === "atkinson" || storedFont === "jetbrains-nerd"
-                ? storedFont
-                : "arial",
-        highlight,
-    };
-}
-
-function saveDisplaySettings(settings: DisplaySettings): void {
-    localStorage.setItem("theme", settings.theme);
-    localStorage.setItem("appearance", settings.appearance);
-    localStorage.setItem("font", settings.font);
-    localStorage.setItem("highlight", settings.highlight);
-}
-
-function resolveAppearance(appearance: Appearance): "light" | "dark" {
-    if (appearance === "system") {
-        return systemDarkMode.matches ? "dark" : "light";
+        // old V3 preferences use separate storage keys
+        localStorage.setItem(
+            appearanceStorageKey,
+            JSON.stringify({
+                theme:
+                    theme === "catppuccin" || theme === "periwinkle"
+                        ? theme
+                        : "nord",
+                appearance:
+                    appearance === "light" || appearance === "dark"
+                        ? appearance
+                        : "system",
+                font:
+                    font === "atkinson" || font === "jetbrains-nerd"
+                        ? font
+                        : "arial",
+                highlight:
+                    highlight === "blue-gray"
+                        ? "blue"
+                        : highlight === "blue" ||
+                            highlight === "pink" ||
+                            highlight === "matcha" ||
+                            highlight === "aqua"
+                          ? highlight
+                          : "periwinkle",
+            }),
+        );
+    } catch {
+        // settings still work with toolkit defaults
     }
-
-    return appearance;
-}
-
-function applyDisplaySettings(settings: DisplaySettings): void {
-    document.documentElement.dataset.theme = settings.theme;
-    document.documentElement.dataset.mode = resolveAppearance(settings.appearance);
-    document.documentElement.dataset.font = settings.font;
-    document.documentElement.dataset.highlight = settings.highlight;
 }
 
 async function loadPapers(): Promise<Paper[]> {
@@ -274,138 +261,20 @@ function renderPapers(
 }
 
 async function main(): Promise<void> {
+    const appearanceHost =
+        document.querySelector<HTMLElement>("#appearance-settings");
     const searchInput = document.querySelector<HTMLInputElement>("#search");
     const results = document.querySelector<HTMLElement>("#results");
     const count = document.querySelector<HTMLElement>("#count");
-    const settingsButton =
-        document.querySelector<HTMLButtonElement>("#settings-button");
-    const settingsPanel =
-        document.querySelector<HTMLElement>("#settings-panel");
-    const themeSelect =
-        document.querySelector<HTMLSelectElement>("#theme-select");
-    const appearanceSelect =
-        document.querySelector<HTMLSelectElement>("#appearance-select");
-    const fontSelect =
-        document.querySelector<HTMLSelectElement>("#font-select");
-    const highlightSelect =
-        document.querySelector<HTMLSelectElement>("#highlight-select");
-    const themeToggle =
-        document.querySelector<HTMLButtonElement>("#theme-toggle");
 
-    if (
-        !searchInput ||
-        !results ||
-        !count ||
-        !settingsButton ||
-        !settingsPanel ||
-        !themeSelect ||
-        !appearanceSelect ||
-        !fontSelect ||
-        !highlightSelect ||
-        !themeToggle
-    ) {
+    if (!appearanceHost || !searchInput || !results || !count) {
         throw new Error("missing required page elements");
     }
 
-    const settings = loadDisplaySettings();
-
-    const updateDisplaySettings = (): void => {
-        applyDisplaySettings(settings);
-
-        themeSelect.value = settings.theme;
-        appearanceSelect.value = settings.appearance;
-        fontSelect.value = settings.font;
-        highlightSelect.value = settings.highlight;
-
-        const mode = resolveAppearance(settings.appearance);
-        themeToggle.setAttribute(
-            "aria-label",
-            mode === "dark"
-                ? "Switch to light mode"
-                : "Switch to dark mode",
-        );
-    };
-
-    updateDisplaySettings();
-
-    const closeSettingsPanel = (): void => {
-        settingsPanel.hidden = true;
-        settingsButton.setAttribute("aria-expanded", "false");
-    };
-
-    settingsButton.addEventListener("click", () => {
-        settingsPanel.hidden = !settingsPanel.hidden;
-        settingsButton.setAttribute(
-            "aria-expanded",
-            String(!settingsPanel.hidden),
-        );
-    });
-
-    document.addEventListener("click", (event) => {
-        if (settingsPanel.hidden) {
-            return;
-        }
-
-        const target = event.target;
-
-        if (!(target instanceof Node)) {
-            return;
-        }
-
-        const clickedSettings =
-            settingsPanel.contains(target) ||
-            settingsButton.contains(target);
-
-        if (!clickedSettings) {
-            closeSettingsPanel();
-        }
-    });
-
-    document.addEventListener("keydown", (event) => {
-        if (event.key !== "Escape" || settingsPanel.hidden) {
-            return;
-        }
-
-        closeSettingsPanel();
-        settingsButton.focus();
-    });
-
-    themeSelect.addEventListener("change", () => {
-        settings.theme = themeSelect.value as ThemeName;
-        saveDisplaySettings(settings);
-        updateDisplaySettings();
-    });
-
-    appearanceSelect.addEventListener("change", () => {
-        settings.appearance = appearanceSelect.value as Appearance;
-        saveDisplaySettings(settings);
-        updateDisplaySettings();
-    });
-
-    fontSelect.addEventListener("change", () => {
-        settings.font = fontSelect.value as FontName;
-        saveDisplaySettings(settings);
-        updateDisplaySettings();
-    });
-
-    highlightSelect.addEventListener("change", () => {
-        settings.highlight = highlightSelect.value as HighlightName;
-        saveDisplaySettings(settings);
-        updateDisplaySettings();
-    });
-
-    themeToggle.addEventListener("click", () => {
-        const mode = resolveAppearance(settings.appearance);
-        settings.appearance = mode === "dark" ? "light" : "dark";
-
-        saveDisplaySettings(settings);
-        updateDisplaySettings();
-    });
-
-    systemDarkMode.addEventListener("change", () => {
-        if (settings.appearance === "system") {
-            updateDisplaySettings();
-        }
+    migrateAppearanceSettings();
+    mountAppearanceSettings(appearanceHost, {
+        storageKey: appearanceStorageKey,
+        showHighlight: true,
     });
 
     const papers = await loadPapers();

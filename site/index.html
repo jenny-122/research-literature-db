@@ -11,108 +11,13 @@
         href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&display=swap"
         rel="stylesheet"
     >
-
-    <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
     <main>
         <header class="sticky-header">
             <div class="site-header">
-                <div class="settings">
-                    <button
-                        id="settings-button"
-                        class="header-button"
-                        type="button"
-                        aria-label="Settings"
-                        aria-expanded="false"
-                        aria-controls="settings-panel"
-                    >
-                        <svg
-                            class="header-icon"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="1.8"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            aria-hidden="true"
-                        >
-                            <circle cx="12" cy="12" r="3"></circle>
-                            <path d="M12 2.75v2.1M12 19.15v2.1M2.75 12h2.1M19.15 12h2.1"></path>
-                            <path d="M5.46 5.46l1.49 1.49M17.05 17.05l1.49 1.49"></path>
-                            <path d="M18.54 5.46l-1.49 1.49M6.95 17.05l-1.49 1.49"></path>
-                            <circle cx="12" cy="12" r="6.2"></circle>
-                        </svg>
-                    </button>
-
-                    <div id="settings-panel" class="settings-panel" hidden>
-                        <label for="theme-select">Theme</label>
-                        <select id="theme-select">
-                            <option value="nord">Nord</option>
-                            <option value="catppuccin">Catppuccin</option>
-                            <option value="periwinkle">Periwinkle</option>
-                        </select>
-
-                        <label for="appearance-select">Appearance</label>
-                        <select id="appearance-select">
-                            <option value="system">System</option>
-                            <option value="light">Light</option>
-                            <option value="dark">Dark</option>
-                        </select>
-
-                        <label for="font-select">Font</label>
-                        <select id="font-select">
-                            <option value="arial">Arial</option>
-                            <option value="atkinson">Atkinson Hyperlegible Next</option>
-                            <option value="jetbrains-nerd">JetBrainsMono Nerd Font</option>
-                        </select>
-
-                        <label for="highlight-select">Highlight</label>
-                        <select id="highlight-select">
-                            <option value="periwinkle">Pastel periwinkle</option>
-                            <option value="blue">Pastel blue</option>
-                            <option value="pink">Cool pastel pink</option>
-                            <option value="matcha">Pastel matcha green</option>
-                            <option value="aqua">Pastel aqua</option>
-                        </select>
-                    </div>
-                </div>
-
+                <div id="appearance-settings"></div>
                 <h1>Research Literature</h1>
-
-                <button
-                    id="theme-toggle"
-                    class="header-button theme-toggle"
-                    type="button"
-                    aria-label="Switch to dark mode"
-                >
-                    <svg
-                        class="theme-icon sun"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="1.8"
-                        stroke-linecap="round"
-                        aria-hidden="true"
-                    >
-                        <circle cx="12" cy="12" r="3.5"></circle>
-                        <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2"></path>
-                        <path d="M5.28 5.28l1.42 1.42M17.3 17.3l1.42 1.42"></path>
-                        <path d="M18.72 5.28L17.3 6.7M6.7 17.3l-1.42 1.42"></path>
-                    </svg>
-                    <svg
-                        class="theme-icon moon"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="1.8"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        aria-hidden="true"
-                    >
-                        <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"></path>
-                    </svg>
-                </button>
             </div>
 
             <div class="search-controls">
