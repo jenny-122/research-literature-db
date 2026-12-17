@@ -3,7 +3,7 @@ name: deploy pages
 on:
   push:
     branches:
-      - V3
+      - V4
   workflow_dispatch:
 
 permissions:
