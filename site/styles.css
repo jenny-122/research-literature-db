@@ -177,13 +177,23 @@ main {
 }
 
 .header-button {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.5rem;
+    padding: 0;
     border: 1px solid var(--border-color);
     border-radius: 0.4rem;
-    padding: 0.5rem 0.75rem;
     background: var(--surface-color);
     color: var(--text-color);
     font: inherit;
     cursor: pointer;
+}
+
+.header-icon,
+.theme-icon {
+    width: 1.15rem;
+    height: 1.15rem;
 }
 
 .settings-panel {
@@ -228,12 +238,7 @@ main {
 }
 
 .theme-toggle {
-    display: grid;
-    place-items: center;
     justify-self: end;
-    width: 2.75rem;
-    height: 2.5rem;
-    padding: 0;
 }
 
 .theme-icon {
