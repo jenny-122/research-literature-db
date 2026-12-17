@@ -14,7 +14,7 @@ type SearchResult = {
 
 type ThemeName = "nord" | "catppuccin" | "periwinkle";
 type Appearance = "system" | "light" | "dark";
-type FontName = "arial" | "atkinson";
+type FontName = "arial" | "atkinson" | "jetbrains-nerd";
 type HighlightName = "periwinkle" | "blue" | "pink" | "matcha" | "aqua";
 
 type DisplaySettings = {
@@ -51,7 +51,10 @@ function loadDisplaySettings(): DisplaySettings {
             storedAppearance === "light" || storedAppearance === "dark"
                 ? storedAppearance
                 : "system",
-        font: storedFont === "atkinson" ? "atkinson" : "arial",
+        font:
+            storedFont === "atkinson" || storedFont === "jetbrains-nerd"
+                ? storedFont
+                : "arial",
         highlight,
     };
 }
