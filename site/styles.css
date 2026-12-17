@@ -4,11 +4,6 @@ body {
 }
 
 main {
-    width: min(
-        76rem,
-        calc(100% - clamp(2rem, 8vw, 8rem))
-    );
-    margin-inline: auto;
     padding: 0 0 2rem;
 }
 
@@ -21,25 +16,12 @@ main {
     background: var(--background-color);
 }
 
-.site-header {
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    align-items: center;
+.sticky-header .toolkit-header {
     margin-bottom: 1rem;
 }
 
-#appearance-settings {
-    grid-column: 1 / -1;
-    grid-row: 1;
-    width: 100%;
-}
-
-.site-header h1 {
-    grid-column: 2;
-    grid-row: 1;
-    margin: 0;
+.toolkit-header__heading h1 {
     font-size: 1.6rem;
-    text-align: center;
 }
 
 .search-controls {
@@ -108,7 +90,7 @@ input[type="search"]::placeholder {
 }
 
 @media (max-width: 640px) {
-    .site-header h1 {
+    .toolkit-header__heading h1 {
         font-size: 1.4rem;
     }
 }

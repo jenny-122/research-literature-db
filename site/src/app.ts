@@ -1,4 +1,5 @@
 import "web-project-toolkit/appearance.css";
+import "web-project-toolkit/layout.css";
 import { mountAppearanceSettings } from "web-project-toolkit/settings";
 import "../styles.css";
 

@@ -8,7 +8,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "web-project-toolkit": "github:jenny-122/web-project-toolkit#d3958121e8cdcf285a81531341747161cc3435e3"
+    "web-project-toolkit": "github:jenny-122/web-project-toolkit#7b940b8f297d2f8d9c942ada206bac90ed6984a7"
   },
   "devDependencies": {
     "typescript": "^7.0.2",

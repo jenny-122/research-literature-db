@@ -1,0 +1,26 @@
+name: validate shared header
+
+on:
+  push:
+    branches: [V4-shared-header]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout
+        uses: actions/checkout@v6
+      - name: set up node
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: install dependencies
+        run: npm install
+      - name: check typescript
+        run: npm run check
+      - name: build site
+        run: npm run build
