@@ -3,7 +3,7 @@ name: deploy pages
 on:
   push:
     branches:
-      - V2
+      - main
   workflow_dispatch:
 
 permissions:
@@ -17,6 +17,7 @@ concurrency:
 
 jobs:
   deploy:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
 
     environment:
