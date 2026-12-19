@@ -25,7 +25,7 @@ research-literature-db/
 └── README.md
 ```
 
-## canonical data
+##  data
 
 `data/research_literature.json` is the source of truth.
 
