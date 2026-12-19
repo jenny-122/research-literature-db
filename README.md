@@ -4,6 +4,10 @@ Canonical, deduplicated literature records for papers of interest across researc
 
 The repository keeps the paper database separate from the instructions and code used to maintain it. Each paper should appear once in the canonical JSON. Project relevance, collection membership, provenance, annotations, and detailed analyses are attached to that record instead of creating duplicate paper files.
 
+## live demo
+
+https://jenny-122.github.io/research-literature-db/
+
 ## repository layout
 
 ```text
