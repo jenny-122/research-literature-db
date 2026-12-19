@@ -42,9 +42,9 @@ function migrateAppearanceSettings(): void {
             appearanceStorageKey,
             JSON.stringify({
                 theme:
-                    theme === "catppuccin" || theme === "periwinkle"
+                    theme === "nord" || theme === "catppuccin" || theme === "periwinkle"
                         ? theme
-                        : "nord",
+                        : "periwinkle",
                 appearance:
                     appearance === "light" || appearance === "dark"
                         ? appearance

@@ -4,7 +4,7 @@ body {
 }
 
 main {
-    padding: 0 0 2rem;
+    padding-block: 0 2rem;
 }
 
 .sticky-header {
@@ -59,6 +59,11 @@ input[type="search"]::placeholder {
 .paper {
     padding: 1rem 0;
     border-top: 1px solid var(--border-color);
+}
+
+.paper > * {
+    max-inline-size: 90ch;
+    overflow-wrap: anywhere;
 }
 
 .paper h2 {
