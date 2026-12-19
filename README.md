@@ -6,7 +6,7 @@ The repository keeps the paper database separate from the instructions and code 
 
 ## live demo
 
-https://jenny-122.github.io/research-literature-db/
+[Try Research Literature DB now](https://jenny-122.github.io/research-literature-db/)
 
 ## repository layout
 
@@ -19,13 +19,14 @@ research-literature-db/
 ├── scripts/
 │   ├── build_literature_db.py
 │   └── validate_literature.py
+├── site/
 ├── reports/
 │   └── migration_report.json
 ├── .gitignore
 └── README.md
 ```
 
-##  data
+## data
 
 `data/research_literature.json` is the source of truth.
 
@@ -58,4 +59,13 @@ The `legacy/` directory is ignored by Git so the old duplicate collections do no
 
 ## site
 
-A GitHub Pages interface can be added later without changing the canonical data layout. The site should read from `data/research_literature.json` rather than maintain a separate copy of the literature records.
+The site reads from `data/research_literature.json` and is built with TypeScript, Vite, and [web-project-toolkit](https://github.com/jenny-122/web-project-toolkit).
+
+To run the site locally:
+
+```bash
+npm install
+npm run dev
+```
+
+The site deploys to GitHub Pages from `main`.
