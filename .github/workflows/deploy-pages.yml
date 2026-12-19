@@ -3,7 +3,7 @@ name: deploy pages
 on:
   push:
     branches:
-      - V4
+      - main
   workflow_dispatch:
 
 permissions:
@@ -46,6 +46,7 @@ jobs:
           path: ./dist
 
   deploy:
+    if: github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
 
