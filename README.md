@@ -1,6 +1,6 @@
 # research-literature-db
 
-Canonical, deduplicated literature records for papers of interest across research projects.
+Literature records for papers of interest across research projects.
 
 The repository keeps the paper database separate from the instructions and code used to maintain it. Each paper should appear once in the canonical JSON. Project relevance, collection membership, provenance, annotations, and detailed analyses are attached to that record instead of creating duplicate paper files.
 
