@@ -7,7 +7,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 from literature_common import (
-    CANONICAL_PATH, REPORT_PATH, SCHEMA_VERSION, is_blocked_host, normalize_title,
+    PAPERS_PATH, REPORT_PATH, SCHEMA_VERSION, is_blocked_host, normalize_title,
 )
 
 MAX_SLUG_LENGTH = 80
@@ -39,7 +39,7 @@ def parse_args():
     parser.add_argument(
         '--output',
         type=Path,
-        default=CANONICAL_PATH,
+        default=PAPERS_PATH,
         help='Canonical JSON output path.',
     )
     parser.add_argument(

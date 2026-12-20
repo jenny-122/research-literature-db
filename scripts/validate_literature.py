@@ -3,7 +3,7 @@ import sys
 from pathlib import Path
 from urllib.parse import urlparse
 
-from literature_common import CANONICAL_PATH, is_blocked_host, normalize_title
+from literature_common import PAPERS_PATH, is_blocked_host, normalize_title
 
 def iter_urls(value, path='root'):
     if isinstance(value, dict):
@@ -81,7 +81,7 @@ def validate_database(data):
 
 
 def main():
-    path = Path(sys.argv[1]) if len(sys.argv) > 1 else CANONICAL_PATH
+    path = Path(sys.argv[1]) if len(sys.argv) > 1 else PAPERS_PATH
     with path.open('r', encoding='utf-8') as file:
         data = json.load(file)
 

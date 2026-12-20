@@ -1,6 +1,6 @@
 # literature ingestion guide
 
-Use this guide when adding a paper to `data/research_literature.json`.
+Use this guide when adding a paper to `data/papers.json`.
 
 The canonical database stores each paper once. If a paper is relevant to several projects, searches, or literature reviews, add those contexts to the existing paper record instead of creating another copy.
 

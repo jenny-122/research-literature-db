@@ -1,6 +1,6 @@
 import type { LiteratureDatabase, Paper } from "./types.js";
 
-const dataUrl = new URL("../../data/research_literature.json", import.meta.url).href;
+const dataUrl = new URL("../../data/papers.json", import.meta.url).href;
 
 export async function loadPapers(): Promise<Paper[]> {
     const response = await fetch(dataUrl);

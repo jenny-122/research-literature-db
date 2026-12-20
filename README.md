@@ -13,7 +13,7 @@ The repository keeps the paper database separate from the instructions and code 
 ```text
 research-literature-db/
 ├── data/
-│   └── research_literature.json
+│   └── papers.json
 ├── docs/
 │   └── literature_ingestion_guide.md
 ├── scripts/
@@ -29,7 +29,7 @@ research-literature-db/
 
 ## data
 
-`data/research_literature.json` is the source of truth.
+`data/papers.json` is the source of truth.
 
 The database stores each paper once and uses fields such as `tags`, `related_projects`, `collections`, `source_contexts`, `annotations`, and `analysis_records` to preserve the different reasons a paper matters.
 
@@ -52,7 +52,7 @@ Legacy source files are intentionally not part of the canonical repository. If a
 ```bash
 python scripts/build_literature_db.py \
   --input-dir legacy \
-  --output data/research_literature.json \
+  --output data/papers.json \
   --report reports/migration_report.json
 ```
 
@@ -60,7 +60,7 @@ The `legacy/` directory is ignored by Git so the old duplicate collections do no
 
 ## site
 
-The site reads from `data/research_literature.json` and is built with TypeScript, Vite, and [web-project-toolkit](https://github.com/jenny-122/web-project-toolkit).
+The site reads from `data/papers.json` and is built with TypeScript, Vite, and [web-project-toolkit](https://github.com/jenny-122/web-project-toolkit).
 
 To run the site locally:
 
