@@ -71,7 +71,7 @@ npm run dev
 
 The site deploys to GitHub Pages from `main`. The frontend separates data loading (`site/src/data.ts`), search (`site/src/search.ts`), rendering (`site/src/render.ts`), and application initialization (`site/src/app.ts`). The search field list determines the search match type and currently covers titles, authors, venues, and tags.
 
-Shared appearance settings are normalized by the toolkit. The site keeps only its project storage key and V3 preference migration. Adjust the `--literature-*` CSS properties in `site/styles.css` for site-specific layout and typography. The literature site overrides the toolkit button and icon dimensions locally: controls, text, and search height scale from 1024px upward. The centered search and paper count span the page content area; left-aligned paper entries use a separate `--paper-gutter` of 5vw per side at 1024px and wider (zero below that). At 640px or less, the search placeholder is shortened to "Search".
+Shared appearance settings are normalized by the toolkit. The site keeps only its project storage key and V3 preference migration. Adjust the `--literature-*` CSS properties in `site/styles.css` for site-specific layout and typography. The toolkit supplies the responsive controls, typography, section spacing, and input height by default; they scale from 1024px upward. The literature site uses the shared title, caption, and input sizing properties and keeps only its application-specific layout overrides. The centered search and paper count span the page content area; left-aligned paper entries use a separate `--paper-gutter` of 5vw per side at 1024px and wider (zero below that). At 640px or less, the search placeholder is shortened to "Search".
 
 ## testing
 
