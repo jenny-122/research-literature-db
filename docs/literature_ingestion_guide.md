@@ -2,7 +2,7 @@
 
 Use this guide when adding a paper to `data/papers.json`.
 
-The canonical database stores each paper once. If a paper is relevant to several projects, searches, or literature reviews, add those contexts to the existing paper record instead of creating another copy.
+The database stores each paper once. If a paper is relevant to several projects, searches, or literature reviews, add those contexts to the existing paper record instead of creating another copy.
 
 ## deduplication order
 
@@ -43,7 +43,7 @@ If no stable public URL is known, use `null` instead of inserting an internal li
 When a matching paper already exists:
 
 1. fill missing bibliographic facts only when the new source establishes them;
-2. keep the canonical paper title unless the existing title is demonstrably incorrect;
+2. keep the existing paper title unless the existing title is demonstrably incorrect;
 3. append new `tags`, `related_projects`, and `collections` without duplicates;
 4. append a `source_contexts` entry describing the new context;
 5. preserve source-specific judgments in `annotations` rather than overwriting older notes;
@@ -117,4 +117,4 @@ Use `null` or an empty array when the source does not establish a value. Do not 
 
 ## validation
 
-After changing the canonical database, run `python scripts/validate_literature.py` from the repository root. Fix validation errors before committing the change.
+After changing the database, run `python scripts/validate_literature.py` from the repository root. Fix validation errors before committing the change.

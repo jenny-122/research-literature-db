@@ -2,8 +2,6 @@ import re
 from pathlib import Path
 
 PAPERS_PATH = Path('data/papers.json')
-REPORT_PATH = Path('reports/migration_report.json')
-SCHEMA_VERSION = '0.2.0'
 BLOCKED_HOSTS = {'chatgpt.com', 'www.chatgpt.com', 'localhost'}
 
 

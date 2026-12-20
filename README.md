@@ -2,7 +2,7 @@
 
 Literature records for papers of interest across research projects.
 
-The repository keeps the paper database separate from the instructions and code used to maintain it. Each paper should appear once in the canonical JSON. Project relevance, collection membership, provenance, annotations, and detailed analyses are attached to that record instead of creating duplicate paper files.
+The repository keeps the paper database separate from the instructions and code used to maintain it. Each paper should appear once in `data/papers.json`. Project relevance, collection membership, provenance, annotations, and detailed analyses are attached to that record instead of creating duplicate paper files.
 
 ## live demo
 
@@ -17,12 +17,10 @@ research-literature-db/
 ├── docs/
 │   └── literature_ingestion_guide.md
 ├── scripts/
-│   ├── build_literature_db.py
+│   ├── literature_common.py
 │   └── validate_literature.py
 ├── site/
 ├── tests/
-├── reports/
-│   └── migration_report.json
 ├── .gitignore
 └── README.md
 ```
@@ -43,20 +41,9 @@ After editing the database, validate it from the repository root:
 python scripts/validate_literature.py
 ```
 
-## rebuilding from legacy JSON
+## version history
 
-`scripts/build_literature_db.py` is a migration/rebuild script for the older overlapping JSON collections. It is not required for normal paper additions.
-
-Legacy source files are intentionally not part of the canonical repository. If a rebuild is needed, place or materialize them in a local directory and run:
-
-```bash
-python scripts/build_literature_db.py \
-  --input-dir legacy \
-  --output data/papers.json \
-  --report reports/migration_report.json
-```
-
-The `legacy/` directory is ignored by Git so the old duplicate collections do not get committed accidentally.
+The current paper file is maintained directly. The original migration script and report are preserved in the [v4-final snapshot](https://github.com/jenny-122/research-literature-db/tree/v4-final), along with the pre-refactor data.
 
 ## site
 
@@ -83,4 +70,4 @@ python -m unittest discover -s tests -p 'test_*.py'
 python scripts/validate_literature.py
 ```
 
-The search tests use Node 24's built-in test runner. The migration and validator share their path, title normalization, and blocked-host rules in `scripts/literature_common.py`. The tests use synthetic paper records; the original legacy files are required to verify a full migration.
+The search tests use Node 24's built-in test runner. The Python tests check the active validator with synthetic paper records.
