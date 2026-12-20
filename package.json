@@ -5,10 +5,11 @@
     "dev": "vite",
     "check": "tsc --noEmit",
     "build": "vite build",
+    "test": "node --test tests/search.test.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
-    "web-project-toolkit": "github:jenny-122/web-project-toolkit#18750332cb34511607d440054ba78358626cee1f"
+    "web-project-toolkit": "github:jenny-122/web-project-toolkit#8a01aa7481851e86ace75f26e8e22c85302651f9"
   },
   "devDependencies": {
     "typescript": "^7.0.2",

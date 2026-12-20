@@ -1,3 +1,5 @@
+import type { searchFields } from "./search.js";
+
 export type Annotation = {
     source_file: string;
     value: unknown;
@@ -20,7 +22,7 @@ export type SourceContext = {
     source_file: string;
     collection?: string;
     section?: string;
-    original_id?: string;
+    original_id?: string | number;
     reason?: string;
     context?: unknown;
 };
@@ -34,8 +36,21 @@ export type PaperUrls = {
 };
 
 export type SearchMatch = {
-    field: "title" | "author" | "venue" | "tag";
+    field: (typeof searchFields)[number]["field"];
     value: string;
+};
+
+export type PaperIdentifiers = {
+    doi: string | null;
+    anthology_id: string | null;
+    arxiv_id: string | null;
+    source_ids: { source_file: string; id: string | number }[];
+};
+
+export type AnalysisRecord = {
+    source_file: string;
+    schema: string;
+    analysis: unknown;
 };
 
 export type Paper = {
@@ -45,12 +60,16 @@ export type Paper = {
     year: number | null;
     venue: string | null;
     publication_status: string | null;
+    identifiers: PaperIdentifiers;
     urls: PaperUrls;
+    abstract: string | null;
+    summary: string | null;
     tags: string[];
     related_projects: string[];
     collections: string[];
     source_contexts: SourceContext[];
     annotations: Annotations;
+    analysis_records: AnalysisRecord[];
 };
 
 export type LiteratureDatabase = {
@@ -58,5 +77,6 @@ export type LiteratureDatabase = {
     database_name: string;
     updated: string;
     description: string;
+    collections: Record<string, unknown>;
     papers: Paper[];
 };

@@ -20,6 +20,7 @@ research-literature-db/
 │   ├── build_literature_db.py
 │   └── validate_literature.py
 ├── site/
+├── tests/
 ├── reports/
 │   └── migration_report.json
 ├── .gitignore
@@ -68,4 +69,18 @@ npm install
 npm run dev
 ```
 
-The site deploys to GitHub Pages from `main`.
+The site deploys to GitHub Pages from `main`. The frontend separates data loading (`site/src/data.ts`), search (`site/src/search.ts`), rendering (`site/src/render.ts`), and application initialization (`site/src/app.ts`). The search field list determines the search match type and currently covers titles, authors, venues, and tags.
+
+Shared appearance settings are normalized by the toolkit. The site keeps only its project storage key and V3 preference migration. Adjust the `--literature-*` CSS properties in `site/styles.css` for site-specific layout and typography.
+
+## testing
+
+```bash
+npm run check
+npm run build
+npm test
+python -m unittest discover -s tests -p 'test_*.py'
+python scripts/validate_literature.py
+```
+
+The search tests use Node 24's built-in test runner. The migration and validator share their path, title normalization, and blocked-host rules in `scripts/literature_common.py`. The tests use synthetic paper records; the original legacy files are required to verify a full migration.

@@ -1,17 +1,9 @@
 import json
-import re
 import sys
 from pathlib import Path
 from urllib.parse import urlparse
 
-data_path = Path('data/research_literature.json')
-blocked_hosts = {'chatgpt.com', 'www.chatgpt.com', 'localhost'}
-
-
-def normalize_title(title):
-    title = (title or '').lower()
-    return re.sub(r'[^a-z0-9]+', ' ', title).strip()
-
+from literature_common import CANONICAL_PATH, is_blocked_host, normalize_title
 
 def iter_urls(value, path='root'):
     if isinstance(value, dict):
@@ -32,7 +24,7 @@ def validate_url(path, url):
 
     parsed = urlparse(url)
     host = (parsed.hostname or '').lower()
-    if host in blocked_hosts or host.endswith('.chatgpt.com'):
+    if is_blocked_host(host):
         return f'{path}: blocked host: {url}'
     return None
 
@@ -89,7 +81,7 @@ def validate_database(data):
 
 
 def main():
-    path = Path(sys.argv[1]) if len(sys.argv) > 1 else data_path
+    path = Path(sys.argv[1]) if len(sys.argv) > 1 else CANONICAL_PATH
     with path.open('r', encoding='utf-8') as file:
         data = json.load(file)
 

@@ -33,3 +33,11 @@ jobs:
 
       - name: build site
         run: npm run build
+
+      - name: test search
+        run: npm test
+
+      - name: test ingestion and validate data
+        run: |
+          python -m unittest discover -s tests -p 'test_*.py'
+          python scripts/validate_literature.py
