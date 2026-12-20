@@ -8,6 +8,8 @@ import { getSearchResults } from "./search.js";
 import { renderPapers } from "./render.js";
 
 const appearanceStorageKey = "research-literature-db:appearance";
+const mobileSearchQuery = "(max-width: 640px)";
+const desktopSearchPlaceholder = "Search: title, author, venue, tag, or project";
 
 function migrateAppearanceSettings(): void {
     try {
@@ -54,6 +56,13 @@ async function main(): Promise<void> {
     if (!appearanceHost || !searchInput || !results || !count) {
         throw new Error("missing required page elements");
     }
+
+    const mobileSearch = window.matchMedia(mobileSearchQuery);
+    const updateSearchPlaceholder = (): void => {
+        searchInput.placeholder = mobileSearch.matches ? "Search" : desktopSearchPlaceholder;
+    };
+    updateSearchPlaceholder();
+    mobileSearch.addEventListener("change", updateSearchPlaceholder);
 
     migrateAppearanceSettings();
     mountAppearanceSettings(appearanceHost, {

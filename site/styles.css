@@ -1,20 +1,44 @@
 :root {
-    --literature-content-width: 90ch;
-    --literature-line-height: 1.5;
+    --page-gutter: clamp(1rem, 2vw, 4rem);
+    --appearance-button-width: 2.75rem;
+    --appearance-button-height: var(--appearance-button-width);
+    --appearance-button-radius: calc(var(--appearance-button-width) * 0.15);
+    --appearance-icon-size: 1.5rem;
+    --literature-content-width: 100%;
+    --paper-gutter: 0px;
+    --literature-line-height: 1.45;
     --literature-page-bottom-padding: 2rem;
     --literature-header-z-index: 10;
-    --literature-section-spacing: 1rem;
+    --literature-section-spacing: 0.75rem;
     --literature-label-spacing: 0.5rem;
-    --literature-label-weight: 600;
-    --literature-search-padding: 0.75rem;
-    --literature-heading-size: 1.6rem;
-    --literature-mobile-heading-size: 1.4rem;
-    --literature-title-size: 1.1rem;
-    --literature-reason-size: 0.9rem;
+    --literature-body-size: 1rem;
+    --literature-search-height: 2.75rem;
+    --literature-heading-size: 1.5rem;
+    --literature-title-size: 1.125rem;
+    --literature-reason-size: 0.9em;
+    --literature-panel-font-size: 1rem;
+    --header-column-gap: var(--literature-section-spacing);
+    --header-row-gap: var(--literature-section-spacing);
+}
+
+@media (min-width: 1024px) {
+    :root {
+        --appearance-button-width: clamp(2.75rem, 4.5vw, 9rem);
+        --appearance-icon-size: clamp(1.5rem, 2vw, 4rem);
+        --appearance-panel-width: clamp(17rem, 20vw, 30rem);
+        --literature-panel-font-size: clamp(1rem, 1.2vw, 1.5rem);
+        --paper-gutter: 5vw;
+        --literature-body-size: clamp(1rem, 1.25vw, 2.625rem);
+        --literature-heading-size: clamp(1.5rem, 2.1vw, 4.25rem);
+        --literature-title-size: clamp(1.125rem, 1.45vw, 3rem);
+        --literature-search-height: clamp(2.75rem, 3.6vw, 7.5rem);
+        --literature-section-spacing: clamp(0.75rem, 0.9vw, 1.75rem);
+    }
 }
 
 body {
     margin: 0;
+    font-size: var(--literature-body-size);
     line-height: var(--literature-line-height);
 }
 
@@ -37,25 +61,33 @@ main {
 
 .toolkit-header__heading h1 {
     font-size: var(--literature-heading-size);
+    line-height: 1.2;
 }
 
 .search-controls,
 #count,
 #results {
+    box-sizing: border-box;
+    inline-size: 100%;
     max-inline-size: var(--literature-content-width);
     margin-inline: auto;
 }
 
-.search-controls label {
-    display: block;
-    margin-bottom: var(--literature-label-spacing);
-    font-weight: var(--literature-label-weight);
+.appearance-panel {
+    font-size: var(--literature-panel-font-size);
+}
+
+#results {
+    padding-inline: var(--paper-gutter);
 }
 
 input[type="search"] {
     box-sizing: border-box;
     width: 100%;
-    padding: var(--literature-search-padding);
+    min-block-size: var(--literature-search-height);
+    padding: 0 var(--literature-section-spacing);
+    border-radius: 0.3125rem;
+    text-align: center;
     border: 1px solid var(--border-color);
     background: var(--surface-color);
     color: var(--text-color);
@@ -72,11 +104,13 @@ input[type="search"]::placeholder {
 
 #count {
     margin-block: var(--literature-section-spacing);
+    text-align: center;
 }
 
 .paper {
     padding: var(--literature-section-spacing) 0;
     border-top: 1px solid var(--border-color);
+    text-align: left;
 }
 
 .paper > * {
@@ -86,6 +120,7 @@ input[type="search"]::placeholder {
 .paper h2 {
     margin: 0 0 var(--literature-label-spacing);
     font-size: var(--literature-title-size);
+    line-height: 1.3;
 }
 
 .paper-metadata,
@@ -108,11 +143,5 @@ input[type="search"]::placeholder {
     *::before,
     *::after {
         transition: none !important;
-    }
-}
-
-@media (max-width: 640px) {
-    .toolkit-header__heading h1 {
-        font-size: var(--literature-mobile-heading-size);
     }
 }
