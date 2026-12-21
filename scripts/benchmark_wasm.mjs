@@ -1,4 +1,5 @@
 import { getSearchResults } from "./search.js";
+import { readPapers } from "./database.js";
 
 const queries = ["", "a", "IC", "triev", "rubrics", "ICA", "2026", "authorship", "clinical", "not-found-123"];
 const searchSQL = `
@@ -81,6 +82,7 @@ async function initializeSQLite(engine) {
                     finally { statement.free(); }
                     return rows;
                 },
+                readPapers: () => readPapers(db),
                 close: () => db.close(),
             };
         };
@@ -213,6 +215,12 @@ globalThis.runBenchmark = async (engine, size, rounds) => {
             result.projection_ms = projected.ms;
             result.projected_search = await benchmark(query => projection(projected.value, query),
                 queries, rounds, query => projection(papers, query));
+            if (engine === "sqljs-projection") {
+                const full = await timed(() => db.readPapers());
+                result.full_records_ms = full.ms;
+                result.full_records_search = await benchmark(query => projection(full.value, query),
+                    queries, rounds, query => projection(papers, query));
+            }
             const query = () => db.query(analyticsSQL).map(row => [row.year, row.count]);
             result.analytics = await benchmark(query, ["year"], rounds, () => yearCounts(papers));
             if (db.memory) result.wasm_linear_memory_bytes = db.memory();

@@ -11,3 +11,6 @@ _site/
 # generated experimental database
 data/papers.db
 data/papers.db-*
+
+# disposable site snapshot
+data/site-papers.db

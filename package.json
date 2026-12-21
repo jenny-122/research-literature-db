@@ -2,16 +2,20 @@
   "name": "research-literature-db",
   "private": true,
   "scripts": {
+    "predev": "python3 scripts/build_site_database.py",
     "dev": "vite",
     "check": "tsc --noEmit",
+    "prebuild": "python3 scripts/build_site_database.py",
     "build": "vite build",
-    "test": "node --test tests/search.test.mjs",
+    "test": "node --test tests/*.test.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
+    "sql.js": "1.17.0",
     "web-project-toolkit": "github:jenny-122/web-project-toolkit#d3c2287ffbc7cf584f00d08b336bcd9762a87477"
   },
   "devDependencies": {
+    "@types/sql.js": "1.16.1",
     "typescript": "^7.0.2",
     "vite": "^8.4.2"
   }

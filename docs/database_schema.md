@@ -1,6 +1,6 @@
 # sqlite and duckdb experiment
 
-This branch tests a SQLite storage schema and DuckDB as a query interface. The deployed site and ingestion guide still use `data/papers.json`. Until a later migration is approved, edit the JSON source, not the generated database.
+This branch tests a SQLite storage schema and DuckDB as a query interface. The current authoring workflow and ingestion guide still use `data/papers.json`. The feature branch website reads a disposable SQLite snapshot; the deployed main branch is unchanged. Until a later authoring migration is approved, edit the JSON source.
 
 ## schema
 
@@ -72,7 +72,7 @@ A native DuckDB connection can attach the existing SQLite file without copying i
 - Native SQLite checks reject orphaned references and invalid note categories and cascade paper deletion.
 - Native DuckDB 2.0.1 reads and joins SQLite tables, extracts fields from analysis JSON, and persists a title update to a temporary copy.
 - A deliberate orphan insertion through a writable DuckDB attachment was accepted in the tested environment. A subsequent SQLite `PRAGMA foreign_key_check` detected the violation. Do not assume DuckDB writes enforce SQLite foreign keys or cascades. Keep relational writes in SQLite with `PRAGMA foreign_keys = ON` until a safe DuckDB write strategy is verified.
-- Browser/WASM compatibility, REST APIs, and deployment remain untested. Playwright will be relevant once the database is connected to the website.
+- At this initial stage, browser/WASM compatibility, REST APIs, and deployment had not been tested. See the later browser retrieval section for the integrated feature branch.
 
 See the [DuckDB SQLite extension documentation](https://duckdb.org/docs/stable/core_extensions/sqlite).
 
@@ -94,7 +94,7 @@ Using DuckDB 2.0.1, independent temporary copies of the same SQLite file were us
 
 An ordinary DuckDB `PRAGMA foreign_keys=ON` was rejected. Forwarding the SQLite pragma through `sqlite_query` returned a subsequent foreign key setting of zero. Retaining the SQLite connection with `sqlite_keep_database_open` did not change that result. Supplying the pragma through the per-query `preliminary_queries` option, with and without the retained connection, also accepted an orphan reference. None of these tested approaches provided reliable enforcement.
 
-The selected architecture for this branch is SQLite for storage, retrieval, and validated writes; DuckDB for optional analytical queries using a read-only SQLite attachment. SQLite connections performing writes must enable foreign keys before starting a transaction. The integration test verifies that native SQLite writes are visible through the read-only DuckDB attachment, and rejects DuckDB inserts, updates, and deletes on that attachment. This avoids relying on application-side checks as a substitute for the database constraints. Concurrent workloads and browser/WASM behavior have not yet been evaluated.
+The selected architecture for this branch is SQLite for storage, retrieval, and validated writes; DuckDB for optional analytical queries using a read-only SQLite attachment. SQLite connections performing writes must enable foreign keys before starting a transaction. The integration test verifies that native SQLite writes are visible through the read-only DuckDB attachment, and rejects DuckDB inserts, updates, and deletes on that attachment. This avoids relying on application-side checks as a substitute for the database constraints. Concurrent workloads were not evaluated; browser/WASM behavior is covered in the later experiment.
 
 ## relational queries and indexes
 
@@ -162,3 +162,14 @@ The current website uses case-insensitive literal substring matching across titl
 See [search performance experiment](search_benchmark.md) for the measured substring and FTS5 comparisons.
 
 See [browser WASM experiment](wasm_benchmark.md) for isolated Chromium runtime tests and the SQLite-sourced search projection.
+
+
+## browser retrieval and future editing
+
+`npm run dev` and `npm run build` call `scripts/build_site_database.py` to create `data/site-papers.db` atomically from the validated JSON source. The build ships this SQLite file and the local sql.js WebAssembly asset. The JSON is not included in the frontend bundle. The build never touches `data/papers.db`; both generated files are ignored by Git.
+
+`site/src/data.ts` fetches the snapshot, and `site/src/database.ts` opens it with `PRAGMA query_only = ON` and `PRAGMA foreign_keys = ON`. `site/src/database.ts` reconstructs the existing `Paper` records with their original IDs, order, nested metadata, and missing values. The connection then closes, and the existing JavaScript search runs over those records. A separate connection can reopen the snapshot when analytics or further retrieval is needed.
+
+Future editing belongs in a separate writable connection or local maintenance workflow using SQLite transactions, foreign key enforcement, and validation. A successful edit should refresh the in-memory records; publishing an edited database will require replacing the snapshot input step when the authoring workflow changes. Static GitHub Pages cannot update the repository from the browser. The current read-only connection never exports or persists changes.
+
+The browser architecture is sql.js for retrieval and JavaScript for search, with optional lazy-loaded DuckDB receiving selected records later. Direct DuckDB WASM extension troubleshooting and REST API work are postponed. Native DuckDB read-only analysis remains available independently.

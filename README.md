@@ -35,7 +35,7 @@ The database stores each paper once and uses fields such as `tags`, `research_ar
 
 The SQLite and DuckDB experiment is documented in [database schema](docs/database_schema.md).
 Run `python scripts/migrate.py` to create a local `data/papers.db` from the current JSON.
-The website still uses `data/papers.json`; the generated SQLite file is not deployed or committed.
+The feature branch website reads a separate, disposable SQLite snapshot (`data/site-papers.db`) through sql.js. It is built automatically from the current JSON by `npm run dev` and `npm run build`. Neither generated file is committed; the site build includes only the SQLite snapshot. The experimental local `data/papers.db` is never overwritten by the site build. Database editing and migration of the authoring workflow are separate future steps.
 
 ## adding papers
 
@@ -53,16 +53,16 @@ The current paper file is maintained directly. The original migration script and
 
 ## site
 
-The site reads from `data/papers.json` and is built with TypeScript, Vite, and [web-project-toolkit](https://github.com/jenny-122/web-project-toolkit).
+The site reads its SQLite snapshot through sql.js (WebAssembly), reconstructs paper records once, and searches them in JavaScript. It is built with TypeScript, Vite, and [web-project-toolkit](https://github.com/jenny-122/web-project-toolkit).
 
-To run the site locally:
+To run the site locally, use Node 24 and Python 3 with SQLite JSON support:
 
 ```bash
 npm install
 npm run dev
 ```
 
-The site deploys to GitHub Pages from `main`. The frontend separates data loading (`site/src/data.ts`), search (`site/src/search.ts`), rendering (`site/src/render.ts`), and application initialization (`site/src/app.ts`). The search field list determines the search match type and currently covers titles, authors, venues, and tags.
+The site deploys to GitHub Pages from `main`. The frontend separates read-only database loading (`site/src/data.ts`), record retrieval (`site/src/database.ts`), search (`site/src/search.ts`), rendering (`site/src/render.ts`), and application initialization (`site/src/app.ts`). The search field list determines the search match type and currently covers titles, authors, venues, and tags.
 
 Shared appearance settings are normalized by the toolkit. The site keeps only its project storage key and V3 preference migration. Adjust the `--literature-*` CSS properties in `site/styles.css` for site-specific layout and typography. The toolkit supplies the responsive controls, typography, section spacing, and input height by default; they scale from 1024px upward. The literature site uses the shared title, caption, and input sizing properties and keeps only its application-specific layout overrides. The centered search and paper count span the page content area; left-aligned paper entries use a separate `--paper-gutter` of 5vw per side at 1024px and wider (zero below that). At 640px or less, the search placeholder is shortened to "Search".
 
@@ -76,4 +76,15 @@ python -m unittest discover -s tests -p 'test_*.py'
 python scripts/validate_literature.py
 ```
 
-The search tests use Node 24's built-in test runner. The Python tests check the active validator with synthetic paper records.
+The Node tests check search behavior and exact reconstruction of every paper from SQLite. The Python tests check ingestion, validation, and database integrity.
+
+Optional browser smoke test (requires Python Playwright and Chromium; no runtime dependency):
+
+```bash
+npm run build
+python scripts/test_site_browser.py
+```
+
+Pass `--chromium /path/to/chromium` to use an existing Chromium executable. The browser test serves the production build under a project subpath and checks database loading and search at mobile, tablet, desktop, and ultrawide sizes.
+
+The website is read-only. Future editing can use the existing SQLite schema and a separate write connection with foreign keys enabled; refresh the in-memory search records after successful changes. REST API development and optional DuckDB analytics are deferred. See [database schema](docs/database_schema.md) and [browser WASM experiment](docs/wasm_benchmark.md).

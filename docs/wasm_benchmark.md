@@ -116,3 +116,15 @@ python scripts/benchmark_wasm.py \
 All ten parity cases and the year aggregation passed at each size. The initial projection grows with corpus size; the largest synthetic database is about 67.6 MB before compression. These timings cover the four search fields, not full paper hydration, page rendering, mobile devices, or real-world network conditions. The difference between the two in-memory search timings is run-to-run variation, not evidence that SQLite speeds up JavaScript filtering.
 
 Decision: use sql.js to read SQLite and JavaScript for interactive substring search. Defer REST API, direct DuckDB WASM attachment and browser writes. DuckDB analytics may later receive selected data from SQLite on demand.
+
+## integrated full-record retrieval
+
+The same projection-only command now also times the actual `readPapers` function used by the website. It reconstructs full records, including notes and analysis metadata, rather than just the four search fields.
+
+| papers | sql.js open (runtime + fetch + open, ms) | full record retrieval (ms) | full-record JS search median / p95 (ms) |
+| ---: | ---: | ---: | ---: |
+| 145 | 46.7 | 20.8 | 0.1 / 0.5 |
+| 1,450 | 93.6 | 107.3 | 0.9 / 4.5 |
+| 14,500 | 263.9 | 1,141.5 | 19.6 / 36.3 |
+
+The ten search parity cases passed at each scale. Full metadata equality is separately verified against the actual 145-paper source in the Node test. The full-record timings are measured after the small projection in the harness, so they are not a cold end-to-end page load. At 14,500 papers the local fetch and reconstruction costs are substantial; there is no claim that rendering all 14,500 entries or downloading that database on mobile is fast. The built site smoke test verifies the current 145-paper dataset in headless Chromium at four viewport sizes and under a project subpath, with external fonts blocked during the test.
