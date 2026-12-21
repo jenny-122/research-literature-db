@@ -140,22 +140,63 @@ class DatabaseTests(unittest.TestCase):
             ).fetchall()
             self.assertCountEqual(rows, [(record['schema'],) for paper in self.source['papers']
                                         for record in paper['analysis_records']])
-            with self.assertRaises(duckdb.Error):
-                connection.execute("UPDATE literature.papers SET title = 'changed'")
+            for statement in (
+                "UPDATE literature.papers SET title = 'changed'",
+                "DELETE FROM literature.papers",
+                "INSERT INTO literature.papers (id, position, title, year) "
+                "VALUES ('test-new', 999, 'test paper', 2026)",
+            ):
+                with self.assertRaises(duckdb.Error):
+                    connection.execute(statement)
+
+    def test_sqlite_rolls_back_invalid_related_write(self):
+        copy = Path(self.directory.name) / 'rollback.db'
+        shutil.copyfile(self.output, copy)
+        with closing(sqlite3.connect(copy)) as connection:
+            connection.execute('PRAGMA foreign_keys = ON')
+            with self.assertRaises(sqlite3.IntegrityError):
+                with connection:
+                    connection.execute(
+                        'INSERT INTO papers (id, position, title, year) VALUES (?, ?, ?, ?)',
+                        ('test-new', len(self.source['papers']), 'test paper', 2026),
+                    )
+                    connection.execute(
+                        'INSERT INTO paper_tags VALUES (?, ?, ?)',
+                        ('test-new', 0, 'missing-test-tag'),
+                    )
+            self.assertEqual(read_back(connection), self.source)
+            self.assertEqual(connection.execute('PRAGMA foreign_key_check').fetchall(), [])
 
     @unittest.skipIf(duckdb is None, 'install DuckDB to run integration tests')
-    def test_duckdb_write_persists_in_sqlite(self):
+    def test_sqlite_write_visible_to_read_only_duckdb(self):
         copy = Path(self.directory.name) / 'writable.db'
         shutil.copyfile(self.output, copy)
         paper_id = self.source['papers'][0]['id']
+        with closing(sqlite3.connect(copy)) as connection:
+            connection.execute('PRAGMA foreign_keys = ON')
+            with connection:
+                connection.execute('UPDATE papers SET title = ? WHERE id = ?', ('test update', paper_id))
+                connection.execute(
+                    'INSERT INTO papers (id, position, title, year) VALUES (?, ?, ?, ?)',
+                    ('test-new', len(self.source['papers']), 'test paper', 2026),
+                )
+                connection.execute('INSERT OR IGNORE INTO tags VALUES (?)', ('test tag',))
+                connection.execute('INSERT INTO paper_tags VALUES (?, ?, ?)', ('test-new', 0, 'test tag'))
+            self.assertEqual(connection.execute('PRAGMA foreign_key_check').fetchall(), [])
+            self.assertEqual(connection.execute('PRAGMA integrity_check').fetchall(), [('ok',)])
         with duckdb.connect() as connection:
             path = copy.as_posix().replace("'", "''")
-            connection.execute(f"ATTACH '{path}' AS literature (TYPE SQLITE)")
-            connection.execute('UPDATE literature.papers SET title = ? WHERE id = ?', ('test update', paper_id))
-        with closing(sqlite3.connect(copy)) as connection:
-            row = connection.execute('SELECT title FROM papers WHERE id = ?', (paper_id,)).fetchone()
+            connection.execute(f"ATTACH '{path}' AS literature (TYPE SQLITE, READ_ONLY)")
+            row = connection.execute(
+                'SELECT title FROM literature.papers WHERE id = ?', (paper_id,)
+            ).fetchone()
             self.assertEqual(row, ('test update',))
-            self.assertEqual(connection.execute('PRAGMA integrity_check').fetchall(), [('ok',)])
+            row = connection.execute(
+                'SELECT p.title, pt.tag FROM literature.papers p '
+                'JOIN literature.paper_tags pt ON p.id = pt.paper_id WHERE p.id = ?',
+                ('test-new',),
+            ).fetchone()
+            self.assertEqual(row, ('test paper', 'test tag'))
 
 
 if __name__ == '__main__':

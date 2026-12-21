@@ -75,3 +75,23 @@ A native DuckDB connection can attach the existing SQLite file without copying i
 - Browser/WASM compatibility, REST APIs, and deployment remain untested. Playwright will be relevant once the database is connected to the website.
 
 See the [DuckDB SQLite extension documentation](https://duckdb.org/docs/stable/core_extensions/sqlite).
+
+## write safety follow-up
+
+Using DuckDB 2.0.1, independent temporary copies of the same SQLite file were used for each operation. SQLite connections explicitly enabled foreign keys. A native SQLite connection inspected the results after each write.
+
+| operation | SQLite | DuckDB with SQLite attachment |
+| --- | --- | --- |
+| insert valid paper | accepted | accepted |
+| duplicate paper id | rejected | rejected |
+| duplicate DOI | rejected | rejected |
+| orphan paper-tag reference | rejected | accepted; 1 violation |
+| invalid note category | rejected | rejected |
+| delete a paper with related records | accepted; no violations | accepted; 18 violations |
+| insert then roll back | inserted paper absent; no violations | inserted paper absent; no violations |
+| batch with invalid tag reference | rejected | accepted before explicit rollback |
+| valid paper and tag insertion | accepted | accepted |
+
+An ordinary DuckDB `PRAGMA foreign_keys=ON` was rejected. Forwarding the SQLite pragma through `sqlite_query` returned a subsequent foreign key setting of zero. Retaining the SQLite connection with `sqlite_keep_database_open` did not change that result. Supplying the pragma through the per-query `preliminary_queries` option, with and without the retained connection, also accepted an orphan reference. None of these tested approaches provided reliable enforcement.
+
+The selected architecture for this branch is SQLite for storage, retrieval, and validated writes; DuckDB for optional analytical queries using a read-only SQLite attachment. SQLite connections performing writes must enable foreign keys before starting a transaction. The integration test verifies that native SQLite writes are visible through the read-only DuckDB attachment, and rejects DuckDB inserts, updates, and deletes on that attachment. This avoids relying on application-side checks as a substitute for the database constraints. Concurrent workloads and browser/WASM behavior have not yet been evaluated.
