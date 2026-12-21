@@ -38,9 +38,19 @@ Use broad, lowercase, hyphenated labels in `research_areas`. The current approve
 - `clinical-ai`
 - `bioinformatics`
 
-Research areas describe relevance to the literature review; they do not establish a paper's application domain. Use `tags` for specific topics and methods supported by the paper. Preserve distinctions between representation learning and knowledge representation, and between NLP and authorship analysis. Use `ICA semantics` for papers that actually study ICA in relation to semantic representations.
+Research areas describe relevance to the literature review; they do not establish a paper's application domain. Use `tags` for specific topics and methods supported by the paper. Preserve distinctions between representation learning and knowledge representation, and between NLP and authorship analysis. Use `ica semantics` for papers that actually study ICA in relation to semantic representations.
 
 The initial area assignments consolidate existing project labels and explicitly documented systems papers. They are provisional until a paper-level review. Old annotations and collection membership are preserved until their separate review.
+
+## tag conventions
+
+- use lowercase labels, including acronyms in tags; preserve the original capitalization of titles, author names, and research notes;
+- use ordinary spaced phrases and hyphenate compound modifiers such as `short-answer grading` and `cost-sensitive learning`;
+- use one spelling for the same topic or method, and do not repeat a tag within a paper;
+- keep scientifically distinct methods and concepts separate;
+- keep relevance judgments in research notes; use tags for paper topics and methods.
+
+Do not infer tags from missing metadata. Leave tags empty if the paper has not yet been classified.
 
 ## url rules
 
@@ -98,7 +108,7 @@ When a matching paper already exists:
   "abstract": null,
   "summary": "Concise factual summary grounded in the paper or trusted publication metadata.",
   "tags": [
-    "method-or-topic"
+    "semantic similarity"
   ],
   "research_areas": [
     "representation-learning"

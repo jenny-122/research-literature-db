@@ -114,7 +114,7 @@
       "summary": null,
       "tags": [
         "rubrics",
-        "short answer grading"
+        "short-answer grading"
       ],
       "research_areas": [
         "ai-in-education"
@@ -198,7 +198,7 @@
         "generalization",
         "rubric alignment",
         "rubrics",
-        "short answer grading"
+        "short-answer grading"
       ],
       "research_areas": [
         "ai-in-education"
@@ -313,12 +313,11 @@
         "adaptive question generation",
         "domain graphs",
         "education",
-        "GraphRAG",
+        "graphrag",
         "knowledge graphs",
         "learner graphs",
         "learner modeling",
-        "question generation",
-        "very close"
+        "question generation"
       ],
       "research_areas": [
         "knowledge-representation"
@@ -516,7 +515,7 @@
         "domain adaptation",
         "grading failure analysis",
         "grading triage",
-        "question level analysis",
+        "question-level analysis",
         "stem assessment"
       ],
       "research_areas": [
@@ -997,12 +996,11 @@
       "summary": null,
       "tags": [
         "activation geometry",
-        "direct",
-        "FastICA",
+        "fastica",
         "feature discovery",
-        "LLM interpretability",
+        "llm interpretability",
         "sparse autoencoders",
-        "ICA semantics"
+        "ica semantics"
       ],
       "research_areas": [
         "representation-learning",
@@ -1639,7 +1637,7 @@
         "grading benchmarks",
         "rubric alignment",
         "rubrics",
-        "short answer grading",
+        "short-answer grading",
         "stem assessment",
         "unseen questions"
       ],
@@ -1758,7 +1756,7 @@
         "evaluation",
         "rubric alignment",
         "rubrics",
-        "short answer grading"
+        "short-answer grading"
       ],
       "research_areas": [
         "ai-in-education"
@@ -1913,7 +1911,7 @@
         "domain knowledge retrieval",
         "evaluation",
         "interpretability",
-        "RAG",
+        "rag",
         "rubric generation",
         "rubrics"
       ],
@@ -2035,12 +2033,12 @@
       "abstract": null,
       "summary": "AGRAA represents rubric aspects as low-dimensional embedding subspaces and scores answer alignment against them.",
       "tags": [
-        "aspect level scoring",
+        "aspect-level scoring",
         "representation geometry",
         "representations",
         "rubric alignment",
         "rubrics",
-        "short answer grading",
+        "short-answer grading",
         "structured grading"
       ],
       "research_areas": [
@@ -2415,9 +2413,9 @@
       "abstract": "The authors create surrogate training datasets for context-dependent, rubric-based grading from a small confidential PISA reference dataset. Early experiments suggest one generation method may improve model training.",
       "summary": null,
       "tags": [
-        "low resource",
+        "low-resource",
         "rubrics",
-        "short answer grading"
+        "short-answer grading"
       ],
       "research_areas": [
         "ai-in-education"
@@ -2730,9 +2728,7 @@
       },
       "abstract": null,
       "summary": null,
-      "tags": [
-        "adjacent"
-      ],
+      "tags": [],
       "research_areas": [
         "representation-learning",
         "nlp"
@@ -3000,10 +2996,9 @@
         "concept dependencies",
         "dynamic student profiles",
         "education",
-        "education side",
         "explainability",
         "knowledge tracing",
-        "LLMs",
+        "llms",
         "student modeling"
       ],
       "research_areas": [
@@ -3106,7 +3101,7 @@
       "summary": null,
       "tags": [
         "evaluation",
-        "LLMs",
+        "llms",
         "student modeling"
       ],
       "research_areas": [
@@ -3306,8 +3301,8 @@
       "summary": null,
       "tags": [
         "domain knowledge retrieval",
-        "RAG",
-        "short answer grading"
+        "rag",
+        "short-answer grading"
       ],
       "research_areas": [
         "ai-in-education"
@@ -3491,13 +3486,12 @@
       "tags": [
         "associative retrieval",
         "continual learning",
-        "GraphRAG",
+        "graphrag",
         "knowledge graphs",
         "long-term memory",
         "memory",
         "multi-hop reasoning",
-        "RAG",
-        "very close"
+        "rag"
       ],
       "research_areas": [
         "knowledge-representation"
@@ -3607,10 +3601,9 @@
       "abstract": null,
       "summary": null,
       "tags": [
-        "close",
         "graph foundation models",
         "graph reasoning",
-        "GraphRAG",
+        "graphrag",
         "multi-hop reasoning",
         "retrieval",
         "structured inference"
@@ -3724,11 +3717,10 @@
       "abstract": null,
       "summary": null,
       "tags": [
-        "close",
         "faithfulness",
         "graph foundation models",
         "graph reasoning",
-        "GraphRAG",
+        "graphrag",
         "knowledge graphs",
         "reasoning",
         "structured inference"
@@ -3843,7 +3835,6 @@
       "abstract": null,
       "summary": null,
       "tags": [
-        "close",
         "conversation history",
         "dialogue",
         "long-term dialogue memory",
@@ -3954,10 +3945,10 @@
       "tags": [
         "contextual embeddings",
         "counterevidence",
-        "PCA vs ICA",
+        "ica vs pca",
         "semantic change",
         "temporal semantics",
-        "ICA semantics"
+        "ica semantics"
       ],
       "research_areas": [
         "representation-learning",
@@ -4343,7 +4334,6 @@
       "summary": null,
       "tags": [
         "education",
-        "education side",
         "knowledge tracing",
         "programming education",
         "semantic learner representations",
@@ -4754,12 +4744,11 @@
       "abstract": null,
       "summary": null,
       "tags": [
-        "close",
         "context budgeting",
         "context size",
         "dialogue",
         "knowledge graphs",
-        "RAG",
+        "rag",
         "subgraph retrieval"
       ],
       "research_areas": [
@@ -4866,16 +4855,15 @@
       "abstract": null,
       "summary": null,
       "tags": [
-        "BERT",
+        "bert",
         "contextual token embeddings",
         "cosine similarity",
-        "direct",
-        "GPT-2",
-        "ICA vs PCA",
-        "Pythia",
-        "RoBERTa",
+        "gpt-2",
+        "ica vs pca",
+        "pythia",
+        "roberta",
         "semantic axes",
-        "ICA semantics"
+        "ica semantics"
       ],
       "research_areas": [
         "representation-learning",
@@ -4968,11 +4956,11 @@
       "abstract": null,
       "summary": null,
       "tags": [
-        "RAG",
+        "rag",
         "rubric alignment",
         "rubric generation",
         "rubrics",
-        "short answer grading"
+        "short-answer grading"
       ],
       "research_areas": [
         "ai-in-education"
@@ -5051,9 +5039,7 @@
       },
       "abstract": null,
       "summary": null,
-      "tags": [
-        "adjacent"
-      ],
+      "tags": [],
       "research_areas": [
         "representation-learning",
         "nlp"
@@ -5202,11 +5188,10 @@
       "summary": null,
       "tags": [
         "contextual document embeddings",
-        "direct",
         "document representations",
         "semantic source separation",
         "topic modeling",
-        "ICA semantics"
+        "ica semantics"
       ],
       "research_areas": [
         "representation-learning",
@@ -5379,7 +5364,7 @@
         "grading methods",
         "grading triage",
         "interpretable features",
-        "low resource",
+        "low-resource",
         "weak supervision"
       ],
       "research_areas": [
@@ -5606,8 +5591,8 @@
       "abstract": "The paper evaluates fine-tuned and few-shot language models for assessing undergraduate computer-science explanations. Fine-tuned FLAN-T5 leads on accuracy and weighted F1, while GPT-4 leads on macro F1.",
       "summary": null,
       "tags": [
-        "LLMs",
-        "short answer grading"
+        "llms",
+        "short-answer grading"
       ],
       "research_areas": [
         "ai-in-education"
@@ -5937,8 +5922,7 @@
         "memory graphs",
         "persistent memory",
         "personalization",
-        "RAG",
-        "very close"
+        "rag"
       ],
       "research_areas": [
         "knowledge-representation"
@@ -6051,8 +6035,7 @@
         "education",
         "knowledge tracing",
         "learner modeling",
-        "student modeling",
-        "very close"
+        "student modeling"
       ],
       "research_areas": [
         "knowledge-representation"
@@ -6423,12 +6406,11 @@
       "abstract": null,
       "summary": null,
       "tags": [
-        "direct",
         "interpretability evaluation",
         "semantic features",
         "word embeddings",
         "word intruder test",
-        "ICA semantics"
+        "ica semantics"
       ],
       "research_areas": [
         "representation-learning",
@@ -6530,9 +6512,8 @@
       "abstract": null,
       "summary": null,
       "tags": [
-        "close",
         "graph question answering",
-        "GraphRAG",
+        "graphrag",
         "hallucination reduction",
         "subgraph retrieval"
       ],
@@ -6643,7 +6624,6 @@
       "abstract": null,
       "summary": null,
       "tags": [
-        "close",
         "dialogue",
         "knowledge graphs",
         "structure-aware retrieval",
@@ -6756,14 +6736,13 @@
       "summary": null,
       "tags": [
         "associative retrieval",
-        "GraphRAG",
+        "graphrag",
         "knowledge graphs",
         "long-term memory",
         "multi-hop reasoning",
         "multi-hop retrieval",
-        "PageRank",
-        "RAG",
-        "very close"
+        "pagerank",
+        "rag"
       ],
       "research_areas": [
         "knowledge-representation"
@@ -6869,9 +6848,7 @@
       },
       "abstract": null,
       "summary": null,
-      "tags": [
-        "adjacent"
-      ],
+      "tags": [],
       "research_areas": [
         "representation-learning",
         "nlp"
@@ -7031,9 +7008,8 @@
         "concept graph recovery",
         "domain representation",
         "education",
-        "LLMs",
-        "question answering",
-        "very close"
+        "llms",
+        "question answering"
       ],
       "research_areas": [
         "knowledge-representation"
@@ -7149,8 +7125,7 @@
         "graph neural networks",
         "interpretability",
         "knowledge tracing",
-        "student modeling",
-        "very close"
+        "student modeling"
       ],
       "research_areas": [
         "knowledge-representation"
@@ -7576,9 +7551,7 @@
       },
       "abstract": null,
       "summary": null,
-      "tags": [
-        "adjacent"
-      ],
+      "tags": [],
       "research_areas": [
         "representation-learning",
         "nlp"
@@ -8039,12 +8012,11 @@
       "summary": null,
       "tags": [
         "component graph",
-        "direct",
         "distributional semantics",
         "interpretability",
-        "LLM hidden states",
+        "llm hidden states",
         "semantic features",
-        "ICA semantics"
+        "ica semantics"
       ],
       "research_areas": [
         "representation-learning",
@@ -8141,13 +8113,12 @@
       "abstract": null,
       "summary": null,
       "tags": [
-        "direct",
         "graph visualization",
         "higher-order correlations",
         "maximum spanning tree",
         "residual dependence",
         "semantic component relations",
-        "ICA semantics"
+        "ica semantics"
       ],
       "research_areas": [
         "representation-learning",
@@ -8615,15 +8586,14 @@
       "abstract": null,
       "summary": null,
       "tags": [
-        "BERT",
+        "bert",
         "contextual embeddings",
         "cross-lingual",
         "cross-modal",
-        "direct",
         "embedding geometry",
         "interpretability",
         "semantic axes",
-        "ICA semantics"
+        "ica semantics"
       ],
       "research_areas": [
         "representation-learning",
@@ -9150,7 +9120,7 @@
       "summary": null,
       "tags": [
         "facets",
-        "short answer grading",
+        "short-answer grading",
         "structured grading"
       ],
       "research_areas": [
@@ -9751,9 +9721,7 @@
       },
       "abstract": null,
       "summary": null,
-      "tags": [
-        "adjacent"
-      ],
+      "tags": [],
       "research_areas": [
         "representation-learning",
         "nlp"
@@ -9841,9 +9809,9 @@
       "tags": [
         "explanation evaluation",
         "grading triage",
-        "human ai interaction",
+        "human-ai interaction",
         "human review workflows",
-        "short answer grading"
+        "short-answer grading"
       ],
       "research_areas": [
         "ai-in-education"
@@ -10134,8 +10102,8 @@
       "tags": [
         "adaptation and retention",
         "domain adaptation",
-        "low rank structure",
-        "parameter efficient adaptation"
+        "low-rank structure",
+        "parameter-efficient adaptation"
       ],
       "research_areas": [],
       "collections": [
@@ -10311,7 +10279,7 @@
         "paraphrase",
         "retrieval",
         "semantic similarity",
-        "short answer grading"
+        "short-answer grading"
       ],
       "research_areas": [
         "ai-in-education"
@@ -10381,7 +10349,7 @@
       "abstract": null,
       "summary": null,
       "tags": [
-        "short answer grading"
+        "short-answer grading"
       ],
       "research_areas": [
         "ai-in-education"
@@ -10539,7 +10507,7 @@
       "tags": [
         "algorithmic triage",
         "grading triage",
-        "human ai complementarity",
+        "human-ai complementarity",
         "review budget",
         "triage and uncertainty"
       ],
@@ -11289,9 +11257,9 @@
       "abstract": null,
       "summary": "Learns a predictor and rejector using expert decisions, with a consistent cost-sensitive surrogate.",
       "tags": [
-        "cost sensitive learning",
+        "cost-sensitive learning",
         "grading triage",
-        "human ai complementarity",
+        "human-ai complementarity",
         "learning to defer",
         "triage and uncertainty"
       ],
@@ -11396,7 +11364,7 @@
         "controlled perturbations",
         "grading failure analysis",
         "semantic robustness",
-        "short answer grading"
+        "short-answer grading"
       ],
       "research_areas": [
         "ai-in-education"
@@ -11784,11 +11752,11 @@
       "abstract": null,
       "summary": "Adds rubric information through word-level attention to identify score-relevant answer content in low-resource scoring.",
       "tags": [
-        "low resource",
+        "low-resource",
         "representations",
         "rubric alignment",
         "rubrics",
-        "short answer grading",
+        "short-answer grading",
         "structured grading"
       ],
       "research_areas": [
@@ -13803,7 +13771,7 @@
       "tags": [
         "grading methods",
         "human review workflows",
-        "short answer grading"
+        "short-answer grading"
       ],
       "research_areas": [
         "ai-in-education"
@@ -13889,7 +13857,7 @@
         "generalization",
         "grading benchmarks",
         "grading triage",
-        "short answer grading",
+        "short-answer grading",
         "textual entailment"
       ],
       "research_areas": [
@@ -14122,7 +14090,7 @@
       "abstract": null,
       "summary": "Combines similarity measures with textual entailment and examines feature transfer to unseen questions and domains.",
       "tags": [
-        "cross question transfer",
+        "cross-question transfer",
         "grading triage",
         "representations",
         "semantic similarity",
@@ -14318,7 +14286,7 @@
         "grading triage",
         "representations",
         "semantic similarity",
-        "short answer grading",
+        "short-answer grading",
         "structured grading",
         "student-answer scoring and ranking"
       ],
@@ -14437,12 +14405,11 @@
       "abstract": null,
       "summary": null,
       "tags": [
-        "direct",
-        "ICA vs SVD",
+        "ica vs svd",
         "interpretability",
         "linguistic features",
         "word-context representations",
-        "ICA semantics"
+        "ica semantics"
       ],
       "research_areas": [
         "representation-learning",
@@ -14699,7 +14666,7 @@
         "grading triage",
         "meaning preservation",
         "representations",
-        "short answer grading",
+        "short-answer grading",
         "structured grading"
       ],
       "research_areas": [
@@ -14836,7 +14803,7 @@
       "tags": [
         "dependency graphs",
         "representations",
-        "short answer grading",
+        "short-answer grading",
         "structured grading"
       ],
       "research_areas": [
@@ -14924,7 +14891,7 @@
       "tags": [
         "education",
         "grading methods",
-        "short answer grading"
+        "short-answer grading"
       ],
       "research_areas": [
         "ai-in-education"
