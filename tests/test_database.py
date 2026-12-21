@@ -1,0 +1,162 @@
+import json
+import shutil
+import sqlite3
+import sys
+import tempfile
+import unittest
+from contextlib import closing
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
+
+from migrate import migrate
+
+try:
+    import duckdb
+except ImportError:
+    duckdb = None
+
+SOURCE = Path(__file__).resolve().parents[1] / 'data' / 'papers.json'
+
+
+def ordered_values(connection, paper_id, table, column):
+    return [row[0] for row in connection.execute(
+        f'SELECT {column} FROM {table} WHERE paper_id = ? ORDER BY position',
+        (paper_id,),
+    )]
+
+
+def read_back(connection):
+    connection.row_factory = sqlite3.Row
+    data = {key: json.loads(value) for key, value in connection.execute(
+        'SELECT key, value FROM database_metadata'
+    )}
+    data['collections'] = {key: json.loads(value) for key, value in connection.execute(
+        'SELECT id, metadata FROM collections'
+    )}
+    data['papers'] = []
+    for row in connection.execute('SELECT * FROM papers ORDER BY position'):
+        paper_id = row['id']
+
+        def values(table, column):
+            return ordered_values(connection, paper_id, table, column)
+
+        paper = {key: row[key] for key in (
+            'id', 'title', 'year', 'venue', 'publication_status', 'abstract', 'summary',
+        )}
+        paper['authors'] = values('paper_authors', 'author_name')
+        paper['identifiers'] = {key: row[key] for key in ('doi', 'anthology_id', 'arxiv_id')}
+        paper['identifiers']['source_ids'] = list(map(json.loads, values('paper_source_ids', 'payload')))
+        paper['urls'] = {key: row[f'{key}_url'] for key in ('primary', 'pdf', 'code', 'data')}
+        paper['urls']['other'] = values('paper_other_urls', 'url')
+        paper['tags'] = values('paper_tags', 'tag')
+        paper['research_areas'] = values('paper_research_areas', 'research_area')
+        paper['collections'] = values('paper_collections', 'collection_id')
+        paper['source_contexts'] = list(map(json.loads, values('source_contexts', 'payload')))
+        paper['analysis_records'] = list(map(json.loads, values('analysis_records', 'payload')))
+        paper['research_notes'] = {
+            category: [note for note, in connection.execute(
+                'SELECT note FROM research_notes WHERE paper_id = ? AND category = ? ORDER BY position',
+                (paper_id, category),
+            )]
+            for category in ('relevance', 'limitations', 'ideas')
+        }
+        data['papers'].append(paper)
+    return data
+
+
+class DatabaseTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.directory = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(cls.directory.cleanup)
+        cls.output = Path(cls.directory.name) / 'papers.db'
+        cls.source = json.loads(SOURCE.read_text(encoding='utf-8'))
+        migrate(SOURCE, cls.output)
+
+    def test_exact_metadata_roundtrip(self):
+        with closing(sqlite3.connect(self.output)) as connection:
+            self.assertEqual(read_back(connection), self.source)
+
+    def test_integrity(self):
+        with closing(sqlite3.connect(self.output)) as connection:
+            self.assertEqual(connection.execute('PRAGMA integrity_check').fetchall(), [('ok',)])
+            self.assertEqual(connection.execute('PRAGMA foreign_key_check').fetchall(), [])
+
+    def test_does_not_overwrite(self):
+        original = self.output.read_bytes()
+        with self.assertRaises(FileExistsError):
+            migrate(SOURCE, self.output)
+        self.assertEqual(self.output.read_bytes(), original)
+
+    def test_rejects_unknown_fields_without_leaving_database(self):
+        source = json.loads(SOURCE.read_text(encoding='utf-8'))
+        source['papers'][0]['new_field'] = 'must not be silently dropped'
+        source_path = Path(self.directory.name) / 'changed.json'
+        output_path = Path(self.directory.name) / 'rejected.db'
+        source_path.write_text(json.dumps(source), encoding='utf-8')
+        with self.assertRaisesRegex(ValueError, 'new_field'):
+            migrate(source_path, output_path)
+        self.assertFalse(output_path.exists())
+
+    def test_constraints(self):
+        copy = Path(self.directory.name) / 'constraints.db'
+        shutil.copyfile(self.output, copy)
+        paper_id = self.source['papers'][0]['id']
+        with closing(sqlite3.connect(copy)) as connection:
+            connection.execute('PRAGMA foreign_keys = ON')
+            connection.execute('INSERT OR IGNORE INTO tags VALUES (?)', ('test tag',))
+            with self.assertRaises(sqlite3.IntegrityError):
+                connection.execute('INSERT INTO paper_tags VALUES (?, ?, ?)', (
+                    'missing-paper', 0, 'test tag',
+                ))
+            with self.assertRaises(sqlite3.IntegrityError):
+                connection.execute('INSERT INTO research_notes VALUES (?, ?, ?, ?)', (
+                    paper_id, 'unknown', 0, 'note',
+                ))
+            connection.execute('DELETE FROM papers WHERE id = ?', (paper_id,))
+            self.assertEqual(ordered_values(connection, paper_id, 'paper_authors', 'author_name'), [])
+            self.assertEqual(connection.execute('PRAGMA foreign_key_check').fetchall(), [])
+
+    @unittest.skipIf(duckdb is None, 'install DuckDB to run integration tests')
+    def test_duckdb_retrieval_and_analysis(self):
+        with duckdb.connect() as connection:
+            path = self.output.as_posix().replace("'", "''")
+            connection.execute(f"ATTACH '{path}' AS literature (TYPE SQLITE, READ_ONLY)")
+            rows = connection.execute('SELECT id, title FROM literature.papers ORDER BY position').fetchall()
+            self.assertEqual(rows, [(paper['id'], paper['title']) for paper in self.source['papers']])
+            counts = connection.execute(
+                'SELECT p.year, count(*) FROM literature.papers p GROUP BY p.year ORDER BY p.year'
+            ).fetchall()
+            self.assertEqual(sum(count for _, count in counts), len(self.source['papers']))
+            rows = connection.execute(
+                'SELECT p.id, pt.tag FROM literature.papers p '
+                'JOIN literature.paper_tags pt ON p.id = pt.paper_id '
+                'ORDER BY p.position, pt.position'
+            ).fetchall()
+            self.assertEqual(rows, [(paper['id'], tag) for paper in self.source['papers'] for tag in paper['tags']])
+            rows = connection.execute(
+                "SELECT json_extract_string(payload, '$.schema') FROM literature.analysis_records"
+            ).fetchall()
+            self.assertCountEqual(rows, [(record['schema'],) for paper in self.source['papers']
+                                        for record in paper['analysis_records']])
+            with self.assertRaises(duckdb.Error):
+                connection.execute("UPDATE literature.papers SET title = 'changed'")
+
+    @unittest.skipIf(duckdb is None, 'install DuckDB to run integration tests')
+    def test_duckdb_write_persists_in_sqlite(self):
+        copy = Path(self.directory.name) / 'writable.db'
+        shutil.copyfile(self.output, copy)
+        paper_id = self.source['papers'][0]['id']
+        with duckdb.connect() as connection:
+            path = copy.as_posix().replace("'", "''")
+            connection.execute(f"ATTACH '{path}' AS literature (TYPE SQLITE)")
+            connection.execute('UPDATE literature.papers SET title = ? WHERE id = ?', ('test update', paper_id))
+        with closing(sqlite3.connect(copy)) as connection:
+            row = connection.execute('SELECT title FROM papers WHERE id = ?', (paper_id,)).fetchone()
+            self.assertEqual(row, ('test update',))
+            self.assertEqual(connection.execute('PRAGMA integrity_check').fetchall(), [('ok',)])
+
+
+if __name__ == '__main__':
+    unittest.main()

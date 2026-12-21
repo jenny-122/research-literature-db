@@ -7,3 +7,7 @@ legacy/
 node_modules/
 dist/
 _site/
+
+# generated experimental database
+data/papers.db
+data/papers.db-*

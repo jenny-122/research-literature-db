@@ -31,6 +31,12 @@ research-literature-db/
 
 The database stores each paper once and uses fields such as `tags`, `research_areas`, `collections`, `source_contexts`, `research_notes`, and `analysis_records` to preserve the different reasons a paper matters.
 
+## database experiment
+
+The SQLite and DuckDB experiment is documented in [database schema](docs/database_schema.md).
+Run `python scripts/migrate.py` to create a local `data/papers.db` from the current JSON.
+The website still uses `data/papers.json`; the generated SQLite file is not deployed or committed.
+
 ## adding papers
 
 Use `docs/literature_ingestion_guide.md` when adding or merging a paper manually or with an LLM. It defines the deduplication order, field meanings, URL rules, and paper-record template.
