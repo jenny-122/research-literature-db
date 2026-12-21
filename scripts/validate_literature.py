@@ -1,4 +1,5 @@
 import json
+import re
 import sys
 from pathlib import Path
 from urllib.parse import urlparse
@@ -43,6 +44,50 @@ def find_duplicates(papers, key_fn):
     return duplicates
 
 
+def validate_text_list(path, values, label=False):
+    if not isinstance(values, list):
+        return [f'{path} must be a list']
+
+    errors = []
+    seen = set()
+    for index, value in enumerate(values):
+        if not isinstance(value, str) or not value.strip():
+            errors.append(f'{path}[{index}] must be a nonempty string')
+            continue
+        if label and value != ' '.join(value.lower().split()):
+            errors.append(f'{path}[{index}] must be a normalized lowercase label')
+        if value in seen:
+            errors.append(f'{path}[{index}] duplicate value: {value!r}')
+        seen.add(value)
+    return errors
+
+
+def validate_research_metadata(path, paper):
+    errors = []
+    for field in ('tags', 'research_areas'):
+        errors.extend(validate_text_list(f'{path}.{field}', paper.get(field), label=True))
+
+    areas = paper.get('research_areas')
+    if isinstance(areas, list):
+        for index, area in enumerate(areas):
+            if isinstance(area, str) and not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', area):
+                errors.append(f'{path}.research_areas[{index}] must be a hyphenated label')
+
+    notes = paper.get('research_notes')
+    note_fields = ('relevance', 'limitations', 'ideas')
+    if not isinstance(notes, dict) or set(notes) != set(note_fields):
+        errors.append(f'{path}.research_notes must contain relevance, limitations, and ideas')
+    else:
+        for field in note_fields:
+            errors.extend(validate_text_list(f'{path}.research_notes.{field}', notes[field]))
+
+    if not isinstance(paper.get('analysis_records'), list):
+        errors.append(f'{path}.analysis_records must be a list')
+    if 'annotations' in paper:
+        errors.append(f'{path}.annotations is retired; use research_notes')
+    return errors
+
+
 def validate_database(data):
     errors = []
     papers = data.get('papers')
@@ -54,6 +99,7 @@ def validate_database(data):
         missing = sorted(required_fields - set(paper))
         if missing:
             errors.append(f'papers[{index}] missing fields: {", ".join(missing)}')
+        errors.extend(validate_research_metadata(f'papers[{index}]', paper))
 
     duplicate_checks = {
         'paper id': lambda paper: paper.get('id'),

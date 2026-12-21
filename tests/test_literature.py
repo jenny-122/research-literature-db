@@ -16,6 +16,10 @@ def paper(**fields):
         'year': 2026,
         'identifiers': {'doi': '10.1234/abc'},
         'urls': {'primary': 'https://example.org/paper'},
+        'tags': [],
+        'research_areas': [],
+        'research_notes': {'relevance': [], 'limitations': [], 'ideas': []},
+        'analysis_records': [],
         **fields,
     }
 
@@ -60,6 +64,45 @@ class LiteratureTests(unittest.TestCase):
         record = paper(urls={'other': ['sandbox:/paper.pdf']})
         errors = validate_database({'papers': [record]})
         self.assertTrue(any('root.papers[0].urls.other[0]' in error for error in errors))
+
+    def test_valid_research_metadata(self):
+        record = paper(
+            tags=['fast-ica', 'semantic similarity'],
+            research_areas=['representation-learning', 'nlp'],
+            research_notes={'relevance': ['Useful method.'], 'limitations': [], 'ideas': []},
+            analysis_records=[{'schema': 'evidence_record', 'analysis': {'uncertainty': []}}],
+        )
+        self.assertEqual(validate_database({'papers': [record]}), [])
+
+    def test_invalid_tags(self):
+        record = paper(tags=['FastICA', 'fast-ica', 'fast-ica', ' ', 1])
+        errors = validate_database({'papers': [record]})
+        self.assertTrue(any('normalized lowercase label' in e for e in errors))
+        self.assertTrue(any('duplicate value' in e for e in errors))
+        self.assertEqual(sum('nonempty string' in e for e in errors), 2)
+
+    def test_invalid_research_areas(self):
+        record = paper(research_areas=['AI in education', 'ml-systems', 'ml-systems'])
+        errors = validate_database({'papers': [record]})
+        self.assertTrue(any('hyphenated label' in e for e in errors))
+        self.assertTrue(any('duplicate value' in e for e in errors))
+
+    def test_research_notes_require_three_fields(self):
+        record = paper(research_notes={'relevance': [], 'limitations': []})
+        self.assertTrue(any('research_notes must contain' in e for e in validate_database({'papers': [record]})))
+
+    def test_invalid_notes_and_analysis(self):
+        record = paper(
+            research_notes={'relevance': ['note', 'note'], 'limitations': [None], 'ideas': 'idea'},
+            analysis_records={},
+            annotations={},
+        )
+        errors = validate_database({'papers': [record]})
+        self.assertTrue(any('research_notes.relevance[1] duplicate value' in e for e in errors))
+        self.assertTrue(any('research_notes.limitations[0] must be a nonempty string' in e for e in errors))
+        self.assertTrue(any('research_notes.ideas must be a list' in e for e in errors))
+        self.assertTrue(any('analysis_records must be a list' in e for e in errors))
+        self.assertTrue(any('annotations is retired' in e for e in errors))
 
     def test_papers_must_be_a_list(self):
         self.assertEqual(validate_database({}), ['top-level `papers` must be a list'])

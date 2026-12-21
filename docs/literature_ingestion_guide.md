@@ -147,4 +147,4 @@ Use `null` or an empty array when the source does not establish a value. Do not 
 
 ## validation
 
-After changing the database, run `python scripts/validate_literature.py` from the repository root. Fix validation errors before committing the change.
+After changing the database, run `python scripts/validate_literature.py` from the repository root. The validator checks duplicate papers, URL policy, normalized topic and research-area labels, the three research-note fields, and the analysis-record list. Fix validation errors before committing the change.
