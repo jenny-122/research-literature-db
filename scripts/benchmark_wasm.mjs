@@ -59,7 +59,7 @@ async function benchmark(fn, cases, rounds, reference) {
         cases: cases.length, rounds };
 }
 async function initializeSQLite(engine) {
-    if (engine === "sqljs") {
+    if (engine === "sqljs" || engine === "sqljs-projection") {
         await new Promise((resolve, reject) => {
             const script = document.createElement("script");
             script.src = "/node_modules/sql.js/dist/sql-wasm-browser.js";
@@ -205,7 +205,9 @@ globalThis.runBenchmark = async (engine, size, rounds) => {
             equal(ids, papers.map(paper => paper.id), "paper ids");
             const empty = ids.map(id => ({ id, matches: [] }));
             const search = query => query ? groups(db.query(searchSQL, [query.toLowerCase()])) : empty;
-            result.search = await benchmark(search, queries, rounds, query => projection(papers, query));
+            if (engine !== "sqljs-projection") {
+                result.search = await benchmark(search, queries, rounds, query => projection(papers, query));
+            }
             const projected = await timed(() => hydrateSearchRows(ids, db.query(
                 searchSQL.replace("WHERE instr(js_lower(value), ?) > 0", ""))));
             result.projection_ms = projected.ms;

@@ -95,3 +95,24 @@ Full relational analytics and direct SQLite access remain unverified. No SQLite 
 SQLite WASM retrieval is feasible in the tested Chromium environment. The repeated direct-query approach is slower for this particular search design; retrieving a small search projection once is a promising alternative for preserving the existing instantaneous search experience. No decision between WASM and REST API has been finalized. Before public integration, test loading on an actual host and mobile devices, full paper retrieval, memory across engines, extension availability, and comparable API latency. Do not add DuckDB's large asset to the default page load unless analytical functionality warrants it. The frontend and persistent schema remain unchanged.
 
 Official documentation: [sql.js](https://github.com/sql-js/sql.js), [SQLite WASM](https://sqlite.org/wasm/doc/trunk/index.md), [DuckDB WASM initialization](https://duckdb.org/docs/current/clients/wasm/instantiation), [DuckDB WASM extensions](https://duckdb.org/docs/api/wasm/extensions).
+
+## extended sql.js projection benchmark
+
+A follow-up isolated the chosen sql.js path, skipping the repeated direct SQL search:
+
+```bash
+python scripts/benchmark_wasm.py \
+  --modules /tmp/literature-wasm-benchmark/node_modules \
+  --chromium /tmp/chromium --copies 1 10 100 --rounds 5 \
+  --engines javascript sqljs-projection
+```
+
+| papers | JS control median / p95 (ms) | sql.js open (runtime + fetch + open, ms) | one-time search projection (ms) | projected search median / p95 (ms) |
+| ---: | ---: | ---: | ---: | ---: |
+| 145 | 0.1 / 0.6 | 45.2 | 26.2 | 0.2 / 0.5 |
+| 1,450 | 1.0 / 4.8 | 73.9 | 72.4 | 1.2 / 2.6 |
+| 14,500 | 16.9 / 29.7 | 237.9 | 907.4 | 13.3 / 29.3 |
+
+All ten parity cases and the year aggregation passed at each size. The initial projection grows with corpus size; the largest synthetic database is about 67.6 MB before compression. These timings cover the four search fields, not full paper hydration, page rendering, mobile devices, or real-world network conditions. The difference between the two in-memory search timings is run-to-run variation, not evidence that SQLite speeds up JavaScript filtering.
+
+Decision: use sql.js to read SQLite and JavaScript for interactive substring search. Defer REST API, direct DuckDB WASM attachment and browser writes. DuckDB analytics may later receive selected data from SQLite on demand.

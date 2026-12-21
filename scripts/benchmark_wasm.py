@@ -127,7 +127,7 @@ def main():
     parser.add_argument('--modules', type=lambda path: Path(path).resolve(), required=True)
     parser.add_argument('--chromium', default=os.environ.get('CHROMIUM_EXECUTABLE'))
     parser.add_argument('--copies', nargs='+', type=int, default=[1, 10, 100])
-    parser.add_argument('--engines', nargs='+', choices=['javascript', 'sqljs', 'sqlite', 'duckdb'],
+    parser.add_argument('--engines', nargs='+', choices=['javascript', 'sqljs', 'sqljs-projection', 'sqlite', 'duckdb'],
                         default=['javascript', 'sqljs', 'sqlite', 'duckdb'])
     parser.add_argument('--rounds', type=int, default=5)
     args = parser.parse_args()
