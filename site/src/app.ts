@@ -4,6 +4,8 @@ import { mountAppearanceSettings, normalizeAppearanceSettings } from "web-projec
 import "../styles.css";
 
 import { mountAnalytics } from "./analytics-panel.js";
+import { filterPapers } from "./filters.js";
+import { mountFilters } from "./filter-panel.js";
 import { loadPapers } from "./data.js";
 import { getSearchResults } from "./search.js";
 import { renderPapers } from "./render.js";
@@ -53,9 +55,10 @@ async function main(): Promise<void> {
     const searchInput = document.querySelector<HTMLInputElement>("#search");
     const results = document.querySelector<HTMLElement>("#results");
     const count = document.querySelector<HTMLElement>("#count");
+    const filterHost = document.querySelector<HTMLElement>("#filters");
     const analytics = document.querySelector<HTMLDetailsElement>("#analytics");
 
-    if (!appearanceHost || !searchInput || !results || !count || !analytics) {
+    if (!appearanceHost || !searchInput || !results || !count || !analytics || !filterHost) {
         throw new Error("missing required page elements");
     }
 
@@ -73,13 +76,26 @@ async function main(): Promise<void> {
     });
 
     const papers = await loadPapers();
-    renderPapers(getSearchResults(papers, ""), results, count, "");
+    const filters = mountFilters(filterHost, papers, updateResults);
 
-    searchInput.addEventListener("input", () => {
-        const query = searchInput.value.trim();
-        const searchResults = getSearchResults(papers, query);
+    function updateResults() {
+        const query = searchInput!.value.trim();
+        const searchResults = getSearchResults(filterPapers(papers, filters.state), query);
+        renderPapers(searchResults, results!, count!, query, filters.state.tags);
+    }
 
-        renderPapers(searchResults, results, count, query);
+    updateResults();
+    searchInput.addEventListener("input", updateResults);
+    results.addEventListener("click", event => {
+        if (!(event.target instanceof Element)) return;
+        const button = event.target.closest<HTMLButtonElement>("[data-paper-tag]");
+        if (!button) return;
+        const tag = button.dataset.paperTag!;
+        const paperId = button.closest<HTMLElement>(".paper")?.dataset.paperId;
+        filters.toggleTag(tag);
+        const replacement = [...results.querySelectorAll<HTMLButtonElement>("[data-paper-tag]")].find(candidate =>
+            candidate.dataset.paperTag === tag && candidate.closest<HTMLElement>(".paper")?.dataset.paperId === paperId);
+        (replacement ?? filterHost.querySelector<HTMLButtonElement>("[data-filter-toggle]"))?.focus({ preventScroll: true });
     });
 
     mountAnalytics(analytics, papers);

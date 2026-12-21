@@ -66,6 +66,12 @@ The site deploys to GitHub Pages from `main`. The frontend separates read-only d
 
 Shared appearance settings are normalized by the toolkit. The site keeps only its project storage key and V3 preference migration. Adjust the `--literature-*` CSS properties in `site/styles.css` for site-specific layout and typography. The toolkit supplies the responsive controls, typography, section spacing, and input height by default; they scale from 1024px upward. The literature site uses the shared title, caption, and input sizing properties and keeps only its application-specific layout overrides. The centered search and paper count span the page content area; left-aligned paper entries use a separate `--paper-gutter` of 5vw per side at 1024px and wider (zero below that). At 640px or less, the search placeholder is shortened to "Search".
 
+## literature filters
+
+The filter panel is collapsed by default. Research area and year are single-select filters, topic tags are searchable multi-select checkboxes, and paper tags can be clicked to add or remove exact matches. Selected tags match all (AND) by default, or any (OR) when configured. Other filter categories combine by AND with the existing substring search; the missing-tags filter is useful for metadata review. Clear filters retains the current search text.
+
+Filter options come directly from SQLite-sourced paper records; filtering is performed in memory alongside JavaScript search. The tag menu wraps labels and scrolls independently within the visible browser viewport. Selected filters appear as removable labels beneath the panel. Mobile uses one column, tablet two columns with topic tags spanning both, and desktop/ultrawide three equal-width columns. Paper gutters and analytics remain independent. DuckDB analytical results cover the full database, not the filtered subset.
+
 ## analytics
 
 Open **Literature analytics** below the paper count to view publication-year counts and the ten most frequent tag/research-area pairs across the current database. Its DuckDB loading preference is saved in the browser:
@@ -96,6 +102,6 @@ npm run build
 python scripts/test_site_browser.py
 ```
 
-Pass `--chromium /path/to/chromium` to use an existing Chromium executable. The browser test serves the production build under a project subpath and checks database loading, search, and analytics at mobile, tablet, desktop, and ultrawide sizes. It also checks both loading preferences and analytics failure isolation.
+Pass `--chromium /path/to/chromium` to use an existing Chromium executable. The browser test serves the production build under a project subpath and checks database loading, search, filters, and analytics at mobile, tablet, desktop, and ultrawide sizes. The filter tests include equal column sizing, viewport bounds, long tags, scrolling, and combined search and filter results. It also checks both loading preferences and analytics failure isolation.
 
 The website is read-only. Future editing can use the existing SQLite schema and a separate write connection with foreign keys enabled; refresh the in-memory search records after successful changes. REST API development, direct DuckDB SQLite attachment in the browser, and browser editing are deferred. See [database schema](docs/database_schema.md) and [browser WASM experiment](docs/wasm_benchmark.md).

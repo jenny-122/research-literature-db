@@ -33,7 +33,40 @@
             </div>
         </header>
 
-        <p id="count" aria-live="polite"></p>
+        <section id="filters" aria-label="Literature filters">
+            <div class="filter-toolbar">
+                <button type="button" data-filter-toggle aria-expanded="false" aria-controls="filter-panel">Filters</button>
+                <p id="count" aria-live="polite"></p>
+                <button type="button" data-filter-clear hidden>Clear filters</button>
+            </div>
+            <div class="filter-panel" id="filter-panel" data-filter-panel hidden>
+                <label>Research area
+                    <select data-filter-area></select>
+                </label>
+                <label>Publication year
+                    <select data-filter-year></select>
+                </label>
+                <div class="filter-tags">
+                    <span>Topic tags</span>
+                    <button type="button" data-tag-toggle aria-expanded="false" aria-controls="tag-menu">Select tags</button>
+                    <div id="tag-menu" class="tag-menu" data-tag-menu hidden>
+                        <input type="search" data-tag-search aria-label="Search topic tags" placeholder="Search tags" autocomplete="off">
+                        <div data-tag-list class="tag-list" role="group" aria-label="Topic tags"></div>
+                        <p data-tag-empty hidden>No matching tags</p>
+                    </div>
+                </div>
+                <label hidden>Match selected tags
+                    <select data-tag-match>
+                        <option value="all">All (AND)</option>
+                        <option value="any">Any (OR)</option>
+                    </select>
+                </label>
+                <label class="filter-missing">
+                    <input type="checkbox" data-filter-missing> Only show papers without topic tags
+                </label>
+            </div>
+            <div data-filter-chips class="filter-chips" aria-label="Active filters" hidden></div>
+        </section>
         <details class="literature-analytics" id="analytics">
             <summary>Literature analytics</summary>
             <label>DuckDB loading

@@ -79,7 +79,7 @@ function renderMetadata(paper: Paper, query: string): HTMLElement {
     return metadata;
 }
 
-function renderTags(paper: Paper, query: string): HTMLElement | null {
+function renderTags(paper: Paper, query: string, selectedTags?: readonly string[]): HTMLElement | null {
     if (paper.tags.length === 0) {
         return null;
     }
@@ -93,7 +93,17 @@ function renderTags(paper: Paper, query: string): HTMLElement | null {
             tags.append(metadataSeparator);
         }
 
-        tags.append(highlightText(tag, query));
+        if (selectedTags === undefined) {
+            tags.append(highlightText(tag, query));
+        } else {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "paper-tag";
+            button.dataset.paperTag = tag;
+            button.setAttribute("aria-pressed", String(selectedTags.includes(tag)));
+            button.append(highlightText(tag, query));
+            tags.append(button);
+        }
     });
 
     return tags;
@@ -114,16 +124,18 @@ function renderPaper(
     paper: Paper,
     query: string,
     matches: SearchMatch[],
+    selectedTags?: readonly string[],
 ): HTMLElement {
     const article = document.createElement("article");
     article.className = "paper";
+    article.dataset.paperId = paper.id;
 
     article.append(
         renderTitle(paper, query),
         renderMetadata(paper, query),
     );
 
-    const tags = renderTags(paper, query);
+    const tags = renderTags(paper, query, selectedTags);
     if (tags) {
         article.append(tags);
     }
@@ -140,10 +152,11 @@ export function renderPapers(
     results: HTMLElement,
     count: HTMLElement,
     query: string,
+    selectedTags?: readonly string[],
 ): void {
     results.replaceChildren(
         ...searchResults.map(({ paper, matches }) =>
-            renderPaper(paper, query, matches),
+            renderPaper(paper, query, matches, selectedTags),
         ),
     );
 

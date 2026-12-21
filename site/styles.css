@@ -162,3 +162,212 @@ input[type="search"]::placeholder {
 .literature-analytics td:last-child {
     text-align: right;
 }
+
+#filters {
+    --filter-menu-height: 18em;
+    --filter-menu-z-index: calc(var(--literature-header-z-index) + 1);
+}
+
+#filters [hidden] {
+    display: none;
+}
+
+.filter-toolbar {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: center;
+    gap: var(--literature-label-spacing);
+    margin-block: var(--toolkit-section-spacing);
+}
+
+.filter-toolbar #count {
+    margin: 0;
+}
+
+#filters button,
+#filters select {
+    box-sizing: border-box;
+    font: inherit;
+    color: var(--text-color);
+    background: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: var(--appearance-panel-radius);
+    min-block-size: var(--toolkit-input-height);
+    padding: var(--literature-label-spacing);
+    overflow-wrap: anywhere;
+}
+
+#filters button {
+    cursor: pointer;
+}
+
+.filter-toolbar [data-filter-toggle] {
+    justify-self: start;
+}
+
+.filter-toolbar [data-filter-clear] {
+    justify-self: end;
+}
+
+.filter-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--toolkit-section-spacing);
+    padding: var(--toolkit-section-spacing);
+    background: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: var(--appearance-panel-radius);
+}
+
+.filter-panel > label,
+.filter-tags {
+    min-inline-size: 0;
+    font-weight: var(--appearance-label-weight);
+}
+
+.filter-panel select,
+.filter-tags > button {
+    display: block;
+    inline-size: 100%;
+    min-inline-size: 0;
+    margin-block-start: var(--literature-label-spacing);
+    text-align: start;
+    background: var(--background-color);
+    font-weight: normal;
+}
+
+.filter-tags > button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.filter-tags > button::after {
+    content: "⌄";
+}
+
+.filter-tags > button[aria-expanded="true"]::after {
+    content: "⌃";
+}
+
+.filter-panel .filter-missing {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: var(--literature-label-spacing);
+    font-weight: normal;
+}
+
+.tag-menu {
+    position: fixed;
+    z-index: var(--filter-menu-z-index);
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    max-block-size: var(--filter-menu-height);
+    overflow: hidden;
+    gap: var(--literature-label-spacing);
+    padding: var(--literature-label-spacing);
+    border: 1px solid var(--border-color);
+    border-radius: var(--appearance-panel-radius);
+    background: var(--surface-color);
+    font-weight: normal;
+}
+
+.tag-menu input[type="search"] {
+    flex: none;
+    width: 100%;
+    min-width: 0;
+    text-align: start;
+    background: var(--background-color);
+}
+
+.tag-list {
+    min-block-size: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.tag-list label {
+    display: flex;
+    align-items: center;
+    gap: var(--literature-label-spacing);
+    min-block-size: var(--toolkit-input-height);
+    padding: var(--literature-label-spacing);
+    cursor: pointer;
+    overflow-wrap: anywhere;
+}
+
+.tag-list label span {
+    min-inline-size: 0;
+}
+
+.tag-list input,
+.filter-missing input {
+    flex: none;
+    inline-size: 1em;
+    block-size: 1em;
+    accent-color: var(--highlight-color);
+}
+
+.tag-menu p {
+    margin: 0;
+}
+
+.filter-chips {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--literature-label-spacing);
+    margin-block: var(--toolkit-section-spacing);
+}
+
+#filters .filter-chips button {
+    max-inline-size: 100%;
+    min-block-size: 0;
+    border-radius: 2em;
+    padding: var(--literature-label-spacing);
+}
+
+.paper-tag {
+    display: inline;
+    max-inline-size: 100%;
+    padding: 0;
+    border: 0;
+    font: inherit;
+    color: inherit;
+    background: transparent;
+    text-align: start;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+}
+
+.paper-tag:hover,
+.paper-tag:focus-visible {
+    text-decoration: underline;
+}
+
+.paper-tag[aria-pressed="true"] {
+    color: var(--highlight-text-color);
+    background: var(--highlight-color);
+}
+
+@media (min-width: 641px) {
+    .filter-panel {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .filter-tags {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (min-width: 1024px) {
+    .filter-panel {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .filter-tags {
+        grid-column: auto;
+    }
+}

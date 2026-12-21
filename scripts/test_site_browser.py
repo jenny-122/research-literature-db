@@ -30,6 +30,103 @@ def check_analytics(page, papers):
         '(rows) => rows.map(row => [...row.cells].map(cell => cell.textContent))') == expected_pairs
 
 
+
+def check_filter_results(page, expected):
+    expect(page.locator('.paper')).to_have_count(len(expected))
+    suffix = 'paper' if len(expected) == 1 else 'papers'
+    expect(page.locator('#count')).to_have_text(f'{len(expected)} {suffix}')
+    assert page.locator('.paper h2').all_text_contents() == [p['title'] for p in expected]
+
+
+def assert_menu_in_viewport(page):
+    menu = page.locator('[data-tag-menu]')
+    expect(menu).to_be_visible()
+    assert menu.evaluate("""(menu) => {
+        const rect = menu.getBoundingClientRect();
+        const viewport = window.visualViewport;
+        const top = viewport?.offsetTop ?? 0;
+        const left = viewport?.offsetLeft ?? 0;
+        const right = left + (viewport?.width ?? innerWidth);
+        const bottom = top + (viewport?.height ?? innerHeight);
+        return rect.left >= left - 1 && rect.top >= top - 1 &&
+            rect.right <= right + 1 && rect.bottom <= bottom + 1 &&
+            menu.scrollWidth <= menu.clientWidth + 1;
+    }"""), menu.bounding_box()
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+
+
+def check_filters(page, papers, width):
+    toggle = page.locator('[data-filter-toggle]')
+    panel = page.locator('[data-filter-panel]')
+    tag_button = page.locator('[data-tag-toggle]')
+    tag_search = page.locator('[data-tag-search]')
+    tag_list = page.locator('[data-tag-list]')
+    clear = page.locator('[data-filter-clear]')
+    expect(panel).to_be_hidden()
+    expect(clear).to_be_hidden()
+    toggle.click()
+    expect(panel).to_be_visible()
+    columns = panel.evaluate("(panel) => getComputedStyle(panel).gridTemplateColumns.split(' ').map(parseFloat)")
+    assert len(columns) == (1 if width <= 640 else 2 if width < 1024 else 3), columns
+    assert max(columns) - min(columns) < 1, columns
+    box = tag_button.bounding_box()
+    area = page.locator('[data-filter-area]').bounding_box()
+    year = page.locator('[data-filter-year]').bounding_box()
+    assert abs(area['height'] - year['height']) < 1 and abs(box['height'] - area['height']) < 1
+    if width >= 1024:
+        assert abs(box['width'] - area['width']) < 1 and abs(area['width'] - year['width']) < 1
+    if 640 < width < 1024:
+        assert box['width'] > area['width'] + year['width']
+
+    tag_button.click()
+    assert_menu_in_viewport(page)
+    total_tags = sorted(set(tag for p in papers for tag in p['tags']))
+    expect(tag_list.locator('input')).to_have_count(len(total_tags))
+    assert tag_list.evaluate('(list) => list.scrollHeight > list.clientHeight')
+    longest = max(total_tags, key=len)
+    tag_search.fill(longest)
+    long_option = tag_list.locator('label').filter(has_text=longest).first
+    expect(long_option).to_be_visible()
+    assert long_option.evaluate('(row) => row.scrollWidth <= row.clientWidth + 1')
+    assert_menu_in_viewport(page)
+
+    tag_search.fill('fast-ica')
+    tag_list.get_by_role('checkbox', name='fast-ica', exact=True).check()
+    check_filter_results(page, [p for p in papers if 'fast-ica' in p['tags']])
+    tag_search.fill('rubrics')
+    tag_list.get_by_role('checkbox', name='rubrics', exact=True).check()
+    check_filter_results(page, [p for p in papers if {'fast-ica', 'rubrics'} <= set(p['tags'])])
+    page.keyboard.press('Escape')
+    expect(page.locator('[data-tag-menu]')).to_be_hidden()
+    expect(tag_button).to_be_focused()
+    page.locator('[data-tag-match]').select_option('any')
+    check_filter_results(page, [p for p in papers if {'fast-ica', 'rubrics'} & set(p['tags'])])
+    page.locator('[data-filter-area]').select_option('ai-in-education')
+    page.locator('[data-filter-year]').select_option('2026')
+    expected = [p for p in papers if p['year'] == 2026 and 'ai-in-education' in p['research_areas']
+                and {'fast-ica', 'rubrics'} & set(p['tags'])]
+    check_filter_results(page, expected)
+    page.locator('#search').fill('rubric')
+    check_filter_results(page, [p for p in expected if any('rubric' in v.lower() for v in
+                         [p['title'], *p['authors'], p['venue'] or '', *p['tags']])])
+    page.locator('#search').fill('')
+    clear.click()
+    page.locator('[data-filter-missing]').check()
+    check_filter_results(page, [p for p in papers if not p['tags']])
+    clear.click()
+    check_filter_results(page, papers)
+    toggle.click()
+    expect(panel).to_be_hidden()
+    page.locator('.paper-tag[data-paper-tag="ica semantics"]').first.click()
+    check_filter_results(page, [p for p in papers if 'ica semantics' in p['tags']])
+    expect(page.locator('[data-filter-chips]')).to_be_visible()
+    expect(page.locator('.paper-tag[data-paper-tag="ica semantics"]').first).to_have_attribute('aria-pressed', 'true')
+    page.get_by_role('button', name='Remove filter ica semantics').click()
+    check_filter_results(page, papers)
+    expect(clear).to_be_hidden()
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+
+
 def check_site(browser, url, papers, width, height):
     context = browser.new_context(viewport={'width': width, 'height': height})
     try:
@@ -71,13 +168,14 @@ def check_site(browser, url, papers, width, height):
             if query and expected:
                 expect(page.locator('.paper mark').first).to_be_visible()
                 expect(page.locator('.search-reason')).to_have_count(len(expected))
+        check_filters(page, papers, width)
         assert len(requests) == initial_requests
         assert not errors, errors
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         page.locator('#analytics summary').click()
         expect(page.locator('[data-analytics-years]')).to_be_visible()
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
-        print(f'{width}x{height}: preload, search and analytics passed ({elapsed:.2f}s to ready)', flush=True)
+        print(f'{width}x{height}: preload, search, filters and analytics passed ({elapsed:.2f}s to ready)', flush=True)
         if width == 1440:
             page.locator('[data-analytics-loading]').select_option('on-demand')
             return context.storage_state()
@@ -145,7 +243,7 @@ def main():
                 try:
                     url = f'http://127.0.0.1:{server.server_port}/research-literature-db/'
                     state = None
-                    for width, height in [(390, 844), (768, 1024), (1440, 900), (2560, 1440)]:
+                    for width, height in [(320, 568), (390, 844), (768, 1024), (1440, 900), (2560, 1440)]:
                         saved = check_site(browser, url, papers, width, height)
                         if saved is not None:
                             state = saved
