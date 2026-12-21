@@ -48,7 +48,7 @@ python -m pip install duckdb==2.0.1
 python -m unittest discover -s tests -p 'test_*.py'
 ```
 
-The SQLite extension is installed by DuckDB as needed (network access required on first install). Without DuckDB installed, the two integration tests skip; SQLite tests still run.
+The SQLite extension is installed by DuckDB as needed (network access required on first install). Without DuckDB installed, the three integration tests skip; SQLite tests still run.
 
 ```python
 import duckdb
@@ -95,3 +95,66 @@ Using DuckDB 2.0.1, independent temporary copies of the same SQLite file were us
 An ordinary DuckDB `PRAGMA foreign_keys=ON` was rejected. Forwarding the SQLite pragma through `sqlite_query` returned a subsequent foreign key setting of zero. Retaining the SQLite connection with `sqlite_keep_database_open` did not change that result. Supplying the pragma through the per-query `preliminary_queries` option, with and without the retained connection, also accepted an orphan reference. None of these tested approaches provided reliable enforcement.
 
 The selected architecture for this branch is SQLite for storage, retrieval, and validated writes; DuckDB for optional analytical queries using a read-only SQLite attachment. SQLite connections performing writes must enable foreign keys before starting a transaction. The integration test verifies that native SQLite writes are visible through the read-only DuckDB attachment, and rejects DuckDB inserts, updates, and deletes on that attachment. This avoids relying on application-side checks as a substitute for the database constraints. Concurrent workloads and browser/WASM behavior have not yet been evaluated.
+
+## relational queries and indexes
+
+SQLite already indexes paper ids, unique DOIs, ordered child rows, and exact author, tag, research-area, and collection lookups. Before adding indexes, identical queries were executed on the 145-paper database and a temporary indexed copy (SQLite 3.55.0). `EXPLAIN QUERY PLAN` described the access paths; every query returned the same ordered results before and after.
+
+| operation | sample | result | baseline | indexed |
+| --- | --- | ---: | --- | --- |
+| paper id | known stable id | 1 | primary key search | unchanged |
+| year | 2026 | 25 | scan | year index search |
+| venue | ICML 2025 | 5 | scan | venue index search |
+| arXiv id | 2602.00020 | 1 | scan | arXiv index search |
+| ACL Anthology id | 2026.acl-long.2018 | 1 | scan | anthology index search |
+| tag | rubrics | 13 | tag index search | unchanged |
+| author | Andrea Horbach | 4 | author index search | unchanged |
+| research area | nlp | 28 | area index search | unchanged |
+| collection | lit-search-results | 24 | collection index search | unchanged |
+| tag and area | rubrics + ai-in-education | 12 | indexed joins | unchanged |
+| title substring | representation | 8 | scan | scan |
+| publication year counts | all years | 22 groups | scan + group sort | covering year index scan |
+
+Four new indexes are defined in `database/schema.sql`: year and venue include paper position for stable ordering within an exact match; the venue, arXiv, and anthology indexes exclude NULL values. Identifier indexes are intentionally non-unique: this change does not introduce new identity constraints. The temporary database grew from 856,064 to 872,448 bytes (16 KiB, about 1.9%) after creating these indexes. This is an access-path experiment, not a latency benchmark; timings and scaling will be measured separately.
+
+For a newly generated database, use `python scripts/migrate.py --output /tmp/literature-indexed.db`. The generated experimental database is not committed, and the migration refuses to overwrite existing files.
+
+### sqlite retrieval
+
+Exact tag and research-area intersection; bind the two parameters in application code. Each paper appears once because the junction tables enforce unique memberships.
+
+```sql
+SELECT p.id, p.title, p.year
+FROM paper_tags t
+JOIN papers p ON p.id = t.paper_id
+JOIN paper_research_areas r ON r.paper_id = p.id
+WHERE t.tag = ? AND r.research_area = ?
+ORDER BY p.position;
+```
+
+Exact year filtering and ordered author retrieval:
+
+```sql
+SELECT id, title FROM papers WHERE year = ? ORDER BY position;
+
+SELECT author_name FROM paper_authors
+WHERE paper_id = ? ORDER BY position;
+```
+
+### duckdb analysis
+
+With the read-only attachment described above, count topic/research-area co-occurrences without flattening or changing the underlying taxonomy:
+
+```sql
+SELECT t.tag, r.research_area, count(*) AS papers
+FROM literature.paper_tags t
+JOIN literature.paper_research_areas r ON r.paper_id = t.paper_id
+GROUP BY t.tag, r.research_area
+ORDER BY papers DESC, t.tag, r.research_area;
+```
+
+Sample findings: 12 papers have both rubrics and ai-in-education; 9 papers have both ica semantics and representation-learning. The current source has 28 papers without topic tags and 15 without research-area assignments. These are coverage measurements of existing metadata, not verified paper classifications; a paper may belong to multiple areas.
+
+### search boundary
+
+The current website uses case-insensitive literal substring matching across titles, authors, venues, and tags, retaining original result order and individual match labels. A normal SQLite B-tree helps exact lookups and some prefix/range queries; it does not make arbitrary interior substring queries indexed. SQLite's built-in case folding also differs from JavaScript for some Unicode text. No change to the search implementation, results, FTS ranking, or frontend has been made. Full-text/trigram options and exact parity tests belong to the next search-performance experiment.

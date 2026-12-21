@@ -4,6 +4,7 @@ import sqlite3
 import sys
 import tempfile
 import unittest
+from collections import Counter
 from contextlib import closing
 from pathlib import Path
 
@@ -82,6 +83,85 @@ class DatabaseTests(unittest.TestCase):
         with closing(sqlite3.connect(self.output)) as connection:
             self.assertEqual(connection.execute('PRAGMA integrity_check').fetchall(), [('ok',)])
             self.assertEqual(connection.execute('PRAGMA foreign_key_check').fetchall(), [])
+
+    def test_relational_filters(self):
+        papers = self.source['papers']
+        with closing(sqlite3.connect(self.output)) as connection:
+            for field in ('year', 'venue'):
+                value = next(paper[field] for paper in papers if paper[field] is not None)
+                rows = connection.execute(
+                    f'SELECT id FROM papers WHERE {field} = ? ORDER BY position', (value,)
+                ).fetchall()
+                self.assertEqual(rows, [(p['id'],) for p in papers if p[field] == value])
+
+            for field in ('doi', 'arxiv_id', 'anthology_id'):
+                value = next(p['identifiers'][field] for p in papers if p['identifiers'][field])
+                rows = connection.execute(
+                    f'SELECT id FROM papers WHERE {field} = ? ORDER BY position', (value,)
+                ).fetchall()
+                self.assertEqual(rows, [(p['id'],) for p in papers if p['identifiers'][field] == value])
+
+            for field, table, column in (
+                ('authors', 'paper_authors', 'author_name'),
+                ('tags', 'paper_tags', 'tag'),
+                ('research_areas', 'paper_research_areas', 'research_area'),
+                ('collections', 'paper_collections', 'collection_id'),
+            ):
+                value = next(p[field][0] for p in papers if p[field])
+                rows = connection.execute(
+                    f'SELECT DISTINCT p.id FROM {table} j '
+                    f'JOIN papers p ON p.id = j.paper_id WHERE j.{column} = ? ORDER BY p.position',
+                    (value,),
+                ).fetchall()
+                self.assertEqual(rows, [(p['id'],) for p in papers if value in p[field]])
+
+            sample = next(p for p in papers if p['tags'] and p['research_areas'])
+            tag, area = sample['tags'][0], sample['research_areas'][0]
+            rows = connection.execute(
+                'SELECT p.id FROM paper_tags t JOIN papers p ON p.id = t.paper_id '
+                'JOIN paper_research_areas r ON r.paper_id = p.id '
+                'WHERE t.tag = ? AND r.research_area = ? ORDER BY p.position',
+                (tag, area),
+            ).fetchall()
+            self.assertEqual(rows, [(p['id'],) for p in papers
+                                    if tag in p['tags'] and area in p['research_areas']])
+
+    def test_paper_lookup_indexes(self):
+        with closing(sqlite3.connect(self.output)) as connection:
+            indexes = {row[1] for row in connection.execute('PRAGMA index_list(papers)')}
+            self.assertTrue({
+                'papers_year_position', 'papers_venue_position',
+                'papers_arxiv_id', 'papers_anthology_id',
+            }.issubset(indexes))
+
+    @unittest.skipIf(duckdb is None, 'install DuckDB to run integration tests')
+    def test_duckdb_relational_analytics(self):
+        papers = self.source['papers']
+        path = self.output.as_posix().replace("'", "''")
+        with duckdb.connect() as connection:
+            connection.execute(f"ATTACH '{path}' AS literature (TYPE SQLITE, READ_ONLY)")
+            for sql, expected in (
+                ('SELECT year, count(*) FROM literature.papers GROUP BY year',
+                 Counter(p['year'] for p in papers)),
+                ('SELECT tag, count(*) FROM literature.paper_tags GROUP BY tag',
+                 Counter(tag for p in papers for tag in p['tags'])),
+                ('SELECT research_area, count(*) FROM literature.paper_research_areas GROUP BY research_area',
+                 Counter(area for p in papers for area in p['research_areas'])),
+            ):
+                self.assertEqual(dict(connection.execute(sql).fetchall()), expected)
+            rows = connection.execute(
+                'SELECT t.tag, r.research_area, count(*) '
+                'FROM literature.paper_tags t JOIN literature.paper_research_areas r '
+                'ON t.paper_id = r.paper_id GROUP BY t.tag, r.research_area'
+            ).fetchall()
+            self.assertEqual({(tag, area): count for tag, area, count in rows}, Counter(
+                (tag, area) for p in papers for tag in p['tags'] for area in p['research_areas']
+            ))
+            count, = connection.execute(
+                'SELECT count(*) FROM literature.papers p LEFT JOIN literature.paper_tags t '
+                'ON t.paper_id = p.id WHERE t.paper_id IS NULL'
+            ).fetchone()
+            self.assertEqual(count, sum(not p['tags'] for p in papers))
 
     def test_does_not_overwrite(self):
         original = self.output.read_bytes()

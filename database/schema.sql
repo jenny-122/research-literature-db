@@ -23,6 +23,10 @@ CREATE TABLE papers (
     abstract TEXT,
     summary TEXT
 );
+CREATE INDEX papers_year_position ON papers(year, position);
+CREATE INDEX papers_venue_position ON papers(venue, position) WHERE venue IS NOT NULL;
+CREATE INDEX papers_arxiv_id ON papers(arxiv_id) WHERE arxiv_id IS NOT NULL;
+CREATE INDEX papers_anthology_id ON papers(anthology_id) WHERE anthology_id IS NOT NULL;
 
 CREATE TABLE authors (
     name TEXT PRIMARY KEY NOT NULL
