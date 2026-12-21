@@ -21,7 +21,7 @@ If the match is uncertain, do not merge automatically. Preserve the candidate se
 - `research_areas`: broad methodological directions and application areas for which the paper is relevant. A paper may belong to multiple areas. Leave the list empty when relevance has not been evaluated.
 - `collections`: reusable literature views or legacy collections in which the paper appeared.
 - `source_contexts`: where the paper was encountered and why it was included there.
-- `annotations`: source-specific relevance notes, limitations, ideas, boundaries, or representation notes.
+- `research_notes`: concise notes on relevance, limitations, and ideas. Use empty arrays until a meaningful note is available.
 - `analysis_records`: detailed evidence-oriented paper analyses. Keep paper claims, analyst inferences, and uncertainty distinguishable inside these records.
 
 ## research areas
@@ -40,7 +40,7 @@ Use broad, lowercase, hyphenated labels in `research_areas`. The current approve
 
 Research areas describe relevance to the literature review; they do not establish a paper's application domain. Use `tags` for specific topics and methods supported by the paper. Preserve distinctions between representation learning and knowledge representation, and between NLP and authorship analysis. Use `ica semantics` for papers that actually study ICA in relation to semantic representations.
 
-The initial area assignments consolidate existing project labels and explicitly documented systems papers. They are provisional until a paper-level review. Old annotations and collection membership are preserved until their separate review.
+The initial area assignments consolidate existing project labels and explicitly documented systems papers. They are provisional until a paper-level review. Existing collection membership is preserved until its separate review.
 
 ## tag conventions
 
@@ -51,6 +51,14 @@ The initial area assignments consolidate existing project labels and explicitly 
 - keep relevance judgments in research notes; use tags for paper topics and methods.
 
 Do not infer tags from missing metadata. Omit uncertain or overly broad tags until the paper is reviewed. Leave tags empty if the paper has not yet been classified.
+
+## research notes
+
+- `relevance`: why the paper matters to the research directions;
+- `limitations`: evidence boundaries, applicability, and meaningful data or implementation constraints;
+- `ideas`: research questions, experiments, and possible extensions.
+
+Store concise, substantive notes as strings. Omit uncertain or redundant notes pending review. Historical search queries, reading priorities, verification logs, methodology flags, and review-depth records are not part of the active note structure. Preserve detailed evidence analyses under `analysis_records` without changing their existing schema.
 
 ## url rules
 
@@ -74,7 +82,7 @@ When a matching paper already exists:
 2. keep the existing paper title unless the existing title is demonstrably incorrect;
 3. append new `tags`, `research_areas`, and `collections` without duplicates;
 4. append a `source_contexts` entry describing the new context;
-5. preserve source-specific judgments in `annotations` rather than overwriting older notes;
+5. preserve useful research notes in `research_notes`; distinguish paper findings from research interpretations and do not overwrite unresolved disagreements;
 6. attach a detailed evidence review under `analysis_records` rather than creating another paper record;
 7. preserve disagreements between sources instead of silently choosing one;
 8. do not infer missing DOI, authors, venue, results, datasets, or limitations.
@@ -125,16 +133,10 @@ When a matching paper already exists:
       "reason": "Why this paper was included in this context."
     }
   ],
-  "annotations": {
+  "research_notes": {
     "relevance": [],
-    "novelty": [],
-    "why_read": [],
-    "boundaries": [],
-    "ideas_to_try": [],
-    "transfer_limits": [],
-    "representation_notes": [],
     "limitations": [],
-    "other": []
+    "ideas": []
   },
   "analysis_records": []
 }

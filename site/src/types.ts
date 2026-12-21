@@ -1,21 +1,9 @@
 import type { searchFields } from "./search.js";
 
-export type Annotation = {
-    source_file: string;
-    value: unknown;
-    label?: string;
-};
-
-export type Annotations = {
-    relevance: Annotation[];
-    novelty: Annotation[];
-    why_read: Annotation[];
-    boundaries: Annotation[];
-    ideas_to_try: Annotation[];
-    transfer_limits: Annotation[];
-    representation_notes: Annotation[];
-    limitations: Annotation[];
-    other: Annotation[];
+export type ResearchNotes = {
+    relevance: string[];
+    limitations: string[];
+    ideas: string[];
 };
 
 export type SourceContext = {
@@ -68,7 +56,7 @@ export type Paper = {
     research_areas: string[];
     collections: string[];
     source_contexts: SourceContext[];
-    annotations: Annotations;
+    research_notes: ResearchNotes;
     analysis_records: AnalysisRecord[];
 };
 
