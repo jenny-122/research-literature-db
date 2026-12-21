@@ -110,3 +110,55 @@ input[type="search"]::placeholder {
         transition: none !important;
     }
 }
+
+
+.literature-analytics {
+    margin-block: var(--toolkit-section-spacing);
+    margin-inline: var(--paper-gutter);
+    padding-block: var(--literature-label-spacing);
+    border-block-start: 1px solid var(--border-color);
+}
+
+.literature-analytics summary {
+    cursor: pointer;
+    font-weight: var(--appearance-label-weight);
+}
+
+.literature-analytics label {
+    display: block;
+    margin-block: var(--toolkit-section-spacing);
+}
+
+.literature-analytics select,
+.literature-analytics button {
+    font: inherit;
+    color: var(--text-color);
+    background: var(--surface-color);
+    border: 1px solid var(--border-color);
+    padding: var(--literature-label-spacing);
+}
+
+.literature-analytics table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-block: var(--toolkit-section-spacing);
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+.literature-analytics caption {
+    text-align: left;
+    font-weight: var(--appearance-label-weight);
+    margin-block-end: var(--literature-label-spacing);
+}
+
+.literature-analytics th,
+.literature-analytics td {
+    border-bottom: 1px solid var(--border-color);
+    padding: var(--literature-label-spacing);
+}
+
+.literature-analytics th:last-child,
+.literature-analytics td:last-child {
+    text-align: right;
+}

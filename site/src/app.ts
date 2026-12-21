@@ -3,6 +3,7 @@ import "web-project-toolkit/layout.css";
 import { mountAppearanceSettings, normalizeAppearanceSettings } from "web-project-toolkit/settings";
 import "../styles.css";
 
+import { mountAnalytics } from "./analytics-panel.js";
 import { loadPapers } from "./data.js";
 import { getSearchResults } from "./search.js";
 import { renderPapers } from "./render.js";
@@ -52,8 +53,9 @@ async function main(): Promise<void> {
     const searchInput = document.querySelector<HTMLInputElement>("#search");
     const results = document.querySelector<HTMLElement>("#results");
     const count = document.querySelector<HTMLElement>("#count");
+    const analytics = document.querySelector<HTMLDetailsElement>("#analytics");
 
-    if (!appearanceHost || !searchInput || !results || !count) {
+    if (!appearanceHost || !searchInput || !results || !count || !analytics) {
         throw new Error("missing required page elements");
     }
 
@@ -79,6 +81,8 @@ async function main(): Promise<void> {
 
         renderPapers(searchResults, results, count, query);
     });
+
+    mountAnalytics(analytics, papers);
 }
 
 main().catch((error: unknown) => {

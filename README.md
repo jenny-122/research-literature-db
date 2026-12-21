@@ -66,6 +66,17 @@ The site deploys to GitHub Pages from `main`. The frontend separates read-only d
 
 Shared appearance settings are normalized by the toolkit. The site keeps only its project storage key and V3 preference migration. Adjust the `--literature-*` CSS properties in `site/styles.css` for site-specific layout and typography. The toolkit supplies the responsive controls, typography, section spacing, and input height by default; they scale from 1024px upward. The literature site uses the shared title, caption, and input sizing properties and keeps only its application-specific layout overrides. The centered search and paper count span the page content area; left-aligned paper entries use a separate `--paper-gutter` of 5vw per side at 1024px and wider (zero below that). At 640px or less, the search placeholder is shortened to "Search".
 
+## analytics
+
+Open **Literature analytics** below the paper count to view publication-year counts and the ten most frequent tag/research-area pairs across the current database. Its DuckDB loading preference is saved in the browser:
+
+| mode | behavior |
+| --- | --- |
+| Preload (default) | initialize DuckDB in the background after the paper list is available |
+| On demand | initialize DuckDB when the analytics panel is opened |
+
+Changing to on demand prevents preloading on the next page visit; the already initialized runtime is retained for the current page. DuckDB receives selected paper and relationship tables from the SQLite-sourced records in memory. The runtime is bundled locally with the site, so it does not need a CDN or the SQLite extension. Search continues independently if analytics fails. The selected DuckDB worker and WASM add approximately 37–42 MB of uncompressed assets when loaded; only the compatible bundle is fetched. See [database schema](docs/database_schema.md) for the data boundary.
+
 ## testing
 
 ```bash
@@ -85,6 +96,6 @@ npm run build
 python scripts/test_site_browser.py
 ```
 
-Pass `--chromium /path/to/chromium` to use an existing Chromium executable. The browser test serves the production build under a project subpath and checks database loading and search at mobile, tablet, desktop, and ultrawide sizes.
+Pass `--chromium /path/to/chromium` to use an existing Chromium executable. The browser test serves the production build under a project subpath and checks database loading, search, and analytics at mobile, tablet, desktop, and ultrawide sizes. It also checks both loading preferences and analytics failure isolation.
 
-The website is read-only. Future editing can use the existing SQLite schema and a separate write connection with foreign keys enabled; refresh the in-memory search records after successful changes. REST API development and optional DuckDB analytics are deferred. See [database schema](docs/database_schema.md) and [browser WASM experiment](docs/wasm_benchmark.md).
+The website is read-only. Future editing can use the existing SQLite schema and a separate write connection with foreign keys enabled; refresh the in-memory search records after successful changes. REST API development, direct DuckDB SQLite attachment in the browser, and browser editing are deferred. See [database schema](docs/database_schema.md) and [browser WASM experiment](docs/wasm_benchmark.md).

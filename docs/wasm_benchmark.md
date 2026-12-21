@@ -128,3 +128,10 @@ The same projection-only command now also times the actual `readPapers` function
 | 14,500 | 263.9 | 1,141.5 | 19.6 / 36.3 |
 
 The ten search parity cases passed at each scale. Full metadata equality is separately verified against the actual 145-paper source in the Node test. The full-record timings are measured after the small projection in the harness, so they are not a cold end-to-end page load. At 14,500 papers the local fetch and reconstruction costs are substantial; there is no claim that rendering all 14,500 entries or downloading that database on mobile is fast. The built site smoke test verifies the current 145-paper dataset in headless Chromium at four viewport sizes and under a project subpath, with external fonts blocked during the test.
+
+
+## integrated DuckDB analytics
+
+The feature branch now transfers selected relational metadata from sql.js-derived records to an in-memory DuckDB worker without using the SQLite extension. The production build emits the EH and MVP fallback runtime assets; an individual browser downloads only its selected bundle. In the observed build the EH JavaScript chunk, worker, and WASM total approximately 36.9 MB uncompressed (MVP approximately 42.4 MB); actual transferred bytes depend on hosting compression and caching.
+
+The Playwright production-subpath smoke tests verify publication-year counts and top ten tag/research-area pairs against the complete 145-paper source. They test the default preload mode with the panel initially closed, persisted on-demand mode with no DuckDB request before opening the panel, and switching back to preload. A deliberately blocked analytics module confirms that search continues to work. Chromium is headless on local HTTP with external requests blocked. No actual mobile or GitHub Pages deployment, cross-browser compatibility, broad analytics benchmark, or validated tag quality is claimed.

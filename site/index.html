@@ -34,6 +34,26 @@
         </header>
 
         <p id="count" aria-live="polite"></p>
+        <details class="literature-analytics" id="analytics">
+            <summary>Literature analytics</summary>
+            <label>DuckDB loading
+                <select data-analytics-loading></select>
+            </label>
+            <p role="status"></p>
+            <button type="button" data-analytics-retry hidden>Retry analytics</button>
+            <div data-analytics-results hidden>
+                <table data-analytics-years>
+                    <caption>Papers by year</caption>
+                    <thead><tr><th scope="col">Year</th><th scope="col">Papers</th></tr></thead>
+                    <tbody></tbody>
+                </table>
+                <table data-analytics-pairs>
+                    <caption>Most frequent topic and research area pairs</caption>
+                    <thead><tr><th scope="col">Tag</th><th scope="col">Research area</th><th scope="col">Papers</th></tr></thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </details>
         <section id="results" aria-label="Literature results"></section>
     </main>
 

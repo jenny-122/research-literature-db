@@ -11,6 +11,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@duckdb/duckdb-wasm": "1.33.1-dev57.0",
     "sql.js": "1.17.0",
     "web-project-toolkit": "github:jenny-122/web-project-toolkit#d3c2287ffbc7cf584f00d08b336bcd9762a87477"
   },

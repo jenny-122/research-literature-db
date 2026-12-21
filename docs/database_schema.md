@@ -168,8 +168,17 @@ See [browser WASM experiment](wasm_benchmark.md) for isolated Chromium runtime t
 
 `npm run dev` and `npm run build` call `scripts/build_site_database.py` to create `data/site-papers.db` atomically from the validated JSON source. The build ships this SQLite file and the local sql.js WebAssembly asset. The JSON is not included in the frontend bundle. The build never touches `data/papers.db`; both generated files are ignored by Git.
 
-`site/src/data.ts` fetches the snapshot, and `site/src/database.ts` opens it with `PRAGMA query_only = ON` and `PRAGMA foreign_keys = ON`. `site/src/database.ts` reconstructs the existing `Paper` records with their original IDs, order, nested metadata, and missing values. The connection then closes, and the existing JavaScript search runs over those records. A separate connection can reopen the snapshot when analytics or further retrieval is needed.
+`site/src/data.ts` fetches the snapshot, and `site/src/database.ts` opens it with `PRAGMA query_only = ON` and `PRAGMA foreign_keys = ON`. `site/src/database.ts` reconstructs the existing `Paper` records with their original IDs, order, nested metadata, and missing values. The connection then closes, and the existing JavaScript search runs over those records. A separate connection can reopen the snapshot for further retrieval if needed; DuckDB uses already retrieved records.
 
 Future editing belongs in a separate writable connection or local maintenance workflow using SQLite transactions, foreign key enforcement, and validation. A successful edit should refresh the in-memory records; publishing an edited database will require replacing the snapshot input step when the authoring workflow changes. Static GitHub Pages cannot update the repository from the browser. The current read-only connection never exports or persists changes.
 
-The browser architecture is sql.js for retrieval and JavaScript for search, with optional lazy-loaded DuckDB receiving selected records later. Direct DuckDB WASM extension troubleshooting and REST API work are postponed. Native DuckDB read-only analysis remains available independently.
+The browser architecture is sql.js for retrieval, JavaScript for search, and separately loaded DuckDB analytics. Direct DuckDB WASM extension troubleshooting and REST API work are postponed. Native DuckDB read-only analysis remains available independently.
+
+
+## browser analytics
+
+`site/src/analytics.ts` imports selected SQLite-sourced records into independent in-memory DuckDB tables: `papers` (id, title, year), `paper_authors`, `paper_tags`, `paper_research_areas`, and `paper_collections`. CSV data is registered in memory, imported using explicit column types, and removed after import. No SQLite connection or original database file is writable through DuckDB. Abstracts, notes, and other metadata are not copied into the analytics engine until a query requires them.
+
+The non-threaded WASM bundle is selected for browser compatibility (EH or MVP); worker, WASM and JavaScript are served locally. The pinned `@duckdb/duckdb-wasm@1.33.1-dev57.0` matches the prior experiment. Both the analytics panel and its loading mode are owned by this repository, independently of the toolkit appearance configuration. The default is preload after search is ready; on demand waits for the panel to open. Loading preferences are stored locally.
+
+The initial queries count papers by year and compute the ten most frequent tag/research-area intersections. These are full-corpus counts, independent of the current search filter. The mounted component retains its analytical connection until destroyed or the page is left. Future database edits should invalidate and rebuild the in-memory DuckDB tables after updating the search records. No editing or persistence interface is introduced.
