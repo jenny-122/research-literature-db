@@ -65,7 +65,7 @@ export type Paper = {
     abstract: string | null;
     summary: string | null;
     tags: string[];
-    related_projects: string[];
+    research_areas: string[];
     collections: string[];
     source_contexts: SourceContext[];
     annotations: Annotations;

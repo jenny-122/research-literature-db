@@ -1,8 +1,8 @@
 {
-  "schema_version": "0.2.0",
+  "schema_version": "0.3.0",
   "database_name": "research_literature",
-  "updated": "2026-12-12",
-  "description": "Canonical, deduplicated literature store. Each paper appears once; project relevance, collection membership, annotations, and provenance remain attached to that paper record.",
+  "updated": "2026-12-20",
+  "description": "Literature database. Each paper appears once, with research areas, topic tags, notes, and detailed analyses.",
   "collections": {
     "papers-2026-10-13": {
       "source_file": "papers-2026-10-13.json",
@@ -116,8 +116,8 @@
         "rubrics",
         "short answer grading"
       ],
-      "related_projects": [
-        "short-answer-research"
+      "research_areas": [
+        "ai-in-education"
       ],
       "collections": [
         "short-answer-research-papers"
@@ -200,8 +200,8 @@
         "rubrics",
         "short answer grading"
       ],
-      "related_projects": [
-        "short-answer-research"
+      "research_areas": [
+        "ai-in-education"
       ],
       "collections": [
         "lit-search-results",
@@ -320,8 +320,8 @@
         "question generation",
         "very close"
       ],
-      "related_projects": [
-        "representation-research"
+      "research_areas": [
+        "knowledge-representation"
       ],
       "collections": [
         "related-papers-reading-list",
@@ -423,8 +423,8 @@
       "abstract": "The paper tests verbalized confidence as a routing signal in educational scoring cascades. Confidence discrimination varies widely, but the best cascade approaches larger-model accuracy with substantially lower cost and latency.",
       "summary": null,
       "tags": [],
-      "related_projects": [
-        "short-answer-research"
+      "research_areas": [
+        "ai-in-education"
       ],
       "collections": [
         "lit-search-results"
@@ -519,8 +519,8 @@
         "question level analysis",
         "stem assessment"
       ],
-      "related_projects": [
-        "short-answer-grading-triage"
+      "research_areas": [
+        "ai-in-education"
       ],
       "collections": [
         "grading-triage-2026-10-13",
@@ -633,7 +633,9 @@
       "abstract": null,
       "summary": null,
       "tags": [],
-      "related_projects": [],
+      "research_areas": [
+        "ml-systems"
+      ],
       "collections": [
         "five-paper-stress-test"
       ],
@@ -927,10 +929,11 @@
       "abstract": null,
       "summary": null,
       "tags": [
-        "authorship",
+        "authorship analysis",
         "stylometry"
       ],
-      "related_projects": [
+      "research_areas": [
+        "nlp",
         "authorship-stylometry"
       ],
       "collections": [
@@ -998,10 +1001,12 @@
         "FastICA",
         "feature discovery",
         "LLM interpretability",
-        "sparse autoencoders"
+        "sparse autoencoders",
+        "ICA semantics"
       ],
-      "related_projects": [
-        "ica-semantics"
+      "research_areas": [
+        "representation-learning",
+        "nlp"
       ],
       "collections": [
         "ica-semantics-nlp-papers"
@@ -1103,7 +1108,7 @@
         "dynamic benchmarking",
         "evidence consistency"
       ],
-      "related_projects": [],
+      "research_areas": [],
       "collections": [
         "papers-2026-10-13"
       ],
@@ -1190,10 +1195,11 @@
       "abstract": null,
       "summary": null,
       "tags": [
-        "authorship",
+        "authorship analysis",
         "stylometry"
       ],
-      "related_projects": [
+      "research_areas": [
+        "nlp",
         "authorship-stylometry"
       ],
       "collections": [
@@ -1256,8 +1262,8 @@
         "rubric generation",
         "rubrics"
       ],
-      "related_projects": [
-        "short-answer-research"
+      "research_areas": [
+        "ai-in-education"
       ],
       "collections": [
         "short-answer-research-papers"
@@ -1324,7 +1330,9 @@
       "abstract": null,
       "summary": null,
       "tags": [],
-      "related_projects": [],
+      "research_areas": [
+        "ml-systems"
+      ],
       "collections": [
         "five-paper-stress-test"
       ],
@@ -1635,9 +1643,8 @@
         "stem assessment",
         "unseen questions"
       ],
-      "related_projects": [
-        "short-answer-grading-triage",
-        "short-answer-research"
+      "research_areas": [
+        "ai-in-education"
       ],
       "collections": [
         "grading-triage-2026-10-13",
@@ -1753,8 +1760,8 @@
         "rubrics",
         "short answer grading"
       ],
-      "related_projects": [
-        "short-answer-research"
+      "research_areas": [
+        "ai-in-education"
       ],
       "collections": [
         "short-answer-research-papers"
@@ -1832,8 +1839,8 @@
         "rubric generation",
         "rubrics"
       ],
-      "related_projects": [
-        "short-answer-research"
+      "research_areas": [
+        "ai-in-education"
       ],
       "collections": [
         "short-answer-research-papers"
@@ -1910,8 +1917,8 @@
         "rubric generation",
         "rubrics"
       ],
-      "related_projects": [
-        "representation-research"
+      "research_areas": [
+        "knowledge-representation"
       ],
       "collections": [
         "related-papers-reading-list",
@@ -2036,9 +2043,8 @@
         "short answer grading",
         "structured grading"
       ],
-      "related_projects": [
-        "short-answer-grading-triage",
-        "short-answer-research"
+      "research_areas": [
+        "ai-in-education"
       ],
       "collections": [
         "grading-triage-2026-10-13",
@@ -2149,10 +2155,11 @@
       "abstract": null,
       "summary": null,
       "tags": [
-        "authorship",
+        "authorship analysis",
         "stylometry"
       ],
-      "related_projects": [
+      "research_areas": [
+        "nlp",
         "authorship-stylometry"
       ],
       "collections": [
@@ -2211,10 +2218,11 @@
       "abstract": null,
       "summary": null,
       "tags": [
-        "authorship",
+        "authorship analysis",
         "stylometry"
       ],
-      "related_projects": [
+      "research_areas": [
+        "nlp",
         "authorship-stylometry"
       ],
       "collections": [
@@ -2274,10 +2282,11 @@
       "abstract": null,
       "summary": null,
       "tags": [
-        "authorship",
+        "authorship analysis",
         "stylometry"
       ],
-      "related_projects": [
+      "research_areas": [
+        "nlp",
         "authorship-stylometry"
       ],
       "collections": [
@@ -2336,10 +2345,11 @@
       "abstract": null,
       "summary": null,
       "tags": [
-        "authorship",
+        "authorship analysis",
         "stylometry"
       ],
-      "related_projects": [
+      "research_areas": [
+        "nlp",
         "authorship-stylometry"
       ],
       "collections": [
@@ -2409,8 +2419,8 @@
         "rubrics",
         "short answer grading"
       ],
-      "related_projects": [
-        "short-answer-research"
+      "research_areas": [
+        "ai-in-education"
       ],
       "collections": [
         "lit-search-results",
@@ -2506,10 +2516,11 @@
       "abstract": null,
       "summary": null,
       "tags": [
-        "authorship",
+        "authorship analysis",
         "stylometry"
       ],
-      "related_projects": [
+      "research_areas": [
+        "nlp",
         "authorship-stylometry"
       ],
       "collections": [
@@ -2573,8 +2584,8 @@
       "abstract": "In large-scale assessments, constructed response items are often scored using hybrid scoring systems. The study adds confidence modeling to route difficult-to-score responses to human raters and evaluates quality-cost tradeoffs.",
       "summary": null,
       "tags": [],
-      "related_projects": [
-        "short-answer-research"
+      "research_areas": [
+        "ai-in-education"
       ],
       "collections": [
         "lit-search-results"
@@ -2656,10 +2667,11 @@
       "abstract": null,
       "summary": null,
       "tags": [
-        "authorship",
+        "authorship analysis",
         "stylometry"
       ],
-      "related_projects": [
+      "research_areas": [
+        "nlp",
         "authorship-stylometry"
       ],
       "collections": [
@@ -2721,8 +2733,9 @@
       "tags": [
         "adjacent"
       ],
-      "related_projects": [
-        "ica-semantics"
+      "research_areas": [
+        "representation-learning",
+        "nlp"
       ],
       "collections": [
         "ica-semantics-nlp-papers"
@@ -2805,8 +2818,8 @@
         "programming education",
         "student modeling"
       ],
-      "related_projects": [
-        "short-answer-research"
+      "research_areas": [
+        "ai-in-education"
       ],
       "collections": [
         "short-answer-research-papers"
@@ -2898,8 +2911,8 @@
       "abstract": "The study compares human and AI grading processes using word annotations, eye tracking, machine attention, and prediction confidence, then tests whether machine-extracted insights help human graders.",
       "summary": null,
       "tags": [],
-      "related_projects": [
-        "short-answer-research"
+      "research_areas": [
+        "ai-in-education"
       ],
       "collections": [
         "lit-search-results"
@@ -2993,8 +3006,8 @@
         "LLMs",
         "student modeling"
       ],
-      "related_projects": [
-        "representation-research"
+      "research_areas": [
+        "knowledge-representation"
       ],
       "collections": [
         "related-papers-reading-list",
@@ -3096,8 +3109,8 @@
         "LLMs",
         "student modeling"
       ],
-      "related_projects": [
-        "short-answer-research"
+      "research_areas": [
+        "ai-in-education"
       ],
       "collections": [
         "short-answer-research-papers"
@@ -3198,7 +3211,7 @@
         "interpretable representations",
         "model update"
       ],
-      "related_projects": [],
+      "research_areas": [],
       "collections": [
         "papers-2026-10-13"
       ],
@@ -3296,8 +3309,8 @@
         "RAG",
         "short answer grading"
       ],
-      "related_projects": [
-        "short-answer-research"
+      "research_areas": [
+        "ai-in-education"
       ],
       "collections": [
         "short-answer-research-papers"
@@ -3385,8 +3398,8 @@
         "dynamic student profiles",
         "learner modeling"
       ],
-      "related_projects": [
-        "short-answer-research"
+      "research_areas": [
+        "ai-in-education"
       ],
       "collections": [
         "short-answer-research-papers"
@@ -3486,8 +3499,8 @@
         "RAG",
         "very close"
       ],
-      "related_projects": [
-        "representation-research"
+      "research_areas": [
+        "knowledge-representation"
       ],
       "collections": [
         "related-papers-reading-list",
@@ -3602,8 +3615,8 @@
         "retrieval",
         "structured inference"
       ],
-      "related_projects": [
-        "representation-research"
+      "research_areas": [
+        "knowledge-representation"
       ],
       "collections": [
         "related-papers-reading-list",
@@ -3720,8 +3733,8 @@
         "reasoning",
         "structured inference"
       ],
-      "related_projects": [
-        "representation-research"
+      "research_areas": [
+        "knowledge-representation"
       ],
       "collections": [
         "related-papers-reading-list",
@@ -3837,8 +3850,8 @@
         "long-term memory",
         "topic retrieval"
       ],
-      "related_projects": [
-        "representation-research"
+      "research_areas": [
+        "knowledge-representation"
       ],
       "collections": [
         "related-papers-reading-list",
@@ -3943,10 +3956,12 @@
         "counterevidence",
         "PCA vs ICA",
         "semantic change",
-        "temporal semantics"
+        "temporal semantics",
+        "ICA semantics"
       ],
-      "related_projects": [
-        "ica-semantics"
+      "research_areas": [
+        "representation-learning",
+        "nlp"
       ],
       "collections": [
         "five-paper-stress-test",
@@ -4238,8 +4253,8 @@
         "knowledge representation",
         "student modeling"
       ],
-      "related_projects": [
-        "short-answer-research"
+      "research_areas": [
+        "ai-in-education"
       ],
       "collections": [
         "short-answer-research-papers"
@@ -4335,8 +4350,8 @@
         "semantic representations",
         "student questions"
       ],
-      "related_projects": [
-        "representation-research"
+      "research_areas": [
+        "knowledge-representation"
       ],
       "collections": [
         "related-papers-reading-list",
@@ -4437,10 +4452,11 @@
       "abstract": null,
       "summary": null,
       "tags": [
-        "authorship",
+        "authorship analysis",
         "stylometry"
       ],
-      "related_projects": [
+      "research_areas": [
+        "nlp",
         "authorship-stylometry"
       ],
       "collections": [
@@ -4512,10 +4528,11 @@
       "abstract": null,
       "summary": null,
       "tags": [
-        "authorship",
+        "authorship analysis",
         "stylometry"
       ],
-      "related_projects": [
+      "research_areas": [
+        "nlp",
         "authorship-stylometry"
       ],
       "collections": [
@@ -4577,8 +4594,8 @@
         "semantic representations",
         "semantic similarity"
       ],
-      "related_projects": [
-        "short-answer-research"
+      "research_areas": [
+        "ai-in-education"
       ],
       "collections": [
         "short-answer-research-papers"
@@ -4650,8 +4667,8 @@
       "abstract": "The paper proposes four interpretability principles and an AnalyticScore framework that extracts identifiable response elements, represents them with human-interpretable features, and applies ordinal logistic regression.",
       "summary": null,
       "tags": [],
-      "related_projects": [
-        "short-answer-research"
+      "research_areas": [
+        "ai-in-education"
       ],
       "collections": [
         "lit-search-results"
@@ -4745,8 +4762,8 @@
         "RAG",
         "subgraph retrieval"
       ],
-      "related_projects": [
-        "representation-research"
+      "research_areas": [
+        "knowledge-representation"
       ],
       "collections": [
         "related-papers-reading-list",
@@ -4857,10 +4874,12 @@
         "ICA vs PCA",
         "Pythia",
         "RoBERTa",
-        "semantic axes"
+        "semantic axes",
+        "ICA semantics"
       ],
-      "related_projects": [
-        "ica-semantics"
+      "research_areas": [
+        "representation-learning",
+        "nlp"
       ],
       "collections": [
         "ica-semantics-nlp-papers"
@@ -4955,8 +4974,8 @@
         "rubrics",
         "short answer grading"
       ],
-      "related_projects": [
-        "short-answer-research"
+      "research_areas": [
+        "ai-in-education"
       ],
       "collections": [
         "short-answer-research-papers"
@@ -5035,8 +5054,9 @@
       "tags": [
         "adjacent"
       ],
-      "related_projects": [
-        "ica-semantics"
+      "research_areas": [
+        "representation-learning",
+        "nlp"
       ],
       "collections": [
         "ica-semantics-nlp-papers"
@@ -5113,8 +5133,8 @@
       "tags": [
         "student-answer scoring and ranking"
       ],
-      "related_projects": [
-        "short-answer-research"
+      "research_areas": [
+        "ai-in-education"
       ],
       "collections": [
         "short-answer-research-papers"
@@ -5185,10 +5205,12 @@
         "direct",
         "document representations",
         "semantic source separation",
-        "topic modeling"
+        "topic modeling",
+        "ICA semantics"
       ],
-      "related_projects": [
-        "ica-semantics"
+      "research_areas": [
+        "representation-learning",
+        "nlp"
       ],
       "collections": [
         "ica-semantics-nlp-papers"
@@ -5277,10 +5299,11 @@
       "abstract": null,
       "summary": null,
       "tags": [
-        "authorship",
+        "authorship analysis",
         "stylometry"
       ],
-      "related_projects": [
+      "research_areas": [
+        "nlp",
         "authorship-stylometry"
       ],
       "collections": [
@@ -5359,9 +5382,8 @@
         "low resource",
         "weak supervision"
       ],
-      "related_projects": [
-        "short-answer-grading-triage",
-        "short-answer-research"
+      "research_areas": [
+        "ai-in-education"
       ],
       "collections": [
         "grading-triage-2026-10-13",
@@ -5492,8 +5514,8 @@
         "learner modeling",
         "semantic learner representations"
       ],
-      "related_projects": [
-        "short-answer-research"
+      "research_areas": [
+        "ai-in-education"
       ],
       "collections": [
         "short-answer-research-papers"
@@ -5587,8 +5609,8 @@
         "LLMs",
         "short answer grading"
       ],
-      "related_projects": [
-        "short-answer-research"
+      "research_areas": [
+        "ai-in-education"
       ],
       "collections": [
         "lit-search-results",
@@ -5709,8 +5731,8 @@
       "abstract": "Using more than 35,000 responses to 71 medical-exam items, the paper evaluates an LLM-supported short-answer scoring method and analyzes how training-set size and similarity thresholds trade accuracy against human scoring.",
       "summary": null,
       "tags": [],
-      "related_projects": [
-        "short-answer-research"
+      "research_areas": [
+        "ai-in-education"
       ],
       "collections": [
         "lit-search-results"
@@ -5806,8 +5828,8 @@
         "threshold selection",
         "triage and uncertainty"
       ],
-      "related_projects": [
-        "short-answer-grading-triage"
+      "research_areas": [
+        "ai-in-education"
       ],
       "collections": [
         "grading-triage-2026-10-13",
@@ -5918,8 +5940,8 @@
         "RAG",
         "very close"
       ],
-      "related_projects": [
-        "representation-research"
+      "research_areas": [
+        "knowledge-representation"
       ],
       "collections": [
         "related-papers-reading-list",
@@ -6032,8 +6054,8 @@
         "student modeling",
         "very close"
       ],
-      "related_projects": [
-        "representation-research"
+      "research_areas": [
+        "knowledge-representation"
       ],
       "collections": [
         "detailed-paper-analyses",
@@ -6405,10 +6427,12 @@
         "interpretability evaluation",
         "semantic features",
         "word embeddings",
-        "word intruder test"
+        "word intruder test",
+        "ICA semantics"
       ],
-      "related_projects": [
-        "ica-semantics"
+      "research_areas": [
+        "representation-learning",
+        "nlp"
       ],
       "collections": [
         "ica-semantics-nlp-papers"
@@ -6512,8 +6536,8 @@
         "hallucination reduction",
         "subgraph retrieval"
       ],
-      "related_projects": [
-        "representation-research"
+      "research_areas": [
+        "knowledge-representation"
       ],
       "collections": [
         "related-papers-reading-list",
@@ -6625,8 +6649,8 @@
         "structure-aware retrieval",
         "subgraph retrieval"
       ],
-      "related_projects": [
-        "representation-research"
+      "research_areas": [
+        "knowledge-representation"
       ],
       "collections": [
         "related-papers-reading-list",
@@ -6741,8 +6765,8 @@
         "RAG",
         "very close"
       ],
-      "related_projects": [
-        "representation-research"
+      "research_areas": [
+        "knowledge-representation"
       ],
       "collections": [
         "related-papers-reading-list",
@@ -6848,8 +6872,9 @@
       "tags": [
         "adjacent"
       ],
-      "related_projects": [
-        "ica-semantics"
+      "research_areas": [
+        "representation-learning",
+        "nlp"
       ],
       "collections": [
         "ica-semantics-nlp-papers"
@@ -6926,8 +6951,8 @@
         "rubric generation",
         "rubrics"
       ],
-      "related_projects": [
-        "short-answer-research"
+      "research_areas": [
+        "ai-in-education"
       ],
       "collections": [
         "short-answer-research-papers"
@@ -7010,8 +7035,8 @@
         "question answering",
         "very close"
       ],
-      "related_projects": [
-        "representation-research"
+      "research_areas": [
+        "knowledge-representation"
       ],
       "collections": [
         "related-papers-reading-list",
@@ -7127,8 +7152,8 @@
         "student modeling",
         "very close"
       ],
-      "related_projects": [
-        "representation-research"
+      "research_areas": [
+        "knowledge-representation"
       ],
       "collections": [
         "related-papers-reading-list",
@@ -7229,8 +7254,8 @@
       "abstract": "The study grades 2,288 answers from 12 courses in three languages with GPT-4 and Gemini. It finds moderate agreement with humans, high precision for some fully correct answers, and continued need for human oversight.",
       "summary": null,
       "tags": [],
-      "related_projects": [
-        "short-answer-research"
+      "research_areas": [
+        "ai-in-education"
       ],
       "collections": [
         "lit-search-results"
@@ -7313,8 +7338,8 @@
         "graph neural networks",
         "learner modeling"
       ],
-      "related_projects": [
-        "short-answer-research"
+      "research_areas": [
+        "ai-in-education"
       ],
       "collections": [
         "short-answer-research-papers"
@@ -7397,8 +7422,8 @@
       "tags": [
         "student-answer scoring and ranking"
       ],
-      "related_projects": [
-        "short-answer-research"
+      "research_areas": [
+        "ai-in-education"
       ],
       "collections": [
         "short-answer-research-papers"
@@ -7470,8 +7495,8 @@
       "abstract": "The study tests similarity scores as confidence proxies for automatic scoring. High-confidence thresholds vary by prompt, and the achievable performance gain at a reasonable manual-review cost is limited.",
       "summary": null,
       "tags": [],
-      "related_projects": [
-        "short-answer-research"
+      "research_areas": [
+        "ai-in-education"
       ],
       "collections": [
         "lit-search-results"
@@ -7554,8 +7579,9 @@
       "tags": [
         "adjacent"
       ],
-      "related_projects": [
-        "ica-semantics"
+      "research_areas": [
+        "representation-learning",
+        "nlp"
       ],
       "collections": [
         "five-paper-stress-test",
@@ -7848,8 +7874,8 @@
       "abstract": "The paper presents a rubric-centered strategy for more trustworthy short-answer scoring, using rubric criteria and key elements rather than relying only on correlations or holistic answer similarity.",
       "summary": null,
       "tags": [],
-      "related_projects": [
-        "short-answer-research"
+      "research_areas": [
+        "ai-in-education"
       ],
       "collections": [
         "lit-search-results"
@@ -7930,8 +7956,8 @@
       "abstract": "The paper shows that language models still struggle with negation in NLI, introduces two negation datasets, and finds gains from additional negation-focused pretraining on a negation-enriched RTE variant.",
       "summary": null,
       "tags": [],
-      "related_projects": [
-        "short-answer-research"
+      "research_areas": [
+        "ai-in-education"
       ],
       "collections": [
         "lit-search-results"
@@ -8017,10 +8043,12 @@
         "distributional semantics",
         "interpretability",
         "LLM hidden states",
-        "semantic features"
+        "semantic features",
+        "ICA semantics"
       ],
-      "related_projects": [
-        "ica-semantics"
+      "research_areas": [
+        "representation-learning",
+        "nlp"
       ],
       "collections": [
         "ica-semantics-nlp-papers"
@@ -8118,10 +8146,12 @@
         "higher-order correlations",
         "maximum spanning tree",
         "residual dependence",
-        "semantic component relations"
+        "semantic component relations",
+        "ICA semantics"
       ],
-      "related_projects": [
-        "ica-semantics"
+      "research_areas": [
+        "representation-learning",
+        "nlp"
       ],
       "collections": [
         "five-paper-stress-test",
@@ -8430,8 +8460,8 @@
       "abstract": "ACTA applies contrastive learning to similarity-based grading in high-stakes medical exams. Low-confidence responses are flagged for human review, reducing review volume while maintaining high classification accuracy.",
       "summary": null,
       "tags": [],
-      "related_projects": [
-        "short-answer-research"
+      "research_areas": [
+        "ai-in-education"
       ],
       "collections": [
         "lit-search-results"
@@ -8514,8 +8544,8 @@
       "tags": [
         "ai text detection"
       ],
-      "related_projects": [
-        "short-answer-research"
+      "research_areas": [
+        "ai-in-education"
       ],
       "collections": [
         "short-answer-research-papers"
@@ -8592,10 +8622,12 @@
         "direct",
         "embedding geometry",
         "interpretability",
-        "semantic axes"
+        "semantic axes",
+        "ICA semantics"
       ],
-      "related_projects": [
-        "ica-semantics"
+      "research_areas": [
+        "representation-learning",
+        "nlp"
       ],
       "collections": [
         "detailed-paper-analyses",
@@ -8950,8 +8982,8 @@
       "abstract": "GradeAid combines lexical and semantic features with regression, supports non-English data, and benchmarks broadly across public ASAG datasets. The authors position it as a strong reusable baseline.",
       "summary": null,
       "tags": [],
-      "related_projects": [
-        "short-answer-research"
+      "research_areas": [
+        "ai-in-education"
       ],
       "collections": [
         "lit-search-results"
@@ -9038,8 +9070,8 @@
       "abstract": "The authors use selective prediction so confident autograder outputs are retained and uncertain cases defer to humans. A learned logistic-regression deferral policy reaches human-level assessment quality with much less human effort.",
       "summary": null,
       "tags": [],
-      "related_projects": [
-        "short-answer-research"
+      "research_areas": [
+        "ai-in-education"
       ],
       "collections": [
         "lit-search-results"
@@ -9121,8 +9153,8 @@
         "short answer grading",
         "structured grading"
       ],
-      "related_projects": [
-        "short-answer-research"
+      "research_areas": [
+        "ai-in-education"
       ],
       "collections": [
         "short-answer-research-papers"
@@ -9226,7 +9258,7 @@
         "data provenance",
         "electronic health records"
       ],
-      "related_projects": [],
+      "research_areas": [],
       "collections": [
         "papers-2026-10-13"
       ],
@@ -9327,8 +9359,8 @@
         "representation structure",
         "semantic representations"
       ],
-      "related_projects": [
-        "short-answer-research"
+      "research_areas": [
+        "ai-in-education"
       ],
       "collections": [
         "short-answer-research-papers"
@@ -9401,8 +9433,8 @@
         "semantic robustness",
         "source matching"
       ],
-      "related_projects": [
-        "short-answer-research"
+      "research_areas": [
+        "ai-in-education"
       ],
       "collections": [
         "short-answer-research-papers"
@@ -9471,8 +9503,8 @@
       "abstract": "The study evaluates clustering and question-specific classifiers on an exam with more than 400 students. It reports a 64-74% workload reduction even when all classifier outputs are manually reviewed.",
       "summary": null,
       "tags": [],
-      "related_projects": [
-        "short-answer-research"
+      "research_areas": [
+        "ai-in-education"
       ],
       "collections": [
         "lit-search-results"
@@ -9557,8 +9589,8 @@
       "abstract": "ScoNe-NLI uses controlled contrast sets with up to two negations to test whether models capture semantic scope. Fine-tuned RoBERTa and DeBERTa succeed, while most in-context prompting strategies fail.",
       "summary": null,
       "tags": [],
-      "related_projects": [
-        "short-answer-research"
+      "research_areas": [
+        "ai-in-education"
       ],
       "collections": [
         "lit-search-results"
@@ -9640,8 +9672,8 @@
       "abstract": "Using roughly 10 million question-answer pairs across languages and subjects, the paper studies transformer autograding and human involvement, showing how teachers can control error types and validate exam-level performance.",
       "summary": null,
       "tags": [],
-      "related_projects": [
-        "short-answer-research"
+      "research_areas": [
+        "ai-in-education"
       ],
       "collections": [
         "lit-search-results"
@@ -9722,8 +9754,9 @@
       "tags": [
         "adjacent"
       ],
-      "related_projects": [
-        "ica-semantics"
+      "research_areas": [
+        "representation-learning",
+        "nlp"
       ],
       "collections": [
         "ica-semantics-nlp-papers"
@@ -9812,8 +9845,8 @@
         "human review workflows",
         "short answer grading"
       ],
-      "related_projects": [
-        "short-answer-grading-triage"
+      "research_areas": [
+        "ai-in-education"
       ],
       "collections": [
         "grading-triage-2026-10-13",
@@ -9912,8 +9945,8 @@
       "abstract": "The authors collect more than 150,000 negated sentences paired with affirmative interpretations. Using the pairs improves a RoBERTa natural-language-inference classifier and other language-understanding tasks.",
       "summary": null,
       "tags": [],
-      "related_projects": [
-        "short-answer-research"
+      "research_areas": [
+        "ai-in-education"
       ],
       "collections": [
         "lit-search-results"
@@ -10002,7 +10035,7 @@
         "mechanistic interpretability",
         "model editing"
       ],
-      "related_projects": [],
+      "research_areas": [],
       "collections": [
         "papers-2026-10-13"
       ],
@@ -10104,7 +10137,7 @@
         "low rank structure",
         "parameter efficient adaptation"
       ],
-      "related_projects": [],
+      "research_areas": [],
       "collections": [
         "papers-2026-10-13"
       ],
@@ -10197,8 +10230,8 @@
       "abstract": "The paper formalizes textual entailment with negation and introduces negation-based data augmentation plus an unlikelihood loss. It improves transformer performance on entailment datasets containing negation.",
       "summary": null,
       "tags": [],
-      "related_projects": [
-        "short-answer-research"
+      "research_areas": [
+        "ai-in-education"
       ],
       "collections": [
         "lit-search-results"
@@ -10280,8 +10313,8 @@
         "semantic similarity",
         "short answer grading"
       ],
-      "related_projects": [
-        "short-answer-research"
+      "research_areas": [
+        "ai-in-education"
       ],
       "collections": [
         "short-answer-research-papers"
@@ -10350,8 +10383,8 @@
       "tags": [
         "short answer grading"
       ],
-      "related_projects": [
-        "short-answer-research"
+      "research_areas": [
+        "ai-in-education"
       ],
       "collections": [
         "short-answer-research-papers"
@@ -10415,8 +10448,8 @@
       "abstract": "SFRN models relations among questions, reference answers or rubrics, and student answers, then applies semantic feature-wise transformations. It reports gains on the SemEval-2013 student-response datasets.",
       "summary": null,
       "tags": [],
-      "related_projects": [
-        "short-answer-research"
+      "research_areas": [
+        "ai-in-education"
       ],
       "collections": [
         "lit-search-results"
@@ -10510,8 +10543,8 @@
         "review budget",
         "triage and uncertainty"
       ],
-      "related_projects": [
-        "short-answer-grading-triage"
+      "research_areas": [
+        "ai-in-education"
       ],
       "collections": [
         "grading-triage-2026-10-13",
@@ -10614,8 +10647,8 @@
       "abstract": "The paper calibrates set-valued predictions from black-box models to control expected future loss at a user-specified level, with finite-sample distribution-free guarantees based on a holdout set.",
       "summary": null,
       "tags": [],
-      "related_projects": [
-        "short-answer-research"
+      "research_areas": [
+        "ai-in-education"
       ],
       "collections": [
         "lit-search-results"
@@ -10709,8 +10742,8 @@
         "question context",
         "semantic robustness"
       ],
-      "related_projects": [
-        "short-answer-grading-triage"
+      "research_areas": [
+        "ai-in-education"
       ],
       "collections": [
         "grading-triage-2026-10-13",
@@ -10810,8 +10843,8 @@
       "abstract": "The paper frames selective classification as abstention with an accuracy-coverage tradeoff and develops one-sided prediction to obtain high coverage while constraining false positives in high-accuracy regimes.",
       "summary": null,
       "tags": [],
-      "related_projects": [
-        "short-answer-research"
+      "research_areas": [
+        "ai-in-education"
       ],
       "collections": [
         "lit-search-results"
@@ -10908,9 +10941,8 @@
         "similarity baselines",
         "token alignment"
       ],
-      "related_projects": [
-        "short-answer-grading-triage",
-        "short-answer-research"
+      "research_areas": [
+        "ai-in-education"
       ],
       "collections": [
         "grading-triage-2026-10-13",
@@ -11051,8 +11083,8 @@
         "grading triage",
         "semantic robustness"
       ],
-      "related_projects": [
-        "short-answer-grading-triage"
+      "research_areas": [
+        "ai-in-education"
       ],
       "collections": [
         "grading-triage-2026-10-13",
@@ -11162,7 +11194,7 @@
         "interpretability",
         "interpretable representations"
       ],
-      "related_projects": [],
+      "research_areas": [],
       "collections": [
         "papers-2026-10-13"
       ],
@@ -11263,8 +11295,8 @@
         "learning to defer",
         "triage and uncertainty"
       ],
-      "related_projects": [
-        "short-answer-grading-triage"
+      "research_areas": [
+        "ai-in-education"
       ],
       "collections": [
         "grading-triage-2026-10-13",
@@ -11366,8 +11398,8 @@
         "semantic robustness",
         "short answer grading"
       ],
-      "related_projects": [
-        "short-answer-research"
+      "research_areas": [
+        "ai-in-education"
       ],
       "collections": [
         "short-answer-research-papers"
@@ -11431,10 +11463,11 @@
       "abstract": null,
       "summary": null,
       "tags": [
-        "authorship",
+        "authorship analysis",
         "stylometry"
       ],
-      "related_projects": [
+      "research_areas": [
+        "nlp",
         "authorship-stylometry"
       ],
       "collections": [
@@ -11499,8 +11532,8 @@
         "paraphrase",
         "semantic similarity"
       ],
-      "related_projects": [
-        "short-answer-research"
+      "research_areas": [
+        "ai-in-education"
       ],
       "collections": [
         "short-answer-research-papers"
@@ -11572,8 +11605,8 @@
         "education",
         "meaning preservation"
       ],
-      "related_projects": [
-        "short-answer-research"
+      "research_areas": [
+        "ai-in-education"
       ],
       "collections": [
         "short-answer-research-papers"
@@ -11653,7 +11686,7 @@
         "representation structure",
         "representations"
       ],
-      "related_projects": [],
+      "research_areas": [],
       "collections": [
         "papers-2026-10-13"
       ],
@@ -11758,8 +11791,8 @@
         "short answer grading",
         "structured grading"
       ],
-      "related_projects": [
-        "short-answer-grading-triage"
+      "research_areas": [
+        "ai-in-education"
       ],
       "collections": [
         "grading-triage-2026-10-13",
@@ -11859,8 +11892,8 @@
         "paraphrase",
         "semantic robustness"
       ],
-      "related_projects": [
-        "short-answer-research"
+      "research_areas": [
+        "ai-in-education"
       ],
       "collections": [
         "short-answer-research-papers"
@@ -11929,8 +11962,8 @@
         "paraphrase",
         "semantic robustness"
       ],
-      "related_projects": [
-        "short-answer-research"
+      "research_areas": [
+        "ai-in-education"
       ],
       "collections": [
         "short-answer-research-papers"
@@ -12009,8 +12042,8 @@
         "selective prediction",
         "triage and uncertainty"
       ],
-      "related_projects": [
-        "short-answer-grading-triage"
+      "research_areas": [
+        "ai-in-education"
       ],
       "collections": [
         "grading-triage-2026-10-13",
@@ -12120,9 +12153,8 @@
         "sentence embeddings",
         "similarity baselines"
       ],
-      "related_projects": [
-        "short-answer-grading-triage",
-        "short-answer-research"
+      "research_areas": [
+        "ai-in-education"
       ],
       "collections": [
         "grading-triage-2026-10-13",
@@ -12242,7 +12274,7 @@
         "representation structure",
         "representations"
       ],
-      "related_projects": [],
+      "research_areas": [],
       "collections": [
         "papers-2026-10-13"
       ],
@@ -12342,7 +12374,7 @@
         "interpretable representations",
         "prototype reasoning"
       ],
-      "related_projects": [],
+      "research_areas": [],
       "collections": [
         "papers-2026-10-13"
       ],
@@ -12443,7 +12475,7 @@
         "interpretable representations",
         "representation geometry"
       ],
-      "related_projects": [],
+      "research_areas": [],
       "collections": [
         "papers-2026-10-13"
       ],
@@ -12542,7 +12574,7 @@
         "informative missingness",
         "time series"
       ],
-      "related_projects": [],
+      "research_areas": [],
       "collections": [
         "papers-2026-10-13"
       ],
@@ -12665,7 +12697,7 @@
         "representation structure",
         "representations"
       ],
-      "related_projects": [],
+      "research_areas": [],
       "collections": [
         "papers-2026-10-13"
       ],
@@ -12765,8 +12797,8 @@
         "human review workflows",
         "review budget"
       ],
-      "related_projects": [
-        "short-answer-grading-triage"
+      "research_areas": [
+        "ai-in-education"
       ],
       "collections": [
         "grading-triage-2026-10-13",
@@ -12864,8 +12896,8 @@
       "tags": [
         "student-answer scoring and ranking"
       ],
-      "related_projects": [
-        "short-answer-research"
+      "research_areas": [
+        "ai-in-education"
       ],
       "collections": [
         "short-answer-research-papers"
@@ -12946,8 +12978,8 @@
         "human review workflows",
         "rubrics"
       ],
-      "related_projects": [
-        "short-answer-research"
+      "research_areas": [
+        "ai-in-education"
       ],
       "collections": [
         "short-answer-research-papers"
@@ -13028,8 +13060,8 @@
         "temperature scaling",
         "triage and uncertainty"
       ],
-      "related_projects": [
-        "short-answer-grading-triage"
+      "research_areas": [
+        "ai-in-education"
       ],
       "collections": [
         "grading-triage-2026-10-13",
@@ -13145,7 +13177,7 @@
         "continual learning",
         "ewc"
       ],
-      "related_projects": [],
+      "research_areas": [],
       "collections": [
         "papers-2026-10-13"
       ],
@@ -13235,8 +13267,8 @@
       "tags": [
         "student-answer scoring and ranking"
       ],
-      "related_projects": [
-        "short-answer-research"
+      "research_areas": [
+        "ai-in-education"
       ],
       "collections": [
         "short-answer-research-papers"
@@ -13309,8 +13341,8 @@
         "label efficiency",
         "question specificity"
       ],
-      "related_projects": [
-        "short-answer-grading-triage"
+      "research_areas": [
+        "ai-in-education"
       ],
       "collections": [
         "grading-triage-2026-10-13",
@@ -13419,7 +13451,7 @@
         "interpretable prediction",
         "temporal context"
       ],
-      "related_projects": [],
+      "research_areas": [],
       "collections": [
         "papers-2026-10-13"
       ],
@@ -13514,8 +13546,8 @@
       "tags": [
         "foundational similarity methods"
       ],
-      "related_projects": [
-        "short-answer-research"
+      "research_areas": [
+        "ai-in-education"
       ],
       "collections": [
         "short-answer-research-papers"
@@ -13591,8 +13623,8 @@
       "tags": [
         "student-answer scoring and ranking"
       ],
-      "related_projects": [
-        "short-answer-research"
+      "research_areas": [
+        "ai-in-education"
       ],
       "collections": [
         "short-answer-research-papers"
@@ -13682,7 +13714,7 @@
         "representation validation",
         "representations"
       ],
-      "related_projects": [],
+      "research_areas": [],
       "collections": [
         "papers-2026-10-13"
       ],
@@ -13773,8 +13805,8 @@
         "human review workflows",
         "short answer grading"
       ],
-      "related_projects": [
-        "short-answer-research"
+      "research_areas": [
+        "ai-in-education"
       ],
       "collections": [
         "short-answer-research-papers"
@@ -13860,9 +13892,8 @@
         "short answer grading",
         "textual entailment"
       ],
-      "related_projects": [
-        "short-answer-grading-triage",
-        "short-answer-research"
+      "research_areas": [
+        "ai-in-education"
       ],
       "collections": [
         "grading-triage-2026-10-13",
@@ -13997,8 +14028,8 @@
         "dialogue",
         "education"
       ],
-      "related_projects": [
-        "short-answer-research"
+      "research_areas": [
+        "ai-in-education"
       ],
       "collections": [
         "short-answer-research-papers"
@@ -14098,8 +14129,8 @@
         "structured grading",
         "textual entailment"
       ],
-      "related_projects": [
-        "short-answer-grading-triage"
+      "research_areas": [
+        "ai-in-education"
       ],
       "collections": [
         "grading-triage-2026-10-13",
@@ -14196,8 +14227,8 @@
       "tags": [
         "student-answer scoring and ranking"
       ],
-      "related_projects": [
-        "short-answer-research"
+      "research_areas": [
+        "ai-in-education"
       ],
       "collections": [
         "short-answer-research-papers"
@@ -14291,9 +14322,8 @@
         "structured grading",
         "student-answer scoring and ranking"
       ],
-      "related_projects": [
-        "short-answer-grading-triage",
-        "short-answer-research"
+      "research_areas": [
+        "ai-in-education"
       ],
       "collections": [
         "grading-triage-2026-10-13",
@@ -14411,10 +14441,12 @@
         "ICA vs SVD",
         "interpretability",
         "linguistic features",
-        "word-context representations"
+        "word-context representations",
+        "ICA semantics"
       ],
-      "related_projects": [
-        "ica-semantics"
+      "research_areas": [
+        "representation-learning",
+        "nlp"
       ],
       "collections": [
         "ica-semantics-nlp-papers"
@@ -14500,10 +14532,11 @@
       "abstract": null,
       "summary": null,
       "tags": [
-        "authorship",
+        "authorship analysis",
         "stylometry"
       ],
-      "related_projects": [
+      "research_areas": [
+        "nlp",
         "authorship-stylometry"
       ],
       "collections": [
@@ -14568,8 +14601,8 @@
         "question generation",
         "question specificity"
       ],
-      "related_projects": [
-        "short-answer-research"
+      "research_areas": [
+        "ai-in-education"
       ],
       "collections": [
         "short-answer-research-papers"
@@ -14669,9 +14702,8 @@
         "short answer grading",
         "structured grading"
       ],
-      "related_projects": [
-        "short-answer-grading-triage",
-        "short-answer-research"
+      "research_areas": [
+        "ai-in-education"
       ],
       "collections": [
         "grading-triage-2026-10-13",
@@ -14807,8 +14839,8 @@
         "short answer grading",
         "structured grading"
       ],
-      "related_projects": [
-        "short-answer-research"
+      "research_areas": [
+        "ai-in-education"
       ],
       "collections": [
         "short-answer-research-papers"
@@ -14894,8 +14926,8 @@
         "grading methods",
         "short answer grading"
       ],
-      "related_projects": [
-        "short-answer-research"
+      "research_areas": [
+        "ai-in-education"
       ],
       "collections": [
         "short-answer-research-papers"
@@ -14962,8 +14994,8 @@
       "tags": [
         "source matching"
       ],
-      "related_projects": [
-        "short-answer-research"
+      "research_areas": [
+        "ai-in-education"
       ],
       "collections": [
         "short-answer-research-papers"
@@ -15026,10 +15058,11 @@
       "abstract": null,
       "summary": null,
       "tags": [
-        "authorship",
+        "authorship analysis",
         "stylometry"
       ],
-      "related_projects": [
+      "research_areas": [
+        "nlp",
         "authorship-stylometry"
       ],
       "collections": [
@@ -15091,8 +15124,8 @@
         "education",
         "question specificity"
       ],
-      "related_projects": [
-        "short-answer-research"
+      "research_areas": [
+        "ai-in-education"
       ],
       "collections": [
         "short-answer-research-papers"

@@ -2,7 +2,7 @@
 
 Literature records for papers of interest across research projects.
 
-The repository keeps the paper database separate from the instructions and code used to maintain it. Each paper should appear once in `data/papers.json`. Project relevance, collection membership, provenance, annotations, and detailed analyses are attached to that record instead of creating duplicate paper files.
+The repository keeps the paper database separate from the instructions and code used to maintain it. Each paper should appear once in `data/papers.json`. Research areas, collection membership, provenance, annotations, and detailed analyses are attached to that record instead of creating duplicate paper files.
 
 ## live demo
 
@@ -29,7 +29,7 @@ research-literature-db/
 
 `data/papers.json` is the source of truth.
 
-The database stores each paper once and uses fields such as `tags`, `related_projects`, `collections`, `source_contexts`, `annotations`, and `analysis_records` to preserve the different reasons a paper matters.
+The database stores each paper once and uses fields such as `tags`, `research_areas`, `collections`, `source_contexts`, `annotations`, and `analysis_records` to preserve the different reasons a paper matters.
 
 ## adding papers
 

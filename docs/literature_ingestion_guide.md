@@ -18,11 +18,29 @@ If the match is uncertain, do not merge automatically. Preserve the candidate se
 ## field roles
 
 - `tags`: intrinsic topics, methods, representations, datasets, or research areas described by the paper.
-- `related_projects`: Jenny's projects or research threads for which the paper is relevant.
+- `research_areas`: broad methodological directions and application areas for which the paper is relevant. A paper may belong to multiple areas. Leave the list empty when relevance has not been evaluated.
 - `collections`: reusable literature views or legacy collections in which the paper appeared.
 - `source_contexts`: where the paper was encountered and why it was included there.
 - `annotations`: source-specific relevance notes, limitations, ideas, boundaries, or representation notes.
 - `analysis_records`: detailed evidence-oriented paper analyses. Keep paper claims, analyst inferences, and uncertainty distinguishable inside these records.
+
+## research areas
+
+Use broad, lowercase, hyphenated labels in `research_areas`. The current approved areas are:
+
+- `representation-learning`
+- `knowledge-representation`
+- `model-evaluation`
+- `ml-systems`
+- `nlp`
+- `authorship-stylometry`
+- `ai-in-education`
+- `clinical-ai`
+- `bioinformatics`
+
+Research areas describe relevance to the literature review; they do not establish a paper's application domain. Use `tags` for specific topics and methods supported by the paper. Preserve distinctions between representation learning and knowledge representation, and between NLP and authorship analysis. Use `ICA semantics` for papers that actually study ICA in relation to semantic representations.
+
+The initial area assignments consolidate existing project labels and explicitly documented systems papers. They are provisional until a paper-level review. Old annotations and collection membership are preserved until their separate review.
 
 ## url rules
 
@@ -44,7 +62,7 @@ When a matching paper already exists:
 
 1. fill missing bibliographic facts only when the new source establishes them;
 2. keep the existing paper title unless the existing title is demonstrably incorrect;
-3. append new `tags`, `related_projects`, and `collections` without duplicates;
+3. append new `tags`, `research_areas`, and `collections` without duplicates;
 4. append a `source_contexts` entry describing the new context;
 5. preserve source-specific judgments in `annotations` rather than overwriting older notes;
 6. attach a detailed evidence review under `analysis_records` rather than creating another paper record;
@@ -82,8 +100,8 @@ When a matching paper already exists:
   "tags": [
     "method-or-topic"
   ],
-  "related_projects": [
-    "project-or-research-thread"
+  "research_areas": [
+    "representation-learning"
   ],
   "collections": [
     "collection-id"

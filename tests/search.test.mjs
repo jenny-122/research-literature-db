@@ -9,7 +9,7 @@ const papers = [
         authors: ["Graph Author", "Other Author"],
         venue: "Graph Workshop",
         tags: ["graph", "retrieval"],
-        related_projects: ["project-only"],
+        research_areas: ["research-area-only"],
     },
     {
         id: "second",
@@ -17,7 +17,7 @@ const papers = [
         authors: [],
         venue: null,
         tags: [],
-        related_projects: [],
+        research_areas: [],
     },
 ];
 
@@ -44,7 +44,7 @@ test("matches are substrings and keep their original values", () => {
     ]);
 });
 
-test("no matches and project-only fields preserve current behavior", () => {
+test("no matches and research-area-only fields preserve current behavior", () => {
     assert.deepEqual(getSearchResults(papers, "missing"), []);
-    assert.deepEqual(getSearchResults(papers, "project-only"), []);
+    assert.deepEqual(getSearchResults(papers, "research-area-only"), []);
 });
