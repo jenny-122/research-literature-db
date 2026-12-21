@@ -160,3 +160,5 @@ Sample findings: 12 papers have both rubrics and ai-in-education; 9 papers have 
 The current website uses case-insensitive literal substring matching across titles, authors, venues, and tags, retaining original result order and individual match labels. A normal SQLite B-tree helps exact lookups and some prefix/range queries; it does not make arbitrary interior substring queries indexed. SQLite's built-in case folding also differs from JavaScript for some Unicode text. No change to the search implementation, results, FTS ranking, or frontend has been made. Full-text/trigram options and exact parity tests belong to the next search-performance experiment.
 
 See [search performance experiment](search_benchmark.md) for the measured substring and FTS5 comparisons.
+
+See [browser WASM experiment](wasm_benchmark.md) for isolated Chromium runtime tests and the SQLite-sourced search projection.
