@@ -316,7 +316,6 @@
         "graphrag",
         "knowledge graphs",
         "learner graphs",
-        "learner modeling",
         "question generation"
       ],
       "research_areas": [
@@ -996,7 +995,7 @@
       "summary": null,
       "tags": [
         "activation geometry",
-        "fastica",
+        "fast-ica",
         "feature discovery",
         "llm interpretability",
         "sparse autoencoders",
@@ -2035,7 +2034,6 @@
       "tags": [
         "aspect-level scoring",
         "representation geometry",
-        "representations",
         "rubric alignment",
         "rubrics",
         "short-answer grading",
@@ -2811,8 +2809,7 @@
       "abstract": null,
       "summary": null,
       "tags": [
-        "programming education",
-        "student modeling"
+        "programming education"
       ],
       "research_areas": [
         "ai-in-education"
@@ -2998,8 +2995,7 @@
         "education",
         "explainability",
         "knowledge tracing",
-        "llms",
-        "student modeling"
+        "llms"
       ],
       "research_areas": [
         "knowledge-representation"
@@ -3101,8 +3097,7 @@
       "summary": null,
       "tags": [
         "evaluation",
-        "llms",
-        "student modeling"
+        "llms"
       ],
       "research_areas": [
         "ai-in-education"
@@ -3390,8 +3385,7 @@
       "abstract": null,
       "summary": null,
       "tags": [
-        "dynamic student profiles",
-        "learner modeling"
+        "dynamic student profiles"
       ],
       "research_areas": [
         "ai-in-education"
@@ -3488,7 +3482,6 @@
         "continual learning",
         "graphrag",
         "knowledge graphs",
-        "long-term memory",
         "memory",
         "multi-hop reasoning",
         "rag"
@@ -3838,7 +3831,6 @@
         "conversation history",
         "dialogue",
         "long-term dialogue memory",
-        "long-term memory",
         "topic retrieval"
       ],
       "research_areas": [
@@ -3943,7 +3935,6 @@
       "abstract": null,
       "summary": null,
       "tags": [
-        "contextual embeddings",
         "counterevidence",
         "ica vs pca",
         "semantic change",
@@ -4241,8 +4232,7 @@
       "abstract": null,
       "summary": null,
       "tags": [
-        "knowledge representation",
-        "student modeling"
+        "knowledge representation"
       ],
       "research_areas": [
         "ai-in-education"
@@ -4856,7 +4846,6 @@
       "summary": null,
       "tags": [
         "bert",
-        "contextual token embeddings",
         "cosine similarity",
         "gpt-2",
         "ica vs pca",
@@ -5496,7 +5485,6 @@
       "summary": null,
       "tags": [
         "embedding geometry",
-        "learner modeling",
         "semantic learner representations"
       ],
       "research_areas": [
@@ -5920,7 +5908,6 @@
         "editable memory graphs",
         "editable representations",
         "memory graphs",
-        "persistent memory",
         "personalization",
         "rag"
       ],
@@ -6033,9 +6020,7 @@
         "concept relationships",
         "dynamic graphs",
         "education",
-        "knowledge tracing",
-        "learner modeling",
-        "student modeling"
+        "knowledge tracing"
       ],
       "research_areas": [
         "knowledge-representation"
@@ -6738,7 +6723,6 @@
         "associative retrieval",
         "graphrag",
         "knowledge graphs",
-        "long-term memory",
         "multi-hop reasoning",
         "multi-hop retrieval",
         "pagerank",
@@ -7122,10 +7106,8 @@
         "concept dependencies",
         "education",
         "explainability",
-        "graph neural networks",
         "interpretability",
-        "knowledge tracing",
-        "student modeling"
+        "knowledge tracing"
       ],
       "research_areas": [
         "knowledge-representation"
@@ -7309,10 +7291,7 @@
       },
       "abstract": null,
       "summary": null,
-      "tags": [
-        "graph neural networks",
-        "learner modeling"
-      ],
+      "tags": [],
       "research_areas": [
         "ai-in-education"
       ],
@@ -8587,7 +8566,6 @@
       "summary": null,
       "tags": [
         "bert",
-        "contextual embeddings",
         "cross-lingual",
         "cross-modal",
         "embedding geometry",
@@ -9326,7 +9304,6 @@
       "tags": [
         "meaning preservation",
         "paraphrase",
-        "representation structure",
         "semantic representations"
       ],
       "research_areas": [
@@ -10902,7 +10879,6 @@
       "abstract": null,
       "summary": "Evaluates generated text by matching contextual token embeddings between candidate and reference texts.",
       "tags": [
-        "contextual embeddings",
         "foundational similarity methods",
         "grading triage",
         "semantic similarity",
@@ -11650,9 +11626,7 @@
       "tags": [
         "disentanglement",
         "inductive bias",
-        "meaning preservation",
-        "representation structure",
-        "representations"
+        "meaning preservation"
       ],
       "research_areas": [],
       "collections": [
@@ -11753,7 +11727,6 @@
       "summary": "Adds rubric information through word-level attention to identify score-relevant answer content in low-resource scoring.",
       "tags": [
         "low-resource",
-        "representations",
         "rubric alignment",
         "rubrics",
         "short-answer grading",
@@ -12238,9 +12211,7 @@
       "tags": [
         "cka",
         "representation comparison",
-        "representation geometry",
-        "representation structure",
-        "representations"
+        "representation geometry"
       ],
       "research_areas": [],
       "collections": [
@@ -12660,10 +12631,7 @@
       "summary": "Argues for relational inductive biases and presents graph networks for structured entities, relations, and compositional reasoning.",
       "tags": [
         "compositional generalization",
-        "graph networks",
-        "relational structure",
-        "representation structure",
-        "representations"
+        "relational structure"
       ],
       "research_areas": [],
       "collections": [
@@ -13679,8 +13647,7 @@
         "clinical representations",
         "latent structure",
         "neuroimaging",
-        "representation validation",
-        "representations"
+        "representation validation"
       ],
       "research_areas": [],
       "collections": [
@@ -14092,7 +14059,6 @@
       "tags": [
         "cross-question transfer",
         "grading triage",
-        "representations",
         "semantic similarity",
         "structured grading",
         "textual entailment"
@@ -14284,7 +14250,6 @@
       "tags": [
         "dependency graphs",
         "grading triage",
-        "representations",
         "semantic similarity",
         "short-answer grading",
         "structured grading",
@@ -14665,7 +14630,6 @@
         "facets",
         "grading triage",
         "meaning preservation",
-        "representations",
         "short-answer grading",
         "structured grading"
       ],
@@ -14802,7 +14766,6 @@
       "summary": null,
       "tags": [
         "dependency graphs",
-        "representations",
         "short-answer grading",
         "structured grading"
       ],

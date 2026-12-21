@@ -44,13 +44,13 @@ The initial area assignments consolidate existing project labels and explicitly 
 
 ## tag conventions
 
-- use lowercase labels, including acronyms in tags; preserve the original capitalization of titles, author names, and research notes;
+- use lowercase labels, including acronyms in tags (use a hyphen for readability where helpful, e.g. `fast-ica`); preserve the original capitalization of titles, author names, and research notes;
 - use ordinary spaced phrases and hyphenate compound modifiers such as `short-answer grading` and `cost-sensitive learning`;
 - use one spelling for the same topic or method, and do not repeat a tag within a paper;
 - keep scientifically distinct methods and concepts separate;
 - keep relevance judgments in research notes; use tags for paper topics and methods.
 
-Do not infer tags from missing metadata. Leave tags empty if the paper has not yet been classified.
+Do not infer tags from missing metadata. Omit uncertain or overly broad tags until the paper is reviewed. Leave tags empty if the paper has not yet been classified.
 
 ## url rules
 
